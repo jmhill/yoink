@@ -2286,6 +2286,48 @@ export const createHttpActor = (
       throw new UnsupportedOperationError('addTaskOnCurrentView', 'http');
     },
 
+    async focusCreateTaskTitle(): Promise<void> {
+      throw new UnsupportedOperationError('focusCreateTaskTitle', 'http');
+    },
+
+    async typeCreateTaskTitle(_text: string): Promise<void> {
+      throw new UnsupportedOperationError('typeCreateTaskTitle', 'http');
+    },
+
+    async pressEnterOnCreateTaskTitle(): Promise<void> {
+      throw new UnsupportedOperationError('pressEnterOnCreateTaskTitle', 'http');
+    },
+
+    async shouldSeeCreateTaskTitle(_value: string): Promise<void> {
+      throw new UnsupportedOperationError('shouldSeeCreateTaskTitle', 'http');
+    },
+
+    async shouldHaveKeptCreateTitleFocus(): Promise<void> {
+      throw new UnsupportedOperationError('shouldHaveKeptCreateTitleFocus', 'http');
+    },
+
+    async shouldSeeSavedOpenTasksInOrder(_titles: string[]): Promise<void> {
+      throw new UnsupportedOperationError('shouldSeeSavedOpenTasksInOrder', 'http');
+    },
+
+    async shouldSeeCreateTaskError(_message: string): Promise<void> {
+      throw new UnsupportedOperationError('shouldSeeCreateTaskError', 'http');
+    },
+
+    async routeTaskCreates(
+      _handle: (create: {
+        title: string;
+        continue: () => Promise<void>;
+        fail: () => Promise<void>;
+      }) => Promise<void>
+    ): Promise<void> {
+      throw new UnsupportedOperationError('routeTaskCreates', 'http');
+    },
+
+    async emulateCpuThrottle(_rate: number): Promise<void> {
+      throw new UnsupportedOperationError('emulateCpuThrottle', 'http');
+    },
+
     async openRailCapture(): Promise<void> {
       throw new UnsupportedOperationError('openRailCapture', 'http');
     },

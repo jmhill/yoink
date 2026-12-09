@@ -15,7 +15,7 @@ import {
 import { validateInvitation, signupWithPasskey } from '@/api/auth';
 import { suggestDeviceName } from '@/api/passkey';
 
-const signupSearchSchema = z.object({
+export const signupSearchSchema = z.object({
   code: z.string().optional(),
 });
 

@@ -105,11 +105,21 @@ export class SignupPage {
   }
 
   /**
-   * Wait for redirect to home page after signup success.
-   * The signup page auto-redirects after 2 seconds.
+   * The signup page navigates to `/` two seconds after success.
+   * Home is up when that navigation commits and the inbox capture field is
+   * visible. Both waits share one 5s budget. The window `load` event stays
+   * pending while a subresource is outstanding, after the document is already
+   * at `/` and the inbox has rendered.
    */
   async waitForRedirect(): Promise<void> {
-    await this.page.waitForURL('/', { timeout: 5000 });
+    const budgetMs = 5_000;
+    const deadline = Date.now() + budgetMs;
+    await this.page.waitForURL('/', { timeout: budgetMs, waitUntil: 'commit' });
+    const remainingMs = Math.max(1, deadline - Date.now());
+    await this.page.getByTestId('quick-capture-input').waitFor({
+      state: 'visible',
+      timeout: remainingMs,
+    });
   }
 
   async hasError(): Promise<boolean> {

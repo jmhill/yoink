@@ -14,7 +14,10 @@ overrides:
   tinypool: '>=2.1.2'
   source-map-js: '>=1.2.2'
   rollup: '>=4.59.0'
-  ws: '>=8.21.0'
+  # GHSA-37g9-w4hg-h9qr: unbounded automatic pong responses. 8.21.0 is still affected.
+  ws: '>=8.23.0'
+  # GHSA-ghv9-86vm-4v8m, GHSA-m6qr-m48x-3xhh, GHSA-w3gc-668g-rf8f. Via eslint. Patched in 7.1.1.
+  cross-spawn: '>=7.1.1 <8'
   picomatch: '>=4.0.4'
   browserslist: '>=4.28.7'
   vite: '^6.4.4'

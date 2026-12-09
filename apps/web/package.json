@@ -7,9 +7,10 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
-    "lint": "eslint --config eslint.config.js \"src/**/*.{ts,tsx,js,jsx}\"",
+    "lint": "eslint --config eslint.config.js \"src/**/*.{ts,tsx,js,jsx}\" \"e2e/**/*.ts\" playwright.config.ts",
     "typecheck": "tsc --noEmit",
-    "test": "pnpm --filter @yoink/api-contracts build && vitest run"
+    "test": "pnpm --filter @yoink/api-contracts build && vitest run",
+    "test:list-add-focus": "playwright test --config playwright.config.ts"
   },
   "dependencies": {
     "@orpc/client": "2.0.0-beta.48",
@@ -31,6 +32,7 @@
     "zod": "^3.24.0"
   },
   "devDependencies": {
+    "@playwright/test": "^1.58.0",
     "@sentry/vite-plugin": "^4.7.0",
     "@tailwindcss/vite": "^4.1.18",
     "@tanstack/router-plugin": "^1.157.15",

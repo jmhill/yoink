@@ -48,7 +48,25 @@ import { TaskEditModal } from '@/components/task-edit-modal';
 import { AnimatedList, AnimatedListItem, type ExitDirection } from '@/components/animated-list';
 import { toast } from 'sonner';
 import { PILE_SAFETY_CAP, TaskFilterSchema, type Task, type TaskFilter } from '@yoink/api-contracts';
+import { isOptimisticTask } from '@/lib/is-optimistic-task';
 import { useOpenTaskMutations } from '@/lib/use-open-task-mutations';
+import {
+  emptyTaskCreateQueue,
+  enqueueTaskCreate,
+  fieldAfterFailedCreate,
+  listCacheWithCreatedTask,
+  markTaskCreateRunning,
+  mergeOutgoingTasks,
+  noteTaskCreateFieldEdited,
+  outgoingTaskPlacement,
+  settleTaskCreate,
+  taskCreateToStart,
+  unblockTaskCreate,
+  type OutgoingPlacement,
+  type QueuedTaskCreate,
+  type TaskCreateDraft,
+  type TaskCreateQueue,
+} from '@/lib/task-create-queue';
 import {
   LoadMoreButton,
   isTaskHistoryData,
@@ -238,6 +256,14 @@ function PileGroupList({ groups, children }: PileGroupListProps) {
 /** Radix Select forbids an empty item value; map to/from the unlisted create state. */
 const UNLISTED_VALUE = 'unlisted';
 
+type PendingCreate = {
+  id: string;
+  task: Task;
+  viewKey: string;
+  queryKey: string[];
+  placement: OutgoingPlacement;
+};
+
 function TasksPage() {
   const { filter, pile } = useSearch({ from: '/_authenticated/tasks' });
   const navigate = useNavigate();
@@ -249,7 +275,11 @@ function TasksPage() {
   const [deleteConfirmId, setDeleteConfirmId] = useState<string | null>(null);
   const [editingTask, setEditingTask] = useState<Task | null>(null);
   const [isReordering, setIsReordering] = useState(false);
-  const inputRef = useRef<HTMLInputElement>(null);
+  const [pendingCreates, setPendingCreates] = useState<PendingCreate[]>([]);
+  const pendingRef = useRef<PendingCreate[]>([]);
+  const queueRef = useRef<TaskCreateQueue>(emptyTaskCreateQueue());
+  const titleRef = useRef('');
+  const drainingRef = useRef(false);
   const queryClient = useQueryClient();
   const allPile = parsePileScreen(pile);
   const namedPileId = allPile?.kind === 'named' ? allPile.listId : undefined;
@@ -461,71 +491,111 @@ function TasksPage() {
     return ['tasks', boardFilter];
   };
 
-  // Create task mutation
-  const createMutation = useMutation({
-    mutationFn: (input: Parameters<typeof webTaskClient.create>[0]) => webTaskClient.create(input),
-    onMutate: async (body) => {
+  const rememberPending = (next: PendingCreate[]) => {
+    pendingRef.current = next;
+    setPendingCreates(next);
+  };
+
+  const setTitle = (value: string) => {
+    titleRef.current = value;
+    setNewTaskTitle(value);
+  };
+
+  const createViewKey = (): string => {
+    if (allPile?.kind === 'named') {
+      return `named:${allPile.listId}`;
+    }
+    if (allPile?.kind === 'unlisted') {
+      return 'unlisted';
+    }
+    return `board:${boardFilter}`;
+  };
+
+  const optimisticTask = (tempId: string, draft: TaskCreateDraft): Task => ({
+    id: tempId,
+    organizationId: 'temp',
+    createdById: 'temp',
+    title: draft.title,
+    createdAt: new Date().toISOString(),
+    lastChangedAt: new Date().toISOString(),
+    lastChangedBy: null,
+    completedBy: null,
+    ...(draft.dueDate !== undefined ? { dueDate: draft.dueDate } : {}),
+    ...(draft.assigneeId !== undefined ? { assigneeId: draft.assigneeId } : {}),
+    ...(draft.listId !== undefined ? { listId: draft.listId } : {}),
+    ...(draft.projectId !== undefined ? { projectId: draft.projectId } : {}),
+  });
+
+  const saveQueuedCreate = async (item: QueuedTaskCreate): Promise<void> => {
+    const pending = pendingRef.current.find((entry) => entry.id === item.id);
+    if (!pending) {
+      return;
+    }
+    try {
+      const created = await webTaskClient.create({
+        title: item.draft.title,
+        ...(item.draft.dueDate !== undefined ? { dueDate: item.draft.dueDate } : {}),
+        ...(item.draft.assigneeId !== undefined ? { assigneeId: item.draft.assigneeId } : {}),
+        ...(item.draft.listId !== undefined ? { listId: item.draft.listId } : {}),
+        ...(item.draft.projectId !== undefined ? { projectId: item.draft.projectId } : {}),
+      });
       await cancelLiveQueries(queryClient);
-      const queryKey = displayedTasksQueryKey();
-      const previousTasks = queryClient.getQueryData(queryKey);
-
-      // Create optimistic task with unique ID to avoid collisions
-      const optimisticTask: Task = {
-        id: `temp-${crypto.randomUUID()}`,
-        organizationId: 'temp',
-        createdById: 'temp',
-        title: body.title,
-        dueDate: body.dueDate,
-        createdAt: new Date().toISOString(),
-        lastChangedAt: new Date().toISOString(),
-        lastChangedBy: null,
-        completedBy: null,
-        ...(body.assigneeId ? { assigneeId: body.assigneeId } : {}),
-        ...(body.listId ? { listId: body.listId } : {}),
-        ...(body.projectId ? { projectId: body.projectId } : {}),
-      };
-
-      if (isOpenTaskList(previousTasks)) {
-        queryClient.setQueryData(queryKey, {
-          ...previousTasks,
-          tasks: [optimisticTask, ...previousTasks.tasks],
-          total:
-            ('total' in previousTasks && typeof previousTasks.total === 'number'
-              ? previousTasks.total
-              : previousTasks.tasks.length) + 1,
-        });
+      const inserted = listCacheWithCreatedTask(
+        queryClient.getQueryData(pending.queryKey),
+        created,
+        pending.placement
+      );
+      if (inserted.status === 'inserted') {
+        queryClient.setQueryData(pending.queryKey, inserted.cache);
+        rememberPending(pendingRef.current.filter((entry) => entry.id !== item.id));
+      } else if (inserted.status === 'present') {
+        rememberPending(pendingRef.current.filter((entry) => entry.id !== item.id));
+      } else {
+        rememberPending(
+          pendingRef.current.map((entry) =>
+            entry.id === item.id ? { ...entry, task: created } : entry
+          )
+        );
       }
-
-      setNewTaskTitle('');
-      return { previousTasks, queryKey, previousTitle: body.title };
-    },
-
-    onError: (err, _variables, context) => {
-      if (context?.queryKey) {
-        queryClient.setQueryData(context.queryKey, context.previousTasks);
+      toast.success('Task created');
+    } catch (err) {
+      rememberPending(pendingRef.current.filter((entry) => entry.id !== item.id));
+      const nextField = fieldAfterFailedCreate(titleRef.current, item.draft.title);
+      if (nextField.unblock) {
+        queueRef.current = unblockTaskCreate(queueRef.current);
       }
-      if (context?.previousTitle) {
-        setNewTaskTitle(context.previousTitle);
-      }
-
+      setTitle(nextField.title);
       if (isNetworkFailure(err)) {
         toast.error('Network error. Please check your connection.');
       } else {
         toast.error('Failed to create task');
       }
-    },
+    }
+  };
 
-    onSuccess: () => {
-      toast.success('Task created');
-    },
-
-    onSettled: () => {
-      void invalidateLiveQueries(queryClient);
-      requestAnimationFrame(() => {
-        inputRef.current?.focus();
-      });
-    },
-  });
+  const drainCreates = async (): Promise<void> => {
+    if (drainingRef.current) {
+      return;
+    }
+    drainingRef.current = true;
+    try {
+      for (;;) {
+        const next = taskCreateToStart(queueRef.current);
+        if (!next) {
+          return;
+        }
+        queueRef.current = markTaskCreateRunning(queueRef.current, next.id);
+        try {
+          await saveQueuedCreate(next);
+        } finally {
+          queueRef.current = settleTaskCreate(queueRef.current, next.id);
+          void invalidateLiveQueries(queryClient).catch(() => undefined);
+        }
+      }
+    } finally {
+      drainingRef.current = false;
+    }
+  };
 
   const { completeMutation, deleteMutation, updateMutation } = useOpenTaskMutations(
     queryClient,
@@ -614,23 +684,45 @@ function TasksPage() {
     },
   });
 
-  const handleQuickAdd = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!newTaskTitle.trim()) return;
+  const handleTitleChange = (value: string) => {
+    queueRef.current = noteTaskCreateFieldEdited(queueRef.current, value);
+    setTitle(value);
+  };
 
-    // Get today's date for "today" filter tasks
-    const dueDate = boardFilter === 'today' && !allPile ? new Date().toISOString().split('T')[0] : undefined;
+  const handleQuickAdd = (event: React.FormEvent) => {
+    event.preventDefault();
+    const dueDate =
+      boardFilter === 'today' && !allPile ? new Date().toISOString().split('T')[0] : undefined;
     const assigneeId = boardFilter === 'mine' && !allPile ? currentUserId : undefined;
-
     const listId = listIdForCreateTask({ allPile, pickedListId: newTaskListId });
-
-    createMutation.mutate({
-      title: newTaskTitle.trim(),
-      dueDate,
-      ...(assigneeId ? { assigneeId } : {}),
-      ...(listId ? { listId } : {}),
-      ...(newTaskProjectId ? { projectId: newTaskProjectId } : {}),
+    const result = enqueueTaskCreate(queueRef.current, {
+      id: crypto.randomUUID(),
+      draft: {
+        title: newTaskTitle,
+        ...(dueDate !== undefined ? { dueDate } : {}),
+        ...(assigneeId !== undefined ? { assigneeId } : {}),
+        ...(listId !== undefined ? { listId } : {}),
+        ...(newTaskProjectId !== '' ? { projectId: newTaskProjectId } : {}),
+      },
     });
+    queueRef.current = result.queue;
+    const accepted = result.accepted;
+    if (!accepted) {
+      return;
+    }
+    const tempId = `temp-${accepted.id}`;
+    rememberPending([
+      ...pendingRef.current,
+      {
+        id: accepted.id,
+        task: optimisticTask(tempId, accepted.draft),
+        viewKey: createViewKey(),
+        queryKey: displayedTasksQueryKey(),
+        placement: outgoingTaskPlacement(allPile !== null),
+      },
+    ]);
+    setTitle('');
+    void drainCreates();
   };
 
   const handleComplete = (id: string) => {
@@ -669,15 +761,23 @@ function TasksPage() {
   const namedPileTasks = namedPileData?.tasks ?? [];
   const unlistedPileTasks = unlistedPileData?.tasks ?? [];
   const canReorder = allPile?.kind === 'named' || allPile?.kind === 'unlisted';
-  const tasks =
+  const serverTasks =
     allPile?.kind === 'named'
       ? namedPileTasks
       : allPile?.kind === 'unlisted'
         ? unlistedPileTasks
         : boardTasks;
+  const outgoingTasks = pendingCreates
+    .filter((entry) => entry.viewKey === createViewKey())
+    .map((entry) => entry.task);
+  const tasks = mergeOutgoingTasks({
+    serverTasks,
+    outgoing: outgoingTasks,
+    placement: outgoingTaskPlacement(allPile !== null),
+  });
   const pileGroups =
     allPile === null && (boardFilter === 'upcoming' || boardFilter === 'mine')
-      ? groupAllTasksByPile(boardTasks, namedLists)
+      ? groupAllTasksByPile(tasks, namedLists)
       : [];
 
   const activeData =
@@ -724,18 +824,21 @@ function TasksPage() {
     }
     void refetch();
   };
+  const serverTaskIds = new Set(serverTasks.map((task) => task.id));
+  const pendingNotOnServer = outgoingTasks.filter((task) => !serverTaskIds.has(task.id)).length;
   const displayedCount =
-    allPile?.kind === 'named'
+    (allPile?.kind === 'named'
       ? namedPileData?.total ?? namedPileTasks.length
       : allPile?.kind === 'unlisted'
         ? unlistedPileData?.total ?? unlistedPileTasks.length
         : completedBoard
           ? completedPages.total
-          : data?.total ?? boardTasks.length;
+          : data?.total ?? boardTasks.length) + pendingNotOnServer;
 
   const reorderPending = reorderNamedMutation.isPending || reorderUnlistedMutation.isPending;
+  const createsInFlight = pendingCreates.some((entry) => isOptimisticTask(entry.task));
   const isLoading =
-    createMutation.isPending ||
+    createsInFlight ||
     completeMutation.isPending ||
     uncompleteMutation.isPending ||
     deleteMutation.isPending ||
@@ -866,11 +969,26 @@ function TasksPage() {
           <div className="flex min-w-0 flex-col gap-2 sm:flex-row">
             <Input
               id="create-task-title"
-              ref={inputRef}
               value={newTaskTitle}
-              onChange={(e) => setNewTaskTitle(e.target.value)}
+              onChange={(event) => handleTitleChange(event.target.value)}
+              onKeyDown={(event) => {
+                if (event.key !== 'Enter' || event.nativeEvent.isComposing) {
+                  return;
+                }
+                // Keep the caret in this box. Implicit submit focuses the
+                // Add button, and a disabled button then drops focus.
+                event.preventDefault();
+                const form = event.currentTarget.form;
+                if (!form || event.currentTarget.value.trim().length === 0) {
+                  return;
+                }
+                const submitter = form.querySelector('button[type="submit"]');
+                if (!(submitter instanceof HTMLButtonElement) || submitter.disabled) {
+                  return;
+                }
+                form.requestSubmit(submitter);
+              }}
               placeholder={`Add task${boardFilter === 'today' && !allPile ? ' for today' : ''}...`}
-              disabled={createMutation.isPending}
               className="min-w-0 flex-1"
             />
             <div className="flex min-w-0 gap-2">
@@ -880,7 +998,6 @@ function TasksPage() {
                   onValueChange={(value) =>
                     setNewTaskListId(value === UNLISTED_VALUE ? '' : value)
                   }
-                  disabled={createMutation.isPending}
                 >
                   <SelectTrigger
                     id="create-task-list"
@@ -903,7 +1020,6 @@ function TasksPage() {
                 onValueChange={(value) =>
                   setNewTaskProjectId(value === 'none' ? '' : value)
                 }
-                disabled={createMutation.isPending}
               >
                 <SelectTrigger
                   id="create-task-project"
@@ -923,9 +1039,12 @@ function TasksPage() {
               <Button
                 type="submit"
                 className="shrink-0"
-                disabled={createMutation.isPending || !newTaskTitle.trim()}
+                disabled={!newTaskTitle.trim()}
+                onMouseDown={(event) => {
+                  event.preventDefault();
+                }}
               >
-                {createMutation.isPending ? '...' : 'Add'}
+                Add
               </Button>
             </div>
           </div>

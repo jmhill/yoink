@@ -1300,6 +1300,13 @@ export const createHttpActor = (
       throw new UnsupportedOperationError('shouldSeeRailListCount', 'http');
     },
 
+    async shouldKeepRailListCountMatchedDuring(
+      _listId: string,
+      _run: () => Promise<void>
+    ): Promise<void> {
+      throw new UnsupportedOperationError('shouldKeepRailListCountMatchedDuring', 'http');
+    },
+
     async shouldSeeRailLabelOnOneLine(_label: string): Promise<void> {
       throw new UnsupportedOperationError('shouldSeeRailLabelOnOneLine', 'http');
     },
@@ -2871,6 +2878,10 @@ export const createHttpActor = (
 
     async openMobileTasksRail(): Promise<void> {
       throw new UnsupportedOperationError('openMobileTasksRail', 'http');
+    },
+
+    async closeMobileTasksRail(): Promise<void> {
+      throw new UnsupportedOperationError('closeMobileTasksRail', 'http');
     },
 
     async shouldSeeMobileTasksRail(): Promise<void> {

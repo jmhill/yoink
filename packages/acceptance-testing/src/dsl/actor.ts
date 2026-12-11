@@ -804,6 +804,15 @@ export type BrowserActorOperations = {
   shouldSeeRailListCount(listId: string, count: number): Promise<void>;
 
   /**
+   * While `run` is in progress, the named list's rail count stays equal
+   * to the open rows on the pile. One sample that differs fails the check.
+   */
+  shouldKeepRailListCountMatchedDuring(
+    listId: string,
+    run: () => Promise<void>
+  ): Promise<void>;
+
+  /**
    * Assert a one-word rail label stays on a single line (no Weeke/nd wrap).
    */
   shouldSeeRailLabelOnOneLine(label: string): Promise<void>;
@@ -2518,6 +2527,11 @@ export type BrowserActorOperations = {
    * Open the mobile Tasks rail drawer (menu control).
    */
   openMobileTasksRail(): Promise<void>;
+
+  /**
+   * Close the mobile Tasks rail drawer. No-op when it is already closed.
+   */
+  closeMobileTasksRail(): Promise<void>;
 
   /**
    * Assert the mobile Tasks rail drawer is open (flat rail visible).

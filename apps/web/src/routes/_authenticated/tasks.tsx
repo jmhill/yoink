@@ -1,5 +1,6 @@
 import { createFileRoute, Link, redirect, useSearch, useNavigate } from '@tanstack/react-router';
 import { useState, useRef, useEffect, type ReactNode } from 'react';
+import { flushSync } from 'react-dom';
 import { z } from 'zod';
 import { Button } from '@yoink/ui-base/components/button';
 import { Input } from '@yoink/ui-base/components/input';
@@ -67,6 +68,7 @@ import {
   type TaskCreateDraft,
   type TaskCreateQueue,
 } from '@/lib/task-create-queue';
+import { useWorkListCountHold } from '@/lib/work-list-open-counts';
 import {
   LoadMoreButton,
   isTaskHistoryData,
@@ -281,6 +283,7 @@ function TasksPage() {
   const titleRef = useRef('');
   const drainingRef = useRef(false);
   const queryClient = useQueryClient();
+  const workListCounts = useWorkListCountHold(queryClient);
   const allPile = parsePileScreen(pile);
   const namedPileId = allPile?.kind === 'named' ? allPile.listId : undefined;
   const showsPileGroups =
@@ -545,20 +548,24 @@ function TasksPage() {
         created,
         pending.placement
       );
-      if (inserted.status === 'inserted') {
-        queryClient.setQueryData(pending.queryKey, inserted.cache);
-        rememberPending(pendingRef.current.filter((entry) => entry.id !== item.id));
-      } else if (inserted.status === 'present') {
-        rememberPending(pendingRef.current.filter((entry) => entry.id !== item.id));
-      } else {
-        rememberPending(
-          pendingRef.current.map((entry) =>
-            entry.id === item.id ? { ...entry, task: created } : entry
-          )
-        );
-      }
+      const nextPending =
+        inserted.status === 'missing'
+          ? pendingRef.current.map((entry) =>
+              entry.id === item.id ? { ...entry, task: created } : entry
+            )
+          : pendingRef.current.filter((entry) => entry.id !== item.id);
+      // The cache write notifies React on a timer. Flushing the pending
+      // removal in the same commit keeps the saved row from appearing
+      // beside its temporary row.
+      flushSync(() => {
+        if (inserted.status === 'inserted') {
+          queryClient.setQueryData(pending.queryKey, inserted.cache);
+        }
+        rememberPending(nextPending);
+      });
       toast.success('Task created');
     } catch (err) {
+      workListCounts.drop(item.id);
       rememberPending(pendingRef.current.filter((entry) => entry.id !== item.id));
       const nextField = fieldAfterFailedCreate(titleRef.current, item.draft.title);
       if (nextField.unblock) {
@@ -589,6 +596,7 @@ function TasksPage() {
           await saveQueuedCreate(next);
         } finally {
           queueRef.current = settleTaskCreate(queueRef.current, next.id);
+          await workListCounts.releaseIfIdle(queueRef.current.items.length === 0);
           void invalidateLiveQueries(queryClient).catch(() => undefined);
         }
       }
@@ -711,6 +719,10 @@ function TasksPage() {
       return;
     }
     const tempId = `temp-${accepted.id}`;
+    workListCounts.credit({
+      id: accepted.id,
+      ...(accepted.draft.listId !== undefined ? { listId: accepted.draft.listId } : {}),
+    });
     rememberPending([
       ...pendingRef.current,
       {

@@ -2049,31 +2049,35 @@ export class TasksPage {
   }
 
   async getOpenTaskTitles(): Promise<string[]> {
-    const cards = this.page.locator('[data-open-task-title]');
-    const count = await cards.count();
-    const titles: string[] = [];
-    for (let i = 0; i < count; i++) {
-      const title = await cards.nth(i).getAttribute('data-open-task-title');
-      if (title) {
-        titles.push(title);
-      }
-    }
-    return titles;
+    const titles: unknown = await this.page.evaluate(`(() =>
+      [...document.querySelectorAll('[data-open-task-title]')]
+        .map((el) => el.getAttribute('data-open-task-title') ?? '')
+        .filter((title) => title.length > 0)
+    )()`);
+    return Array.isArray(titles)
+      ? titles.filter((title): title is string => typeof title === 'string')
+      : [];
   }
 
   async getOpenTasks(): Promise<Array<{ id: string; title: string }>> {
-    const cards = this.page.locator('[data-open-task-id]');
-    const count = await cards.count();
-    const tasks: Array<{ id: string; title: string }> = [];
-    for (let i = 0; i < count; i++) {
-      const card = cards.nth(i);
-      const id = await card.getAttribute('data-open-task-id');
-      const title = await card.getAttribute('data-open-task-title');
-      if (id && title) {
-        tasks.push({ id, title });
-      }
+    const rows: unknown = await this.page.evaluate(`(() =>
+      [...document.querySelectorAll('[data-open-task-id]')].flatMap((el) => {
+        const id = el.getAttribute('data-open-task-id') ?? '';
+        const title = el.getAttribute('data-open-task-title') ?? '';
+        return id.length > 0 && title.length > 0 ? [{ id, title }] : [];
+      })
+    )()`);
+    if (!Array.isArray(rows)) {
+      return [];
     }
-    return tasks;
+    return rows.flatMap((row) => {
+      if (typeof row !== 'object' || row === null) {
+        return [];
+      }
+      const id = 'id' in row && typeof row.id === 'string' ? row.id : '';
+      const title = 'title' in row && typeof row.title === 'string' ? row.title : '';
+      return id.length > 0 && title.length > 0 ? [{ id, title }] : [];
+    });
   }
 
   async moveOpenTask(title: string, direction: 'up' | 'down'): Promise<void> {

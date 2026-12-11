@@ -1851,6 +1851,68 @@ export const createPlaywrightActor = (
       await expect(page.locator(`[data-rail-list-count="${listId}"]`)).toHaveText(String(count));
     },
 
+    async shouldKeepRailListCountMatchedDuring(
+      listId: string,
+      run: () => Promise<void>,
+      mode: 'equal' | 'atLeast' = 'equal'
+    ): Promise<void> {
+      await page.evaluate(`(() => {
+        const id = ${JSON.stringify(listId)};
+        const mode = ${JSON.stringify(mode)};
+        const view = window;
+        const mismatches = [];
+        const sample = () => {
+          const titles = [...document.querySelectorAll('[data-open-task-title]')].map(
+            (el) => el.getAttribute('data-open-task-title') ?? ''
+          );
+          const rail = document.querySelector('[data-rail-list-count="' + id + '"]');
+          const count = rail && rail.textContent ? rail.textContent.trim() : '';
+          const countNumber = count.length > 0 ? Number(count) : NaN;
+          const dropped = mode === 'atLeast'
+            ? !(countNumber >= titles.length)
+            : count !== String(titles.length);
+          if (dropped && mismatches.length === 0) {
+            mismatches.push(
+              'rail ' + (count.length > 0 ? count : 'missing') + ' vs ' + titles.length + ' [' + titles.join(', ') + ']'
+            );
+          }
+        };
+        sample();
+        const observer = new MutationObserver(() => {
+          sample();
+        });
+        observer.observe(document.body, {
+          subtree: true,
+          childList: true,
+          characterData: true,
+        });
+        view.__yoinkRailCountWatch = {
+          stop: () => {
+            observer.disconnect();
+            sample();
+            const found = mismatches[0] ?? null;
+            delete view.__yoinkRailCountWatch;
+            return found;
+          },
+        };
+      })()`);
+      let runError: unknown;
+      try {
+        await run();
+      } catch (error) {
+        runError = error;
+      }
+      const mismatch = (await page.evaluate(
+        'window.__yoinkRailCountWatch ? window.__yoinkRailCountWatch.stop() : null'
+      )) as string | null;
+      if (runError !== undefined) {
+        throw runError;
+      }
+      if (mismatch !== null) {
+        throw new Error(`Sidebar count diverged from the open rows: ${mismatch}`);
+      }
+    },
+
     async shouldSeeRailLabelOnOneLine(label: string): Promise<void> {
       const text = page.locator(`[data-rail-label="${label}"] [data-rail-label-text]`).first();
       await expect(text).toBeVisible();
@@ -3673,6 +3735,10 @@ export const createPlaywrightActor = (
       await tasksPage.typeCreateTitle(text);
     },
 
+    async replaceCreateTaskTitle(text: string): Promise<void> {
+      await tasksPage.createTitleInput().fill(text);
+    },
+
     async pressEnterOnCreateTaskTitle(): Promise<void> {
       await tasksPage.pressEnterOnCreateTitle();
     },
@@ -3705,6 +3771,31 @@ export const createPlaywrightActor = (
 
     async shouldSeeCreateTaskError(message: string): Promise<void> {
       await expect(visibleUndoToast(message)).toBeVisible();
+    },
+
+    async holdWorkListReads(): Promise<{ release: () => void }> {
+      let holding = true;
+      let open: () => void = () => {};
+      const gate = new Promise<void>((resolve) => {
+        open = () => {
+          holding = false;
+          resolve();
+        };
+      });
+      await page.route(
+        (url) => url.pathname === '/web-api/work/lists' || url.pathname === '/api/work/lists',
+        async (route) => {
+          if (route.request().method() !== 'GET') {
+            await route.continue();
+            return;
+          }
+          if (holding) {
+            await gate;
+          }
+          await route.continue().catch(() => undefined);
+        }
+      );
+      return { release: open };
     },
 
     async routeTaskCreates(
@@ -5681,6 +5772,19 @@ export const createPlaywrightActor = (
     async openMobileTasksRail(): Promise<void> {
       await appRail.openMobileDrawer();
       await expect(appRail.mobileTasks()).toBeVisible();
+    },
+
+    async closeMobileTasksRail(): Promise<void> {
+      if (!(await appRail.mobileDrawerIsInteractable())) {
+        return;
+      }
+      const overlay = page.locator('[data-slot="drawer-overlay"]');
+      const box = await overlay.boundingBox();
+      if (!box) {
+        throw new Error('mobile tasks rail overlay is not on screen');
+      }
+      await page.mouse.click(box.x + box.width - 12, box.y + Math.min(box.height / 2, 240));
+      await expect(appRail.mobileTasks()).toBeHidden();
     },
 
     async shouldSeeMobileTasksRail(): Promise<void> {

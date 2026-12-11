@@ -5,7 +5,8 @@ import type { BrowserActor } from '@yoink/acceptance-testing';
  * The sidebar count for a list comes from the work-lists query. The rows
  * on the list include creates that are still queued. While several saves
  * run one after another, those two numbers stay equal. A failed save
- * removes that row and the count drops with it.
+ * removes that row and the count drops with it. An item added as
+ * the last queued save settles does not let the count fall behind.
  *
  * The create request is held or failed at the browser edge. The API
  * behind a continued create is the real one.
@@ -52,6 +53,14 @@ usingDrivers(['playwright'] as const, (ctx) => {
         const failHeld = new Promise<void>((resolve) => {
           releaseFail = resolve;
         });
+        let releaseJam: () => void = () => {};
+        const jamHeld = new Promise<void>((resolve) => {
+          releaseJam = resolve;
+        });
+        let releaseHoney: () => void = () => {};
+        const honeyHeld = new Promise<void>((resolve) => {
+          releaseHoney = resolve;
+        });
 
         await alice.routeTaskCreates(async (create) => {
           seen += 1;
@@ -64,6 +73,16 @@ usingDrivers(['playwright'] as const, (ctx) => {
           if (index === 4) {
             await failHeld;
             await create.fail();
+            return;
+          }
+          if (index === 5) {
+            await jamHeld;
+            await create.continue();
+            return;
+          }
+          if (index === 6) {
+            await honeyHeld;
+            await create.continue();
             return;
           }
           await create.continue();
@@ -129,6 +148,30 @@ usingDrivers(['playwright'] as const, (ctx) => {
         await alice.shouldSeeCreateTaskError('Failed to create task');
         await alice.shouldSeeCreateTaskTitle('Broken');
         await shot('failure', true);
+
+        const workLists = await alice.holdWorkListReads();
+        await alice.replaceCreateTaskTitle('Jam');
+        await alice.pressEnterOnCreateTaskTitle();
+        await expect.poll(() => seen).toBe(5);
+        await expectSidebarMatchesVisible(['Milk', 'Eggs', 'Bread', 'Jam']);
+
+        await alice.shouldKeepRailListCountMatchedDuring(
+          listId,
+          async () => {
+            const honey = (async () => {
+              await alice.typeCreateTaskTitle('Honey');
+              await alice.pressEnterOnCreateTaskTitle();
+            })();
+            releaseJam();
+            await honey;
+            await expect.poll(() => seen).toBe(6);
+            await alice.shouldSeeOpenTasksInOrder(['Milk', 'Eggs', 'Bread', 'Jam', 'Honey']);
+            workLists.release();
+            await alice.shouldSeeRailListCount(listId, 5);
+          },
+          'atLeast'
+        );
+        releaseHoney();
       });
     });
   }

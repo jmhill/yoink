@@ -596,7 +596,7 @@ function TasksPage() {
           await saveQueuedCreate(next);
         } finally {
           queueRef.current = settleTaskCreate(queueRef.current, next.id);
-          await workListCounts.releaseIfIdle(queueRef.current.items.length === 0);
+          await workListCounts.releaseIfIdle(() => queueRef.current.items.length === 0);
           void invalidateLiveQueries(queryClient).catch(() => undefined);
         }
       }

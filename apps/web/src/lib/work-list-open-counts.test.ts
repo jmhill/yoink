@@ -5,6 +5,7 @@ import {
   dropWorkListCreate,
   emptyWorkListCountHold,
   isHoldingWorkListCounts,
+  reconcileWorkListCountAfterCancel,
   requestWorkListCountReconcile,
   shareWorkListCounts,
   workListCountOverlay,
@@ -189,6 +190,45 @@ describe('work list count hold', () => {
     expect(requestWorkListCountReconcile(emptyWorkListCountHold())).toEqual(
       emptyWorkListCountHold()
     );
+  });
+
+  it('does not accept the next fetch when a create is credited during the cancel', () => {
+    const server = page({ groceries: 1, errands: 0, unlisted: 0 });
+    const idle = creditWorkListCreate(
+      emptyWorkListCountHold(),
+      { id: 'saved', listId: groceries },
+      server
+    );
+    const startedGeneration = idle.generation;
+    const duringCancel = creditWorkListCreate(idle, { id: 'next', listId: groceries }, server);
+    const after = reconcileWorkListCountAfterCancel({
+      hold: duringCancel,
+      startedGeneration,
+      queueEmpty: true,
+    });
+    expect(after).toBe(duringCancel);
+    expect(after.acceptNextFetch).toBe(false);
+    expect(after.generation).toBe(startedGeneration + 1);
+    const shared = shareWorkListCounts({
+      hold: after,
+      fetched: page({ groceries: 1, errands: 0, unlisted: 0 }),
+    });
+    expect(countOf(shared.page, groceries)).toBe(3);
+    expect(isHoldingWorkListCounts(shared.hold)).toBe(true);
+    expect(
+      reconcileWorkListCountAfterCancel({
+        hold: idle,
+        startedGeneration,
+        queueEmpty: false,
+      }).acceptNextFetch
+    ).toBe(false);
+    expect(
+      reconcileWorkListCountAfterCancel({
+        hold: idle,
+        startedGeneration,
+        queueEmpty: true,
+      }).acceptNextFetch
+    ).toBe(true);
   });
 
   it('counts an unlisted create on the unlisted total', () => {

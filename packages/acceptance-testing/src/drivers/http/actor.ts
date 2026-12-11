@@ -1302,9 +1302,18 @@ export const createHttpActor = (
 
     async shouldKeepRailListCountMatchedDuring(
       _listId: string,
-      _run: () => Promise<void>
+      _run: () => Promise<void>,
+      _mode?: 'equal' | 'atLeast'
     ): Promise<void> {
       throw new UnsupportedOperationError('shouldKeepRailListCountMatchedDuring', 'http');
+    },
+
+    async holdWorkListReads(): Promise<{ release: () => void }> {
+      throw new UnsupportedOperationError('holdWorkListReads', 'http');
+    },
+
+    async replaceCreateTaskTitle(_text: string): Promise<void> {
+      throw new UnsupportedOperationError('replaceCreateTaskTitle', 'http');
     },
 
     async shouldSeeRailLabelOnOneLine(_label: string): Promise<void> {

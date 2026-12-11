@@ -36,6 +36,11 @@ export type WorkListCountHold = {
   credits: readonly PendingWorkListCreate[];
   /** The next work-lists fetch is the server page; drop the hold. */
   acceptNextFetch: boolean;
+  /**
+   * Bumped on every new credit. A reconcile that started earlier must
+   * not accept the next fetch after this moves.
+   */
+  generation: number;
 };
 
 export type WorkListCountOverlay =
@@ -46,7 +51,7 @@ const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null;
 
 export function emptyWorkListCountHold(): WorkListCountHold {
-  return { baseline: null, credits: [], acceptNextFetch: false };
+  return { baseline: null, credits: [], acceptNextFetch: false, generation: 0 };
 }
 
 export function isWorkListOpenCountPage(value: unknown): value is WorkListOpenCountPage {
@@ -83,6 +88,7 @@ export function creditWorkListCreate(
     baseline: hold.baseline ?? currentPage,
     credits: [...hold.credits, credit],
     acceptNextFetch: false,
+    generation: hold.generation + 1,
   };
 }
 
@@ -115,6 +121,23 @@ export function requestWorkListCountReconcile(hold: WorkListCountHold): WorkList
     return hold;
   }
   return { ...hold, acceptNextFetch: true };
+}
+
+/**
+ * Accept the next fetch only when the burst that went idle is still the
+ * current one. A credit during `cancelQueries` bumps the generation and
+ * leaves the hold in place, even if the idle flag captured before the
+ * await is still true.
+ */
+export function reconcileWorkListCountAfterCancel(options: {
+  hold: WorkListCountHold;
+  startedGeneration: number;
+  queueEmpty: boolean;
+}): WorkListCountHold {
+  if (!options.queueEmpty || options.hold.generation !== options.startedGeneration) {
+    return options.hold;
+  }
+  return requestWorkListCountReconcile(options.hold);
 }
 
 export function workListsWithPendingCreates<T extends WorkListOpenCountPage>(
@@ -222,19 +245,18 @@ export function shareWorkListCounts(options: {
 const WORK_LISTS_KEY = ['work', 'lists'] as const;
 
 const EMPTY_HOLD = emptyWorkListCountHold();
-let currentHold: WorkListCountHold = EMPTY_HOLD;
-
-const replaceHold = (next: WorkListCountHold): void => {
-  currentHold = next;
-};
 
 const currentWorkListPage = (queryClient: QueryClient): WorkListOpenCountPage | null => {
   const current = queryClient.getQueryData(WORK_LISTS_KEY);
   return isWorkListOpenCountPage(current) ? current : null;
 };
 
+type WorkListCountStore = { current: WorkListCountHold };
+
 type WorkListCountContextValue = {
   hold: WorkListCountHold;
+  /** Latest hold, including updates that have not re-rendered yet. */
+  holdRef: WorkListCountStore;
   setHold: (next: WorkListCountHold) => void;
 };
 
@@ -243,14 +265,16 @@ const WorkListCountContext = createContext<WorkListCountContextValue | null>(nul
 /**
  * Sidebar and the task list both read this hold. Updating it is a normal
  * React state change, so it lands in the same commit as the open rows.
+ * The ref is the same hold for the query cache, which notifies outside React.
  */
 export function WorkListCountProvider({ children }: { children: ReactNode }) {
+  const holdRef = useRef<WorkListCountHold>(EMPTY_HOLD);
   const [hold, setHoldState] = useState<WorkListCountHold>(EMPTY_HOLD);
   const setHold = useCallback((next: WorkListCountHold) => {
-    replaceHold(next);
+    holdRef.current = next;
     setHoldState(next);
   }, []);
-  const value = useMemo(() => ({ hold, setHold }), [hold, setHold]);
+  const value = useMemo(() => ({ hold, holdRef, setHold }), [hold, setHold]);
   return createElement(WorkListCountContext.Provider, { value }, children);
 }
 
@@ -276,15 +300,20 @@ export function useWorkListCountPage<T extends WorkListOpenCountPage>(
 export function useWorkListCountHold(queryClient: QueryClient): {
   credit: (credit: PendingWorkListCreate) => void;
   drop: (id: string) => void;
-  releaseIfIdle: (queueEmpty: boolean) => Promise<void>;
+  releaseIfIdle: (queueIsEmpty: () => boolean) => Promise<void>;
 } {
   const counts = useContext(WorkListCountContext);
-  const setHoldRef = useRef(counts?.setHold);
-  setHoldRef.current = counts?.setHold;
+  const fallbackRef = useRef<WorkListCountHold>(EMPTY_HOLD);
+  const holdRef = counts?.holdRef ?? fallbackRef;
+  const publishRef = useRef(counts?.setHold);
+  publishRef.current = counts?.setHold;
   const shareRef = useRef<(oldData: unknown, newData: unknown) => unknown>((oldData, newData) => {
-    const shared = shareWorkListCounts({ hold: currentHold, fetched: newData });
-    replaceHold(shared.hold);
-    setHoldRef.current?.(shared.hold);
+    const shared = shareWorkListCounts({ hold: holdRef.current, fetched: newData });
+    if (publishRef.current) {
+      publishRef.current(shared.hold);
+    } else {
+      holdRef.current = shared.hold;
+    }
     if (shared.page === newData) {
       return replaceEqualDeep(oldData, newData);
     }
@@ -312,26 +341,33 @@ export function useWorkListCountHold(queryClient: QueryClient): {
   }, [queryClient]);
 
   const setHold = (next: WorkListCountHold): void => {
-    if (!counts) {
-      replaceHold(next);
+    if (publishRef.current) {
+      publishRef.current(next);
       return;
     }
-    counts.setHold(next);
+    holdRef.current = next;
   };
 
   return {
     credit: (credit) => {
-      setHold(creditWorkListCreate(currentHold, credit, currentWorkListPage(queryClient)));
+      setHold(creditWorkListCreate(holdRef.current, credit, currentWorkListPage(queryClient)));
     },
     drop: (id) => {
-      setHold(dropWorkListCreate(currentHold, id));
+      setHold(dropWorkListCreate(holdRef.current, id));
     },
-    releaseIfIdle: async (queueEmpty) => {
-      if (!queueEmpty || !isHoldingWorkListCounts(currentHold)) {
+    releaseIfIdle: async (queueIsEmpty) => {
+      if (!queueIsEmpty() || !isHoldingWorkListCounts(holdRef.current)) {
         return;
       }
+      const startedGeneration = holdRef.current.generation;
       await queryClient.cancelQueries({ queryKey: WORK_LISTS_KEY });
-      setHold(requestWorkListCountReconcile(currentHold));
+      setHold(
+        reconcileWorkListCountAfterCancel({
+          hold: holdRef.current,
+          startedGeneration,
+          queueEmpty: queueIsEmpty(),
+        })
+      );
     },
   };
 }

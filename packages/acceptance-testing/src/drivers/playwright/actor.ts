@@ -1853,10 +1853,12 @@ export const createPlaywrightActor = (
 
     async shouldKeepRailListCountMatchedDuring(
       listId: string,
-      run: () => Promise<void>
+      run: () => Promise<void>,
+      mode: 'equal' | 'atLeast' = 'equal'
     ): Promise<void> {
       await page.evaluate(`(() => {
         const id = ${JSON.stringify(listId)};
+        const mode = ${JSON.stringify(mode)};
         const view = window;
         const mismatches = [];
         const sample = () => {
@@ -1865,7 +1867,11 @@ export const createPlaywrightActor = (
           );
           const rail = document.querySelector('[data-rail-list-count="' + id + '"]');
           const count = rail && rail.textContent ? rail.textContent.trim() : '';
-          if (count !== String(titles.length) && mismatches.length === 0) {
+          const countNumber = count.length > 0 ? Number(count) : NaN;
+          const dropped = mode === 'atLeast'
+            ? !(countNumber >= titles.length)
+            : count !== String(titles.length);
+          if (dropped && mismatches.length === 0) {
             mismatches.push(
               'rail ' + (count.length > 0 ? count : 'missing') + ' vs ' + titles.length + ' [' + titles.join(', ') + ']'
             );
@@ -3729,6 +3735,10 @@ export const createPlaywrightActor = (
       await tasksPage.typeCreateTitle(text);
     },
 
+    async replaceCreateTaskTitle(text: string): Promise<void> {
+      await tasksPage.createTitleInput().fill(text);
+    },
+
     async pressEnterOnCreateTaskTitle(): Promise<void> {
       await tasksPage.pressEnterOnCreateTitle();
     },
@@ -3761,6 +3771,31 @@ export const createPlaywrightActor = (
 
     async shouldSeeCreateTaskError(message: string): Promise<void> {
       await expect(visibleUndoToast(message)).toBeVisible();
+    },
+
+    async holdWorkListReads(): Promise<{ release: () => void }> {
+      let holding = true;
+      let open: () => void = () => {};
+      const gate = new Promise<void>((resolve) => {
+        open = () => {
+          holding = false;
+          resolve();
+        };
+      });
+      await page.route(
+        (url) => url.pathname === '/web-api/work/lists' || url.pathname === '/api/work/lists',
+        async (route) => {
+          if (route.request().method() !== 'GET') {
+            await route.continue();
+            return;
+          }
+          if (holding) {
+            await gate;
+          }
+          await route.continue().catch(() => undefined);
+        }
+      );
+      return { release: open };
     },
 
     async routeTaskCreates(

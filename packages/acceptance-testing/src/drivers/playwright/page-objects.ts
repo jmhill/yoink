@@ -17,6 +17,10 @@ import {
 } from './tasks-board-url.js';
 import { waitForSettledOpenDialog, waitForSettledOpenSheet } from './walkthrough-screenshots.js';
 import {
+  installSignupRedirectTimerProbe,
+  watchSignupRedirect,
+} from './signup-redirect-probe.js';
+import {
   isNamedListCollectionUrl,
   isNamedListItemUrl,
   isProjectItemUrl,
@@ -58,6 +62,7 @@ export class SignupPage {
   constructor(private readonly page: Page) {}
 
   async goto(code?: string): Promise<void> {
+    await installSignupRedirectTimerProbe(this.page);
     const url = code ? `/signup?code=${code}` : '/signup';
     await this.page.goto(url);
   }
@@ -114,13 +119,25 @@ export class SignupPage {
    */
   async waitForRedirect(): Promise<void> {
     const budgetMs = 5_000;
-    const deadline = Date.now() + budgetMs;
-    await this.page.waitForURL('/', { timeout: budgetMs, waitUntil: 'commit' });
-    const remainingMs = Math.max(1, deadline - Date.now());
-    await this.page.getByTestId('quick-capture-input').waitFor({
-      state: 'visible',
-      timeout: remainingMs,
-    });
+    const waitStartedAt = Date.now();
+    const deadline = waitStartedAt + budgetMs;
+    const watch = watchSignupRedirect(this.page, waitStartedAt);
+    try {
+      await this.page.waitForURL('/', { timeout: budgetMs, waitUntil: 'commit' });
+      const urlReturnedAt = Date.now();
+      const remainingMs = Math.max(1, deadline - urlReturnedAt);
+      watch.markUrlReturned(urlReturnedAt);
+      await this.page.getByTestId('quick-capture-input').waitFor({
+        state: 'visible',
+        timeout: remainingMs,
+      });
+      await watch.finish(false);
+    } catch (error) {
+      await watch.finish(true);
+      throw error;
+    } finally {
+      watch.stop();
+    }
   }
 
   async hasError(): Promise<boolean> {

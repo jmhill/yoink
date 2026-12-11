@@ -42,6 +42,7 @@ export type {
   TokenRouteCall,
   TokenRouteResult,
   TokenRouteSurface,
+  TaskCreateIntercept,
 } from './dsl/index.js';
 
 export type { Admin } from './dsl/index.js';

@@ -3665,6 +3665,63 @@ export const createPlaywrightActor = (
       return task;
     },
 
+    async focusCreateTaskTitle(): Promise<void> {
+      await tasksPage.focusCreateTitle();
+    },
+
+    async typeCreateTaskTitle(text: string): Promise<void> {
+      await tasksPage.typeCreateTitle(text);
+    },
+
+    async pressEnterOnCreateTaskTitle(): Promise<void> {
+      await tasksPage.pressEnterOnCreateTitle();
+    },
+
+    async shouldSeeCreateTaskTitle(value: string): Promise<void> {
+      await expect(tasksPage.createTitleInput()).toHaveValue(value);
+    },
+
+    async shouldHaveKeptCreateTitleFocus(): Promise<void> {
+      const input = tasksPage.createTitleInput();
+      await expect(input).toBeFocused();
+      await expect(input).toBeEnabled();
+      expect(await tasksPage.createTitleFocusRecord()).toEqual({
+        blurred: false,
+        disabled: false,
+      });
+    },
+
+    async shouldSeeSavedOpenTasksInOrder(titles: string[]): Promise<void> {
+      await expect
+        .poll(async () => {
+          const tasks = await tasksPage.getOpenTasks();
+          if (tasks.some((task) => task.id.startsWith('temp-'))) {
+            return null;
+          }
+          return tasks.map((task) => task.title);
+        }, { timeout: 10_000 })
+        .toEqual(titles);
+    },
+
+    async shouldSeeCreateTaskError(message: string): Promise<void> {
+      await expect(visibleUndoToast(message)).toBeVisible();
+    },
+
+    async routeTaskCreates(
+      handle: (create: {
+        title: string;
+        continue: () => Promise<void>;
+        fail: () => Promise<void>;
+      }) => Promise<void>
+    ): Promise<void> {
+      await tasksPage.routeTaskCreates(handle);
+    },
+
+    async emulateCpuThrottle(rate: number): Promise<void> {
+      const session = await page.context().newCDPSession(page);
+      await session.send('Emulation.setCPUThrottlingRate', { rate });
+    },
+
     async openRailCapture(): Promise<void> {
       const desktop = await appRail.isDesktopSurface();
       await openRailDestination(desktop ? 'Capture' : 'Inbox', async () => {

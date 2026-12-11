@@ -100,6 +100,7 @@ export type {
   TokenRouteCall,
   TokenRouteResult,
   TokenRouteSurface,
+  TaskCreateIntercept,
 } from './actor.js';
 export type { Admin } from './admin.js';
 export type { Health } from './health.js';

@@ -5,6 +5,7 @@ import {
   MAKE_MEMBER_LABEL,
   THE_OWNER_CANT_BE_REMOVED_MESSAGE,
 } from '@yoink/api-contracts';
+import type { TaskCreateIntercept } from '../../dsl/actor.js';
 import type { TaskFilter } from '../../dsl/types.js';
 import { dropPointForOpenTaskSlot } from './open-task-slot-drop.js';
 import {
@@ -1384,6 +1385,111 @@ export class TasksPage {
   async quickAdd(title: string): Promise<void> {
     await this.page.locator('#create-task-title').fill(title);
     await this.page.getByRole('button', { name: 'Add', exact: true }).click();
+  }
+
+  createTitleInput() {
+    return this.page.locator('#create-task-title');
+  }
+
+  /**
+   * Focus the add box, then record any later blur or disabled attribute.
+   * The click itself is not a failure — the watch starts after focus lands.
+   */
+  async focusCreateTitle(): Promise<void> {
+    const input = this.createTitleInput();
+    await expect(input).toBeVisible();
+    await input.click();
+    await expect(input).toBeFocused();
+    await this.page.evaluate(`(() => {
+      const input = document.querySelector('#create-task-title');
+      if (!(input instanceof HTMLInputElement)) {
+        throw new Error('create title field is missing');
+      }
+      const record = { blurred: false, disabled: false };
+      window.__yoinkCreateTitleFocus = record;
+      input.addEventListener('blur', () => {
+        record.blurred = true;
+      });
+      const observer = new MutationObserver(() => {
+        if (input.disabled) {
+          record.disabled = true;
+        }
+      });
+      observer.observe(input, { attributes: true, attributeFilter: ['disabled'] });
+    })()`);
+  }
+
+  async typeCreateTitle(text: string): Promise<void> {
+    await this.createTitleInput().pressSequentially(text, { delay: 20 });
+  }
+
+  async pressEnterOnCreateTitle(): Promise<void> {
+    await this.createTitleInput().press('Enter');
+  }
+
+  async createTitleFocusRecord(): Promise<{ blurred: boolean; disabled: boolean }> {
+    const record: unknown = await this.page.evaluate('window.__yoinkCreateTitleFocus');
+    if (typeof record !== 'object' || record === null) {
+      throw new Error('create-title focus watch was not armed');
+    }
+    const blurred = 'blurred' in record ? record.blurred : undefined;
+    const disabled = 'disabled' in record ? record.disabled : undefined;
+    if (typeof blurred !== 'boolean' || typeof disabled !== 'boolean') {
+      throw new Error('create-title focus watch was not armed');
+    }
+    return { blurred, disabled };
+  }
+
+  /**
+   * Intercept task creates only. GET list refreshes and every other request
+   * continue to the API.
+   */
+  async routeTaskCreates(handle: (create: TaskCreateIntercept) => Promise<void>): Promise<void> {
+    await this.page.route(
+      (url) => url.pathname === '/web-api/tasks' || url.pathname === '/api/tasks',
+      async (route) => {
+        if (route.request().method() !== 'POST') {
+          await route.continue();
+          return;
+        }
+        let title = '';
+        try {
+          const raw: unknown = route.request().postDataJSON();
+          if (
+            typeof raw === 'object' &&
+            raw !== null &&
+            'title' in raw &&
+            typeof raw.title === 'string'
+          ) {
+            title = raw.title;
+          }
+        } catch {
+          title = '';
+        }
+        let settled = false;
+        await handle({
+          title,
+          continue: async () => {
+            if (settled) {
+              return;
+            }
+            settled = true;
+            await route.continue();
+          },
+          fail: async () => {
+            if (settled) {
+              return;
+            }
+            settled = true;
+            await route.fulfill({
+              status: 500,
+              contentType: 'application/json',
+              body: JSON.stringify({ message: 'create failed' }),
+            });
+          },
+        });
+      }
+    );
   }
 
   async setTitle(title: string): Promise<void> {

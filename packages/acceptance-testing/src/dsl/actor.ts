@@ -1780,6 +1780,57 @@ export type BrowserActorOperations = {
   addTaskOnCurrentView(title: string): Promise<Task>;
 
   /**
+   * Focus the add-task title and start watching it. A later check fails if
+   * the caret left the box or the box was disabled.
+   */
+  focusCreateTaskTitle(): Promise<void>;
+
+  /**
+   * Type into the add-task title without submitting. Appends to whatever is
+   * already in the box.
+   */
+  typeCreateTaskTitle(text: string): Promise<void>;
+
+  /**
+   * Press Enter in the add-task title.
+   */
+  pressEnterOnCreateTaskTitle(): Promise<void>;
+
+  /**
+   * Assert the add-task title currently shows this text.
+   */
+  shouldSeeCreateTaskTitle(value: string): Promise<void>;
+
+  /**
+   * Assert the caret is still in the add-task title, the box is enabled,
+   * and it never blurred or became disabled since it was focused.
+   */
+  shouldHaveKeptCreateTitleFocus(): Promise<void>;
+
+  /**
+   * Assert open tasks on the current pile, in order, after each row has a
+   * saved id (no in-flight stand-in).
+   */
+  shouldSeeSavedOpenTasksInOrder(titles: string[]): Promise<void>;
+
+  /**
+   * Assert the short error toast for a failed add.
+   */
+  shouldSeeCreateTaskError(message: string): Promise<void>;
+
+  /**
+   * Browser-edge override for task creates. The test decides whether each
+   * create waits and then hits the API, or fails in the browser. Other
+   * requests are left alone.
+   */
+  routeTaskCreates(handle: (create: TaskCreateIntercept) => Promise<void>): Promise<void>;
+
+  /**
+   * Slow the browser's CPU. Used to repeat a browser test under throttle.
+   */
+  emulateCpuThrottle(rate: number): Promise<void>;
+
+  /**
    * Open Capture from the desktop section row, or Inbox from the phone
    * drawer. Lands on the capture pane (`/`), not Tasks.
    */
@@ -2767,6 +2818,16 @@ export type BrowserActorOperations = {
  * Only returned by the Playwright driver.
  */
 export type BrowserActor = CoreActor & BrowserActorOperations;
+
+/**
+ * One in-flight task create, seen from the browser.
+ * `continue` sends it to the API. `fail` answers 500 and does not.
+ */
+export type TaskCreateIntercept = {
+  title: string;
+  continue: () => Promise<void>;
+  fail: () => Promise<void>;
+};
 
 /**
  * Full Actor interface (union of all capabilities).

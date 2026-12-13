@@ -1,0 +1,26 @@
+{
+  "id": "data-model",
+  "title": "Data model",
+  "extractor": {
+    "command": [
+      "node",
+      "--disable-warning=ExperimentalWarning",
+      "projections/data-model/extract.mjs"
+    ],
+    "access": "files",
+    "sources": [
+      "projections/data-model/extract.mjs",
+      "projections/data-model/schema.mjs"
+    ]
+  },
+  "execution": {
+    "scope": [
+      "apps/api/src/platform/database/migrations"
+    ],
+    "timeoutMs": 60000
+  },
+  "renderer": "database",
+  "tokens": {
+    "estimator": "1"
+  }
+}

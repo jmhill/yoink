@@ -1,0 +1,86 @@
+# Tests for the early-removal rule. `projections check -p http-routes` runs them.
+format: projections.comparator-tests
+version: 0
+
+cases:
+  - name: removing an alias route before its sunset is called out
+    before:
+      extraction:
+        protocolVersion: 0
+        schema: api/v0
+        volatile:
+          - {collection: entities, kinds: [route], path: /data/retirementStillOpen}
+        entities:
+          - id: "route:GET /api/captures"
+            kind: route
+            label: "GET /api/captures"
+            data:
+              signature: "combined apps/api/src/edges/public-api/v1/captures.ts retires 2027-03-01"
+              retiresOn: "2027-03-01"
+              retirementStillOpen: true
+        relationships: []
+    after:
+      extraction:
+        protocolVersion: 0
+        schema: api/v0
+        volatile:
+          - {collection: entities, kinds: [route], path: /data/retirementStillOpen}
+        entities: []
+        relationships: []
+    expect:
+      changes:
+        - item: "route:GET /api/captures"
+          status: removed
+          summary: "Removed `GET /api/captures` before its retirement date of 2027-03-01. The legacy /api alias stays until that sunset (issue #295)."
+
+  - name: removing a route after its sunset is an ordinary removal
+    before:
+      extraction:
+        protocolVersion: 0
+        schema: api/v0
+        volatile:
+          - {collection: entities, kinds: [route], path: /data/retirementStillOpen}
+        entities:
+          - id: "route:GET /api/captures"
+            kind: route
+            label: "GET /api/captures"
+            data:
+              signature: "combined apps/api/src/edges/public-api/v1/captures.ts retires 2027-03-01"
+              retiresOn: "2027-03-01"
+              retirementStillOpen: false
+        relationships: []
+    after:
+      extraction:
+        protocolVersion: 0
+        schema: api/v0
+        entities: []
+        relationships: []
+    expect:
+      changes:
+        - item: "route:GET /api/captures"
+          status: removed
+          summary: null
+
+  - name: removing a route with no retirement date is an ordinary removal
+    before:
+      extraction:
+        protocolVersion: 0
+        schema: api/v0
+        entities:
+          - id: "route:GET /api/health"
+            kind: route
+            label: "GET /api/health"
+            data:
+              signature: "none apps/api/src/edges/ops/orpc-health-routes.ts"
+        relationships: []
+    after:
+      extraction:
+        protocolVersion: 0
+        schema: api/v0
+        entities: []
+        relationships: []
+    expect:
+      changes:
+        - item: "route:GET /api/health"
+          status: removed
+          summary: null

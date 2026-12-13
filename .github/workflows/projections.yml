@@ -1,0 +1,35 @@
+name: Projections
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  projections:
+    name: Projections
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@0c366fd6a839edf440554fa01a7085ccba70ac98 # v4
+        with:
+          persist-credentials: false
+
+      - name: Install Node
+        uses: jdx/mise-action@e6a8b3978addb5a52f2b4cd9d91eafa7f0ab959d # v4.2.0
+
+      # Custom extractors need trust. enforce is off so an advisory rule
+      # does not fail the job. fail-on-error is off so a projection problem
+      # does not fail the build. The action uploads this run's extractions;
+      # compare them with `projections compare --ci`.
+      - name: Project
+        uses: githubnext/projections@v0
+        with:
+          trust: true
+          enforce: false
+          fail-on-error: false

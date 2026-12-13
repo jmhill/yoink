@@ -3,6 +3,9 @@ node_modules
 
 # Build outputs
 dist
+# The overview renderer bundle is what the viewer loads.
+!.github/projections/overview/renderer/dist/
+!.github/projections/overview/renderer/dist/**
 *.tsbuildinfo
 
 # Data and cache

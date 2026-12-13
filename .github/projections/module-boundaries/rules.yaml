@@ -1,0 +1,29 @@
+# A domain layer does not import an adapter, an HTTP edge, or persistence.
+# Advisory: the projection step reports a violation and does not fail the build.
+format: projections.rules
+version: 0
+
+selectors:
+  entities:
+    domain:
+      description: A domain layer inside apps/api.
+      kind: module
+      data:
+        layer: domain
+    adapter:
+      description: An infrastructure adapter, an HTTP edge, or persistence.
+      kind: module
+      where: "item.data.layer == 'infrastructure' || item.data.layer == 'http' || item.data.layer == 'persistence'"
+  relationships: {}
+
+rules:
+  - id: domain-never-imports-adapter
+    description: A domain layer does not import an adapter, an HTTP edge, or persistence.
+    enforcement: advisory
+    never:
+      select:
+        from: domain
+        to: adapter
+        via:
+          kind: imports
+      reach: direct

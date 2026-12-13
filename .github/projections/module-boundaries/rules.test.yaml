@@ -1,0 +1,56 @@
+format: projections.rule-tests
+version: 0
+
+cases:
+  - name: a domain layer importing an HTTP edge is a violation
+    rules: [domain-never-imports-adapter]
+    extraction:
+      protocolVersion: 0
+      schema: graph/v0
+      entities:
+        - id: module:captures/domain
+          kind: module
+          label: captures/domain
+          data: {name: captures/domain, layer: domain}
+        - id: module:edges/web
+          kind: module
+          label: edges/web
+          data: {name: edges/web, layer: http}
+      relationships:
+        - id: imports:module:captures/domain/module:edges/web
+          kind: imports
+          from: module:captures/domain
+          to: module:edges/web
+    expect:
+      domain-never-imports-adapter:
+        outcome: violation
+        violations:
+          - from: module:captures/domain
+            to: module:edges/web
+
+  - name: a domain layer that only imports application conforms
+    rules: [domain-never-imports-adapter]
+    extraction:
+      protocolVersion: 0
+      schema: graph/v0
+      entities:
+        - id: module:captures/domain
+          kind: module
+          label: captures/domain
+          data: {name: captures/domain, layer: domain}
+        - id: module:captures/application
+          kind: module
+          label: captures/application
+          data: {name: captures/application, layer: application}
+        - id: module:edges/web
+          kind: module
+          label: edges/web
+          data: {name: edges/web, layer: http}
+      relationships:
+        - id: imports:module:captures/domain/module:captures/application
+          kind: imports
+          from: module:captures/domain
+          to: module:captures/application
+    expect:
+      domain-never-imports-adapter:
+        outcome: pass

@@ -1,0 +1,79 @@
+{
+  "format": "projections.scenarios",
+  "version": 0,
+  "title": "What changed",
+  "renderer": "overview",
+  "scenarios": [
+    {
+      "id": "foreign-key",
+      "title": "project_notes loses its project foreign key",
+      "description": "One database item removed. The API and the modules are unchanged, so those layers say so.",
+      "before": {
+        "protocolVersion": 0,
+        "schema": "graph/v0",
+        "entities": [
+          {"id": "table:project_notes", "kind": "table", "label": "project_notes", "data": {"area": "database", "group": "project_notes"}},
+          {"id": "column:project_notes/project_id", "kind": "column", "label": "project_id", "data": {"area": "database", "group": "project_notes", "type": "TEXT"}},
+          {"id": "constraint:project_notes/foreign-key/project_id", "kind": "constraint", "label": "foreign-key (project_id)", "data": {"area": "database", "group": "project_notes", "type": "foreign-key", "target": "projects", "columns": ["project_id"]}},
+          {"id": "route:GET /api/health", "kind": "route", "label": "GET /api/health", "data": {"area": "api", "group": "ops", "signature": "none apps/api/src/edges/ops/orpc-health-routes.ts"}},
+          {"id": "module:captures/domain", "kind": "module", "label": "captures/domain", "data": {"area": "module", "group": "domain", "layer": "domain"}},
+          {"id": "module:edges/web", "kind": "module", "label": "edges/web", "data": {"area": "module", "group": "http", "layer": "http"}}
+        ],
+        "relationships": [
+          {"id": "imports:module:captures/domain/module:edges/web", "kind": "imports", "from": "module:captures/domain", "to": "module:edges/web", "data": {"area": "module", "group": "domain"}}
+        ]
+      },
+      "after": {
+        "protocolVersion": 0,
+        "schema": "graph/v0",
+        "entities": [
+          {"id": "table:project_notes", "kind": "table", "label": "project_notes", "data": {"area": "database", "group": "project_notes"}},
+          {"id": "column:project_notes/project_id", "kind": "column", "label": "project_id", "data": {"area": "database", "group": "project_notes", "type": "TEXT"}},
+          {"id": "route:GET /api/health", "kind": "route", "label": "GET /api/health", "data": {"area": "api", "group": "ops", "signature": "none apps/api/src/edges/ops/orpc-health-routes.ts"}},
+          {"id": "module:captures/domain", "kind": "module", "label": "captures/domain", "data": {"area": "module", "group": "domain", "layer": "domain"}},
+          {"id": "module:edges/web", "kind": "module", "label": "edges/web", "data": {"area": "module", "group": "http", "layer": "http"}}
+        ],
+        "relationships": [
+          {"id": "imports:module:captures/domain/module:edges/web", "kind": "imports", "from": "module:captures/domain", "to": "module:edges/web", "data": {"area": "module", "group": "domain"}}
+        ]
+      }
+    },
+    {
+      "id": "alias-sunset",
+      "title": "The legacy alias gains its retirement date",
+      "description": "One route's signature changes. The database does not.",
+      "before": {
+        "protocolVersion": 0,
+        "schema": "graph/v0",
+        "entities": [
+          {"id": "route:GET /api/captures", "kind": "route", "label": "GET /api/captures", "data": {"area": "api", "group": "public-alias", "signature": "combined edges/public-api/v1/captures.ts"}},
+          {"id": "table:users", "kind": "table", "label": "users", "data": {"area": "database", "group": "users"}}
+        ],
+        "relationships": []
+      },
+      "after": {
+        "protocolVersion": 0,
+        "schema": "graph/v0",
+        "entities": [
+          {"id": "route:GET /api/captures", "kind": "route", "label": "GET /api/captures", "data": {"area": "api", "group": "public-alias", "signature": "combined edges/public-api/v1/captures.ts retires 2027-03-01"}},
+          {"id": "table:users", "kind": "table", "label": "users", "data": {"area": "database", "group": "users"}}
+        ],
+        "relationships": []
+      }
+    },
+    {
+      "id": "single",
+      "title": "One revision",
+      "extraction": {
+        "protocolVersion": 0,
+        "schema": "graph/v0",
+        "entities": [
+          {"id": "table:users", "kind": "table", "label": "users", "data": {"area": "database", "group": "users"}},
+          {"id": "route:GET /api/health", "kind": "route", "label": "GET /api/health", "data": {"area": "api", "group": "ops", "signature": "none health.ts"}},
+          {"id": "module:kernel", "kind": "module", "label": "kernel", "data": {"area": "module", "group": "kernel", "layer": "kernel"}}
+        ],
+        "relationships": []
+      }
+    }
+  ]
+}

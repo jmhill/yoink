@@ -7,6 +7,7 @@ import {
   neighborShiftPx,
   openTaskIds,
   openTaskOrderChanged,
+  openTaskRowIds,
   orderOpenTasksAfterDragMove,
 } from './open-task-order';
 
@@ -15,6 +16,40 @@ describe('openTaskIds', () => {
     expect(
       openTaskIds([{ id: 'milk' }, { id: 'eggs' }, { id: 'bread' }])
     ).toEqual(['milk', 'eggs', 'bread']);
+  });
+});
+
+describe('openTaskRowIds', () => {
+  it('keeps the drag preview order while a row is being dragged', () => {
+    const orderedIds = ['eggs', 'milk', 'bread'];
+    expect(
+      openTaskRowIds({
+        orderedIds,
+        taskIds: ['milk', 'eggs', 'bread'],
+        dragging: true,
+      })
+    ).toBe(orderedIds);
+  });
+
+  it('returns the same order when it already matches the tasks', () => {
+    const orderedIds = ['milk', 'eggs', 'bread'];
+    expect(
+      openTaskRowIds({
+        orderedIds,
+        taskIds: ['milk', 'eggs', 'bread'],
+        dragging: false,
+      })
+    ).toBe(orderedIds);
+  });
+
+  it('paints the saved id in place of the temporary id', () => {
+    expect(
+      openTaskRowIds({
+        orderedIds: ['temp-milk', 'temp-eggs', 'temp-bread'],
+        taskIds: ['milk', 'eggs', 'temp-bread'],
+        dragging: false,
+      })
+    ).toEqual(['milk', 'eggs', 'temp-bread']);
   });
 });
 

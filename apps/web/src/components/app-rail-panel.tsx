@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import { listClient, projectClient, reviewClient, workClient } from '@/api/client';
 import { useProcessCounts } from '@/lib/use-process-counts';
+import { useWorkListCountPage } from '@/lib/work-list-open-counts';
 import { PILE_SAFETY_CAP } from '@yoink/api-contracts';
 import { CreateNamedListDialog } from '@/components/create-named-list-dialog';
 import { CreateProjectDialog } from '@/components/create-project-dialog';
@@ -804,10 +805,11 @@ export function AppRailPanel({
         ]
       : []
   );
+  const listCounts = useWorkListCountPage(workListsData);
   const listOpenCounts = new Map(
-    workListsData?.lists.map((list) => [list.id, list.openTaskCount]) ?? []
+    listCounts?.lists.map((list) => [list.id, list.openTaskCount]) ?? []
   );
-  const unlistedOpenCount = workListsData?.unlisted.openTaskCount;
+  const unlistedOpenCount = listCounts?.unlisted.openTaskCount;
   const reviewProjects = reviewData?.projects ?? [];
   const reviewBadge = reviewAttentionTotal(reviewProjects, proposals.length);
   const drawerItems = buildAppRailItems({

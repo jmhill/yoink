@@ -804,6 +804,29 @@ export type BrowserActorOperations = {
   shouldSeeRailListCount(listId: string, count: number): Promise<void>;
 
   /**
+   * While `run` is in progress, sample the named list's rail count against
+   * the open rows. `equal` fails when they differ. `atLeast` fails when the
+   * count drops below the rows. One bad sample fails the check.
+   */
+  shouldKeepRailListCountMatchedDuring(
+    listId: string,
+    run: () => Promise<void>,
+    mode?: 'equal' | 'atLeast'
+  ): Promise<void>;
+
+  /**
+   * Hold later GET /work/lists responses until `release`. The page's
+   * current response is left alone. Used so a refetch cannot land until
+   * the test says so.
+   */
+  holdWorkListReads(): Promise<{ release: () => void }>;
+
+  /**
+   * Replace the add-task title. Unlike typing, this does not append.
+   */
+  replaceCreateTaskTitle(text: string): Promise<void>;
+
+  /**
    * Assert a one-word rail label stays on a single line (no Weeke/nd wrap).
    */
   shouldSeeRailLabelOnOneLine(label: string): Promise<void>;
@@ -2518,6 +2541,11 @@ export type BrowserActorOperations = {
    * Open the mobile Tasks rail drawer (menu control).
    */
   openMobileTasksRail(): Promise<void>;
+
+  /**
+   * Close the mobile Tasks rail drawer. No-op when it is already closed.
+   */
+  closeMobileTasksRail(): Promise<void>;
 
   /**
    * Assert the mobile Tasks rail drawer is open (flat rail visible).

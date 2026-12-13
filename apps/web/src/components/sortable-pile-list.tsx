@@ -7,6 +7,7 @@ import {
   neighborShiftPx,
   openTaskIds,
   openTaskOrderChanged,
+  openTaskRowIds,
   orderOpenTasksAfterDragMove,
 } from '@/lib/open-task-order';
 import { trySetPointerCapture } from '@/lib/safe-pointer-capture';
@@ -185,10 +186,15 @@ export function SortablePileList({
   };
 
   const tasksById = new Map(tasks.map((task) => [task.id, task]));
+  const rowIds = openTaskRowIds({
+    orderedIds,
+    taskIds: openTaskIds(tasks),
+    dragging: draggingId !== null,
+  });
 
   return (
     <div ref={listRef} data-sortable-pile="" className="relative space-y-2">
-      {orderedIds.map((id, index) => {
+      {rowIds.map((id, index) => {
         const task = tasksById.get(id);
         if (!task) {
           return null;

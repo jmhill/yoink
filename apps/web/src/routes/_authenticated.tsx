@@ -10,6 +10,7 @@ import {
 } from '@/lib/quick-capture-shortcut';
 import { WhatsNextHost } from '@/components/whats-next-prompt';
 import { PendingImportBanner } from '@/components/pending-import-banner';
+import { WorkListCountProvider } from '@/lib/work-list-open-counts';
 
 export const Route = createFileRoute('/_authenticated')({
   beforeLoad: async ({ location }) => {
@@ -54,11 +55,13 @@ function AuthenticatedLayout() {
   });
 
   return (
-    <div className="min-h-screen bg-background pb-20 md:pb-0 md:pl-80">
-      <PendingImportBanner />
-      <Outlet />
-      <WhatsNextHost />
-      <AppNav />
-    </div>
+    <WorkListCountProvider>
+      <div className="min-h-screen bg-background pb-20 md:pb-0 md:pl-80">
+        <PendingImportBanner />
+        <Outlet />
+        <WhatsNextHost />
+        <AppNav />
+      </div>
+    </WorkListCountProvider>
   );
 }

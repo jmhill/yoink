@@ -7,6 +7,25 @@ export function openTaskIds(tasks: readonly { id: string }[]): string[] {
   return tasks.map((task) => task.id);
 }
 
+/**
+ * Ids to paint. A drag keeps its preview order. Otherwise the current
+ * task ids are used, including when a temporary id has just become the
+ * saved id, so that row is not blank for a frame.
+ */
+export function openTaskRowIds(options: {
+  orderedIds: readonly string[];
+  taskIds: readonly string[];
+  dragging: boolean;
+}): readonly string[] {
+  if (options.dragging) {
+    return options.orderedIds;
+  }
+  const sameOrder =
+    options.orderedIds.length === options.taskIds.length &&
+    options.orderedIds.every((id, index) => id === options.taskIds[index]);
+  return sameOrder ? options.orderedIds : options.taskIds;
+}
+
 export function openTaskOrderChanged(
   before: readonly string[],
   after: readonly string[]

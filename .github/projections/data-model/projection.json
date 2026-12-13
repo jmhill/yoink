@@ -15,7 +15,8 @@
   },
   "execution": {
     "scope": [
-      "apps/api/src/platform/database/migrations"
+      "apps/api/src/platform/database/migrations",
+      "apps/api/src/database/migrations"
     ],
     "timeoutMs": 60000
   },

@@ -1,8 +1,21 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { DatabaseSync } from 'node:sqlite';
 import path from 'node:path';
 
-export const MIGRATIONS_INDEX = 'apps/api/src/platform/database/migrations/index.ts';
+/** Current location, then the folder used before the platform move. */
+export const MIGRATION_DIRECTORIES = [
+  'apps/api/src/platform/database/migrations',
+  'apps/api/src/database/migrations',
+];
+
+export const MIGRATIONS_INDEX = `${MIGRATION_DIRECTORIES[0]}/index.ts`;
+
+export function migrationsDirectory(root) {
+  for (const relative of MIGRATION_DIRECTORIES) {
+    if (existsSync(path.join(root, relative, 'index.ts'))) return relative;
+  }
+  return null;
+}
 
 /**
  * Migration files in the order `index.ts` applies them.
@@ -188,16 +201,21 @@ function constraintId(table, type, columns) {
   return `constraint:${table}/${type}/${columns.join(',')}`;
 }
 
-function evidence(file) {
-  return [{ kind: 'migration', source: `apps/api/src/platform/database/migrations/${file}` }];
+function evidence(directory, file) {
+  return [{ kind: 'migration', source: `${directory}/${file}` }];
 }
 
 export function projectSchema(root) {
-  const indexPath = path.join(root, MIGRATIONS_INDEX);
-  const files = migrationFiles(readFileSync(indexPath, 'utf8'));
+  const directory = migrationsDirectory(root);
+  if (!directory) {
+    throw new Error(
+      `no migration index at ${MIGRATION_DIRECTORIES.map((dir) => `${dir}/index.ts`).join(' or ')}`
+    );
+  }
+  const files = migrationFiles(readFileSync(path.join(root, directory, 'index.ts'), 'utf8'));
   const statements = [];
   for (const file of files) {
-    const source = readFileSync(path.join(root, 'apps/api/src/platform/database/migrations', file), 'utf8');
+    const source = readFileSync(path.join(root, directory, file), 'utf8');
     for (const sql of sqlTexts(source, file)) statements.push({ file, sql });
   }
 
@@ -222,7 +240,7 @@ export function projectSchema(root) {
         kind: 'table',
         label: name,
         data: {},
-        ...(tableFile ? { evidence: evidence(tableFile) } : {}),
+        ...(tableFile ? { evidence: evidence(directory, tableFile) } : {}),
       });
 
       const columns = db.prepare(`PRAGMA table_info(${quoteIdent(name)})`).all();
@@ -239,7 +257,7 @@ export function projectSchema(root) {
             primaryKey: column.pk > 0,
             default: column.dflt_value === null ? null : String(column.dflt_value),
           },
-          ...(tableFile ? { evidence: evidence(tableFile) } : {}),
+          ...(tableFile ? { evidence: evidence(directory, tableFile) } : {}),
         });
         relationships.push({
           id: `contains:${table}/${columnId(name, column.name)}`,
@@ -261,7 +279,7 @@ export function projectSchema(root) {
           kind: 'constraint',
           label: `primary-key (${primaryKeyColumns.join(', ')})`,
           data: { type: 'primary-key', table: name, columns: primaryKeyColumns },
-          ...(tableFile ? { evidence: evidence(tableFile) } : {}),
+          ...(tableFile ? { evidence: evidence(directory, tableFile) } : {}),
         });
         relationships.push({
           id: `contains:${table}/${id}`,
@@ -311,7 +329,7 @@ export function projectSchema(root) {
             ...(index.partial === 1 ? { partial: true } : {}),
             ...(parsed.where ? { where: parsed.where } : {}),
           },
-          ...(indexFile ? { evidence: evidence(indexFile) } : {}),
+          ...(indexFile ? { evidence: evidence(directory, indexFile) } : {}),
         });
         relationships.push({
           id: `contains:${table}/${id}`,
@@ -356,7 +374,7 @@ export function projectSchema(root) {
             onDelete: group[0].on_delete,
             onUpdate: group[0].on_update,
           },
-          ...(tableFile ? { evidence: evidence(tableFile) } : {}),
+          ...(tableFile ? { evidence: evidence(directory, tableFile) } : {}),
         });
         relationships.push({
           id: `contains:${table}/${id}`,

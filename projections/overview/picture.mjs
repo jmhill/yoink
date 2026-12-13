@@ -1,6 +1,10 @@
+import { existsSync } from 'node:fs';
+import path from 'node:path';
 import { MIGRATIONS_INDEX, projectSchema } from '../data-model/schema.mjs';
 import { extraction } from '../http-routes/routes.mjs';
 import { projectBoundaries } from '../module-boundaries/boundaries.mjs';
+
+const PUBLIC_ROUTES = 'apps/api/src/edges/public-api/v1/routes.ts';
 
 export const ANCHORS = {
   database: MIGRATIONS_INDEX,
@@ -24,7 +28,7 @@ export function projectOverview(root, files, present) {
     }
   }
 
-  if (present.api) {
+  if (present.api && existsSync(path.join(root, PUBLIC_ROUTES))) {
     for (const entity of extraction(root).entities) {
       const edge = entity.data?.edge ?? entity.data?.module ?? 'route';
       entities.push(tag(entity, 'api', String(edge)));

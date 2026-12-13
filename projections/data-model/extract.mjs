@@ -1,8 +1,10 @@
 import { request, result } from '@githubnext/projections-sdk/extractor';
-import { MIGRATIONS_INDEX, projectSchema } from './schema.mjs';
+import { MIGRATION_DIRECTORIES, projectSchema } from './schema.mjs';
 
-const indexExists = request.subjectExists(MIGRATIONS_INDEX);
-if (!indexExists) {
+const index = MIGRATION_DIRECTORIES.map((dir) => `${dir}/index.ts`).find((file) =>
+  request.subjectExists(file)
+);
+if (!index) {
   result({
     schema: 'database/v0',
     entities: [],
@@ -15,7 +17,7 @@ if (!indexExists) {
     entities,
     relationships,
     metadata: {
-      schemaSource: MIGRATIONS_INDEX,
+      schemaSource: index,
       engine: 'node:sqlite memory replay of migration SQL; no database file and no network',
     },
   });

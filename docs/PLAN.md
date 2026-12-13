@@ -10,7 +10,10 @@ For initial product vision and roadmap, see [PRODUCT_VISION.md](./design/PRODUCT
 
 ## Current Status
 
-**List add field keeps focus** - In review (On a list, the add box stays focused while a save is in flight. Each Enter queues its own item and the saves run one at a time, in the order typed. A failed save puts that text back when the box is empty, and leaves a newer draft alone.)
+**Sidebar count while saving** - In review (While list adds are still saving, the sidebar count for that list stays equal to the rows on the list. A failed save drops the count when that row leaves.)
+**List add field keeps focus** - Done (#424, `8ed31c7e`, merged 2026-12-11). On a list, the add box stays focused while a save is in flight. Each Enter queues its own item and the saves run one at a time, in the order typed. A failed save puts that text back when the box is empty, and leaves a newer draft alone.
+**Signup waits for the inbox** - Done (#420, `a0182c57`, merged 2026-12-09). After signup, the app waits for the inbox instead of the window load event.
+**Numeric invitation codes** - Done (#422, `01d3a51d`, merged 2026-12-09). Invitation codes that look like JSON numbers stay strings, so signup does not crash.
 **Acceptance: signup redirect timing (#426)** - In review (Test-only record when the signup redirect wait fails or the URL commit takes more than 3s. Times cover the success-screen timer, the `/` navigation request and response, whether a service worker answered it, and when `waitForURL` returned. The 5s budget stays. Part of #426.)
 **CI: cross-spawn and ws audit** - Complete ✓ (`pnpm.overrides` `cross-spawn: '>=7.1.1 <8'` and `ws: '>=8.23.0'`. GHSA-ghv9-86vm-4v8m, GHSA-m6qr-m48x-3xhh, GHSA-w3gc-668g-rf8f, and GHSA-37g9-w4hg-h9qr. `cross-spawn` comes via eslint (tooling), and `ws` is also a runtime dependency through the libsql client (minor bump within 8.x). `braces` and Zod ignores stay.)
 **CI: seroval high advisories** - Complete ✓ (`pnpm.overrides` `seroval: '>=1.6.8'` resolves `1.7.7` for `apps/admin` → `@tanstack/react-router` → `@tanstack/router-core`. GHSA-97r2-qh9m-474h, GHSA-wp97-x4hv-qvhp, and GHSA-7rv5-mrxv-xcr9. Not an oRPC change. Zod 3 stays.)

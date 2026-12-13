@@ -1,6 +1,10 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import type { BrowserContext, BrowserContextOptions, Page, Request } from '@playwright/test';
+import {
+  resetSignupRedirectTimings,
+  signupRedirectTimings,
+} from './signup-redirect-timing.js';
 
 export const SLOW_NETWORK_MS = 1000;
 export const LOG_WINDOW_PAD_MS = 2000;
@@ -77,6 +81,7 @@ export const noteTestStart = (): void => {
   testStartedAt = Date.now();
   actors.length = 0;
   savedGeneration = -1;
+  resetSignupRedirectTimings();
 };
 
 export const noteActor = (email: string): void => {
@@ -305,6 +310,7 @@ export const saveFailureDiagnostics = async (testName: string): Promise<void> =>
       item.discarded = true;
     }
     const apiLog = await readApiLogWindow(fromMs, finishedAt);
+    const signupRedirect = [...signupRedirectTimings()];
     const report = {
       test: redactSecrets(testName),
       startedAt: new Date(fromMs).toISOString(),
@@ -313,6 +319,7 @@ export const saveFailureDiagnostics = async (testName: string): Promise<void> =>
       console: contexts.flatMap((item) => item.consoleLines.map((line) => redactSecrets(line))),
       pageErrors: contexts.flatMap((item) => item.pageErrors.map((line) => redactSecrets(line))),
       network: contexts.flatMap((item) => item.network),
+      ...(signupRedirect.length > 0 ? { signupRedirect } : {}),
       screenshots,
       apiLog: 'api-log-window.log',
       apiLogStatus: apiLog.length > 0
@@ -341,4 +348,5 @@ export const discardPassingDiagnostics = async (): Promise<void> => {
     item.started.clear();
     item.discarded = true;
   }
+  resetSignupRedirectTimings();
 };

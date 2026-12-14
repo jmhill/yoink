@@ -608,8 +608,9 @@ export default [
               from: [['edge', { edge: 'legacy' }]],
               allow: ['access'],
             },
-            // M6.4. The admin edge calls the same access handlers the legacy
-            // admin routes call. Other modules stay disallowed.
+            // M6.4. The admin edge calls the access handlers. M6.5-admin
+            // removed the /api/admin mount's leftover test folder. Other
+            // modules stay disallowed.
             {
               from: [['edge', { edge: 'admin' }]],
               allow: ['access'],

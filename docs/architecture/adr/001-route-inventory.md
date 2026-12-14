@@ -27,7 +27,7 @@ Static files and the SPA not-found handler are [not API procedures](#static-file
 | Registrar | Mounted when |
 |---|---|
 | Health (`edges/ops/orpc-health-routes.ts`), public API v1, invitations (`edges/legacy/invitation/invitation-routes.ts`) | Always |
-| Admin (`edges/legacy/admin/admin-routes.ts`) | `deps.admin` is set |
+| Admin (`edges/admin/register.ts`) | `deps.admin` is set |
 | Signup, passkey, auth, organization, token | `deps.signup` is set |
 | Review fixtures (`edges/test-fixtures/http-review-fixture-routes.ts`) | `enableTestFixtures` and a database (`YOINK_TEST_FIXTURES=true`) |
 | Ownerless-workspace fixtures (`edges/test-fixtures/http-ownerless-workspace-fixture-routes.ts`) | `enableTestFixtures`, `deps.admin`, an invitation store, and a membership store |
@@ -71,26 +71,26 @@ Mounted only when `deps.admin` is set. Login and logout do not run the admin-ses
 
 | Method and path | Current file | Owning area | Auth | Callers | Classification | Notes |
 |---|---|---|---|---|---|---|
-| POST /admin-api/login | edges/legacy/admin/admin-routes.ts | admin | none | admin, tests | client-only | |
-| POST /admin-api/logout | edges/legacy/admin/admin-routes.ts | admin | none | admin, tests | client-only | |
-| GET /admin-api/session | edges/legacy/admin/admin-routes.ts | admin | admin session | admin, tests | client-only | |
-| GET /admin-api/organizations | edges/legacy/admin/admin-routes.ts | admin | admin session | admin, tests | client-only | |
-| POST /admin-api/organizations | edges/legacy/admin/admin-routes.ts | admin | admin session | admin, tests | client-only | |
-| POST /admin-api/organizations/{id}/owner-invitation | edges/legacy/admin/admin-routes.ts | admin | admin session | admin, tests | client-only | |
-| GET /admin-api/organizations/{id}/owner-invitation | edges/legacy/admin/admin-routes.ts | admin | admin session | admin, tests | client-only | |
-| GET /admin-api/organizations/{id} | edges/legacy/admin/admin-routes.ts | admin | admin session | admin, tests | client-only | |
-| PATCH /admin-api/organizations/{id} | edges/legacy/admin/admin-routes.ts | admin | admin session | admin, tests | client-only | |
-| GET /admin-api/organizations/{organizationId}/users | edges/legacy/admin/admin-routes.ts | admin | admin session | admin, tests | client-only | |
-| POST /admin-api/organizations/{organizationId}/users | edges/legacy/admin/admin-routes.ts | admin | admin session | admin, tests | client-only | |
-| PUT /admin-api/organizations/{id}/owner | edges/legacy/admin/admin-routes.ts | admin | admin session | admin, tests | client-only | |
-| PATCH /admin-api/organizations/{id}/members/{userId} | edges/legacy/admin/admin-routes.ts | admin | admin session | admin, tests | client-only | |
-| GET /admin-api/users/{id} | edges/legacy/admin/admin-routes.ts | admin | admin session | admin, tests | client-only | |
-| PATCH /admin-api/users/{id} | edges/legacy/admin/admin-routes.ts | admin | admin session | tests | client-only | No call in `apps/admin`. Acceptance admin driver patches the display name. |
-| PATCH /admin-api/projects/{id} | edges/legacy/admin/admin-routes.ts | admin | admin session | tests | client-only | Contract summary: back-date `createdAt` for history-start fixtures. Path is `/admin-api/...`, so §9 keeps it client-only. No admin UI caller. |
-| GET /admin-api/organizations/{organizationId}/tokens | edges/legacy/admin/admin-routes.ts | admin | admin session | admin, tests | client-only | |
-| POST /admin-api/organizations/{organizationId}/tokens | edges/legacy/admin/admin-routes.ts | admin | admin session | admin, tests | client-only | |
-| DELETE /admin-api/tokens/{id} | edges/legacy/admin/admin-routes.ts | admin | admin session | admin, tests | client-only | |
-| POST /admin-api/organizations/{organizationId}/invitations | edges/legacy/admin/admin-routes.ts | admin | admin session | admin, tests | client-only | |
+| POST /admin-api/login | edges/admin/register.ts | admin | none | admin, tests | client-only | |
+| POST /admin-api/logout | edges/admin/register.ts | admin | none | admin, tests | client-only | |
+| GET /admin-api/session | edges/admin/register.ts | admin | admin session | admin, tests | client-only | |
+| GET /admin-api/organizations | edges/admin/register.ts | admin | admin session | admin, tests | client-only | |
+| POST /admin-api/organizations | edges/admin/register.ts | admin | admin session | admin, tests | client-only | |
+| POST /admin-api/organizations/{id}/owner-invitation | edges/admin/register.ts | admin | admin session | admin, tests | client-only | |
+| GET /admin-api/organizations/{id}/owner-invitation | edges/admin/register.ts | admin | admin session | admin, tests | client-only | |
+| GET /admin-api/organizations/{id} | edges/admin/register.ts | admin | admin session | admin, tests | client-only | |
+| PATCH /admin-api/organizations/{id} | edges/admin/register.ts | admin | admin session | admin, tests | client-only | |
+| GET /admin-api/organizations/{organizationId}/users | edges/admin/register.ts | admin | admin session | admin, tests | client-only | |
+| POST /admin-api/organizations/{organizationId}/users | edges/admin/register.ts | admin | admin session | admin, tests | client-only | |
+| PUT /admin-api/organizations/{id}/owner | edges/admin/register.ts | admin | admin session | admin, tests | client-only | |
+| PATCH /admin-api/organizations/{id}/members/{userId} | edges/admin/register.ts | admin | admin session | admin, tests | client-only | |
+| GET /admin-api/users/{id} | edges/admin/register.ts | admin | admin session | admin, tests | client-only | |
+| PATCH /admin-api/users/{id} | edges/admin/register.ts | admin | admin session | tests | client-only | No call in `apps/admin`. Acceptance admin driver patches the display name. |
+| PATCH /admin-api/projects/{id} | edges/admin/register.ts | admin | admin session | tests | client-only | Contract summary: back-date `createdAt` for history-start fixtures. Path is `/admin-api/...`, so §9 keeps it client-only. No admin UI caller. |
+| GET /admin-api/organizations/{organizationId}/tokens | edges/admin/register.ts | admin | admin session | admin, tests | client-only | |
+| POST /admin-api/organizations/{organizationId}/tokens | edges/admin/register.ts | admin | admin session | admin, tests | client-only | |
+| DELETE /admin-api/tokens/{id} | edges/admin/register.ts | admin | admin session | admin, tests | client-only | |
+| POST /admin-api/organizations/{organizationId}/invitations | edges/admin/register.ts | admin | admin session | admin, tests | client-only | |
 
 ### Session, passkey, and signup
 
@@ -294,7 +294,7 @@ These are not procedures and are not in the 110 rows.
 | `review/infrastructure/http-review-routes.ts` and `orpc/review-contract.ts` | 2 |
 | `edges/test-fixtures/http-review-fixture-routes.ts` | 2 (no contract) |
 | `edges/test-fixtures/http-ownerless-workspace-fixture-routes.ts` | 3 (no contract) |
-| `edges/legacy/admin/admin-routes.ts` and `orpc/admin-contract.ts` | 20 |
+| `edges/admin/register.ts` and `orpc/admin-contract.ts` | 20 |
 | `edges/legacy/auth/auth-routes.ts` and `orpc/auth-contract.ts` | 4 |
 | `edges/legacy/signup/signup-routes.ts` and `orpc/signup-contract.ts` | 2 |
 | `edges/legacy/passkey/passkey-routes.ts` and `orpc/passkey-contract.ts` | 4 |

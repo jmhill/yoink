@@ -1,10 +1,14 @@
 import { describe, it, expect } from 'vitest';
+import { aliasRetirementHttpDates, publicApiAliasRetirement } from '../../edges/public-api/v1/alias-headers.js';
 import {
   createTestApp,
+  createTestAppFull,
   createTestAppWithAdmin,
   createTestAppWithWebAuthn,
   TEST_ADMIN_PASSWORD,
 } from '../helpers/test-app.js';
+
+const announced = aliasRetirementHttpDates(publicApiAliasRetirement);
 
 describe('Conditional Route Registration', () => {
   describe('Admin routes', () => {
@@ -30,6 +34,45 @@ describe('Conditional Route Registration', () => {
       });
 
       expect(response.statusCode).toBe(404);
+    });
+
+    it('returns 404 for /api/admin while /admin-api, the /api alias, and web legacy stay', async () => {
+      const app = await createTestAppFull();
+
+      const oldLogin = await app.inject({
+        method: 'POST',
+        url: '/api/admin/login',
+        payload: { password: TEST_ADMIN_PASSWORD },
+      });
+      expect(oldLogin.statusCode).toBe(404);
+      expect(oldLogin.json()).toEqual({ message: 'Not found' });
+      expect(oldLogin.headers.deprecation).toBeUndefined();
+      expect(oldLogin.headers.sunset).toBeUndefined();
+
+      const oldOrganizations = await app.inject({
+        method: 'GET',
+        url: '/api/admin/organizations',
+      });
+      expect(oldOrganizations.statusCode).toBe(404);
+      expect(oldOrganizations.json()).toEqual({ message: 'Not found' });
+
+      const current = await app.inject({
+        method: 'POST',
+        url: '/admin-api/login',
+        payload: { password: TEST_ADMIN_PASSWORD },
+      });
+      expect(current.statusCode).toBe(200);
+
+      const alias = await app.inject({ method: 'GET', url: '/api/captures' });
+      expect(alias.statusCode).toBe(401);
+      expect(alias.headers.deprecation).toBe(announced.deprecation);
+      expect(alias.headers.sunset).toBe(announced.sunset);
+      expect(alias.headers.link).toBe('</api/v1/captures>; rel="successor-version"');
+
+      const session = await app.inject({ method: 'GET', url: '/api/auth/session' });
+      expect(session.statusCode).toBe(401);
+      expect(session.headers.deprecation).toBeUndefined();
+      expect(session.headers.sunset).toBeUndefined();
     });
   });
 

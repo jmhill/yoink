@@ -44,4 +44,8 @@ The overview view is also the signal for whether a pull request needs Justin (is
 
 The line names the file and the import. It does not draw another module map, and it does not read `rules.yaml`. The module-boundaries rule still reports the same direction at layer granularity, and it stays advisory. Changing a route's signature, or a pull request that only changes UI copy or tests, is not a reason. The signal does not fail the build.
 
-The Projections workflow appends the same lines to the job summary (`GITHUB_STEP_SUMMARY`). Each line ends with the command that opens that view. When nothing needs Justin, the summary is one line: "This pull request does not need Justin." `projections/needs-justin/summary.mjs` writes that markdown and nothing else. A later comment would post that same text. The workflow does not post a comment, and it keeps `contents: read`.
+The Projections workflow appends those lines to the job summary (`GITHUB_STEP_SUMMARY`). Each line ends with the command that opens that view. When nothing needs Justin, the summary is one line: "This pull request does not need Justin."
+
+On a pull request, the same job also posts one comment. The comment starts with `<!-- projections-report -->`, and the next push updates that comment. It has the needs-Justin lines, then a collapsed diff for the data model, HTTP routes, module boundaries, and acceptance vocabulary. Each section's summary is a one-line count, or "no changes". The footer links the run's artifact and gives `projections compare <base>...<head> --trust`. `projections/needs-justin/comment.mjs` writes that markdown. `projections/needs-justin/post.mjs` creates or updates the comment. A fork or Dependabot pull request cannot write it; the step logs that and continues. The comment does not fail the build.
+
+The workflow's default permission stays `contents: read`. The projections job adds `pull-requests: write` for the comment. The trigger is `pull_request`.

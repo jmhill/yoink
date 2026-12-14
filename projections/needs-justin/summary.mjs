@@ -1,8 +1,7 @@
-// The needs-Justin text for a pull request.
+// The needs-Justin text for the job summary.
 //
-// The Projections workflow appends this to the job summary. The same text is
-// the body a comment would post. This file only formats a comparison; it does
-// not post anything.
+// The pull request comment is built by comment.mjs and posted by post.mjs.
+// This file only formats the summary.
 
 import { readFileSync } from 'node:fs'
 

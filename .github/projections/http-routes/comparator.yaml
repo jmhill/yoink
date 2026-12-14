@@ -1,0 +1,19 @@
+# Removing a route before the retirement date recorded on it.
+#
+# The date is a fact the extractor copies from PUBLIC_API_ALIAS_SUNSET in
+# apps/api/src/edges/public-api/v1/alias-headers.ts (issue #295). The extractor
+# also sets retirementStillOpen from that instant. That boolean is volatile, so
+# the day it flips is not reported as a modification. A removal still carries
+# the boolean from the revision that had the route.
+format: projections.comparator
+version: 0
+description: >-
+  A route removed while its recorded retirement date is still in the future is called out.
+  The legacy /api alias uses the sunset in alias-headers.ts.
+
+classify:
+  where: >
+    change.collection == 'entities' && change.status == 'removed' && beforeItem.kind == 'route' &&
+    beforeItem.data.?retirementStillOpen.orValue(false) == true
+  summary: >
+    'Removed `%s` before its retirement date of %s. The legacy /api alias stays until that sunset (issue #295).'.format([beforeItem.label, string(beforeItem.data.retiresOn)])

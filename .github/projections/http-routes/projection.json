@@ -1,0 +1,27 @@
+{
+  "id": "http-routes",
+  "title": "HTTP routes",
+  "extractor": {
+    "command": [
+      "node",
+      "projections/http-routes/extract.mjs"
+    ],
+    "access": "files",
+    "sources": [
+      "projections/http-routes/extract.mjs",
+      "projections/http-routes/routes.mjs"
+    ]
+  },
+  "execution": {
+    "scope": [
+      "apps/api/src/app.ts",
+      "apps/api/src/edges"
+    ],
+    "timeoutMs": 60000
+  },
+  "comparator": ".github/projections/http-routes/comparator.yaml",
+  "renderer": "api",
+  "tokens": {
+    "estimator": "1"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "id": "overview",
+  "title": "What changed",
+  "extractor": {
+    "command": [
+      "node",
+      "--disable-warning=ExperimentalWarning",
+      "projections/overview/extract.mjs"
+    ],
+    "access": "files",
+    "sources": [
+      "projections/overview/extract.mjs",
+      "projections/overview/picture.mjs",
+      "projections/data-model/schema.mjs",
+      "projections/http-routes/routes.mjs",
+      "projections/module-boundaries/boundaries.mjs"
+    ]
+  },
+  "execution": {
+    "scope": ["apps", "packages"],
+    "timeoutMs": 120000
+  },
+  "renderer": {
+    "bundle": ".github/projections/overview/renderer/dist",
+    "sources": [
+      ".github/projections/overview/renderer/src",
+      ".github/projections/overview/renderer/package.json"
+    ]
+  },
+  "presentation": {
+    "changesOnly": true,
+    "mode": "diff"
+  },
+  "tokens": {
+    "estimator": "1"
+  }
+}

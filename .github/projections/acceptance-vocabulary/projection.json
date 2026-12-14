@@ -1,0 +1,27 @@
+{
+  "id": "acceptance-vocabulary",
+  "title": "Acceptance-test vocabulary",
+  "extractor": {
+    "command": [
+      "node",
+      "projections/acceptance-vocabulary/extract.mjs"
+    ],
+    "access": "files",
+    "sources": [
+      "projections/acceptance-vocabulary/extract.mjs",
+      "projections/acceptance-vocabulary/vocabulary.mjs"
+    ]
+  },
+  "execution": {
+    "scope": [
+      "packages/acceptance-testing/src/dsl",
+      "packages/acceptance-testing/src/drivers/playwright/actor.ts",
+      "packages/acceptance-tests/src/use-cases"
+    ],
+    "timeoutMs": 60000
+  },
+  "renderer": "graph",
+  "tokens": {
+    "estimator": "1"
+  }
+}

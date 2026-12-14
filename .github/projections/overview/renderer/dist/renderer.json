@@ -1,0 +1,10 @@
+{
+  "format": "projections.renderer",
+  "version": 0,
+  "name": "overview",
+  "title": "What changed",
+  "handles": [],
+  "comparisonModes": [
+    "diff"
+  ]
+}

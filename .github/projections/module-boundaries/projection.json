@@ -1,0 +1,26 @@
+{
+  "id": "module-boundaries",
+  "title": "Module boundaries",
+  "extractor": {
+    "command": [
+      "node",
+      "projections/module-boundaries/extract.mjs"
+    ],
+    "access": "files",
+    "sources": [
+      "projections/module-boundaries/extract.mjs",
+      "projections/module-boundaries/boundaries.mjs"
+    ]
+  },
+  "execution": {
+    "scope": [
+      "apps",
+      "packages"
+    ],
+    "timeoutMs": 60000
+  },
+  "renderer": "graph",
+  "tokens": {
+    "estimator": "1"
+  }
+}

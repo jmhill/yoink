@@ -10,7 +10,8 @@ For initial product vision and roadmap, see [PRODUCT_VISION.md](./design/PRODUCT
 
 ## Current Status
 
-**Projections: database and API routes** - In review (GitHub Next Projections for the migration schema, the HTTP routes, and the module layers. The view that opens first is a short summary of what was added, changed, or removed in each layer. A rule flags removing a route before its retirement date. Part of #428.)
+**Projections: flag pull requests that need Justin** - In review (#429. On the overview, one plain-English line per reason when a table, column, index, or relation changes, a route is added or removed, or a domain file starts importing an adapter. Each line names the view that shows it. The signal does not fail the build, and it is not a required check.)
+**Projections: database and API routes** - Done (#428, `b21b080c`, merged 2026-12-14). The view that opens first counts what was added, changed, or removed in each layer. A rule on the HTTP routes view flags removing a legacy `/api` alias before its retirement date.
 **Sidebar count while saving** - In review (While list adds are still saving, the sidebar count for that list stays equal to the rows on the list. A failed save drops the count when that row leaves.)
 **List add field keeps focus** - Done (#424, `8ed31c7e`, merged 2026-12-11). On a list, the add box stays focused while a save is in flight. Each Enter queues its own item and the saves run one at a time, in the order typed. A failed save puts that text back when the box is empty, and leaves a newer draft alone.
 **Signup waits for the inbox** - Done (#420, `a0182c57`, merged 2026-12-09). After signup, the app waits for the inbox instead of the window load event.

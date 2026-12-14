@@ -2,7 +2,7 @@ import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { MIGRATIONS_INDEX, projectSchema } from '../data-model/schema.mjs';
 import { extraction } from '../http-routes/routes.mjs';
-import { projectBoundaries } from '../module-boundaries/boundaries.mjs';
+import { crossingImports, projectBoundaries } from '../module-boundaries/boundaries.mjs';
 
 const PUBLIC_ROUTES = 'apps/api/src/edges/public-api/v1/routes.ts';
 
@@ -40,6 +40,9 @@ export function projectOverview(root, files, present) {
     for (const entity of picture.entities) {
       const group = entity.kind === 'package' ? 'package' : String(entity.data?.layer ?? 'module');
       entities.push(tag(entity, 'module', group));
+    }
+    for (const entity of crossingImports(root, files)) {
+      entities.push(tag(entity, 'module', 'domain'));
     }
     const byId = new Map(entities.map((entity) => [entity.id, entity]));
     for (const relationship of picture.relationships) {

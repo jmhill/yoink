@@ -20,6 +20,7 @@
     "scope": ["apps", "packages"],
     "timeoutMs": 120000
   },
+  "comparator": ".github/projections/overview/comparator.yaml",
   "renderer": {
     "bundle": ".github/projections/overview/renderer/dist",
     "sources": [

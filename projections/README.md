@@ -32,4 +32,12 @@ On a pull request, the Projections workflow uploads the extractions. It does not
 | `module-boundaries` | Workspace `package.json` files, and TypeScript imports under `apps/api/src` | Packages and the domain, application, infrastructure, HTTP, and persistence layers. An advisory rule flags a domain layer importing an adapter, an HTTP edge, or persistence. |
 | `acceptance-vocabulary` | `packages/acceptance-testing/src/dsl` and `packages/acceptance-tests/src/use-cases` | Each DSL method, whether it is an action or a `should*` check, which use cases call it, and which drivers those cases run. A Playwright method whose body calls `page.request` is marked `apiShortcut`. |
 
-The route comparator flags a removal of a route whose `retirementStillOpen` fact is still true. That fact is volatile, so the day the sunset passes is not reported as a modification. The date itself is the `retiresOn` value copied from `alias-headers.ts` (issue #295).
+The route comparator flags a removal of a route whose `retirementStillOpen` fact is still true. That fact is volatile, so the day the sunset passes is not reported as a modification. The date itself is the `retiresOn` value copied from `alias-headers.ts` (issue #295). That warning stays on the HTTP routes view. It does not, by itself, say the pull request needs Justin, and it says nothing when the removed route has no retirement date.
+
+The overview view is also the signal for whether a pull request needs Justin (issue #429). A comparison there gives one line per reason, and each line names the view that shows the change. Activating the summary figure filters this view to those items. A pull request needs Justin when the overview shows any of these, and otherwise it shows no such line:
+
+- a table, column, index, or relation added, changed, or removed
+- a route added or removed, including a current route that has no retirement date
+- a domain file that starts importing an adapter, an HTTP edge, or persistence
+
+The line names the file and the import. It does not draw another module map. The module-boundaries rule still reports the same direction at layer granularity, and it stays advisory. Changing a route's signature, or a pull request that only changes UI copy or tests, is not a reason. The signal does not fail the build.

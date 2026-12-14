@@ -1,4 +1,4 @@
-import type { ComparisonModel, SummaryFactItem } from '@githubnext/projections-sdk/kit'
+import type { ComparisonModel, SummaryFactItem, SummaryFacts } from '@githubnext/projections-sdk/kit'
 
 export const AREAS = [
   {
@@ -103,9 +103,12 @@ export function changeWords(items: readonly { change: Status }[]): string | unde
 }
 
 /**
- * One fact per layer that moved. Activating it filters the view to those items.
+ * One fact per layer that moved, plus one when the pull request needs Justin.
+ * Activating a fact filters the view to those items.
  */
-export function areaFacts({ model }: { model: ComparisonModel }): readonly SummaryFactItem[] {
+export const overviewFacts: SummaryFacts = (context) => [...areaFacts(context), ...needsJustinFacts(context)]
+
+function areaFacts({ model }: { model: ComparisonModel }): readonly SummaryFactItem[] {
   if (model.mode !== 'comparison') return []
   return AREAS.flatMap((area) => {
     const rows = [...model.entities, ...model.relationships].filter((row) => {
@@ -131,4 +134,27 @@ export function areaFacts({ model }: { model: ComparisonModel }): readonly Summa
       },
     ]
   })
+}
+
+function needsJustinFacts({ init, model }: Parameters<SummaryFacts>[0]): readonly SummaryFactItem[] {
+  if (init.mode !== 'comparison') return []
+  const ids: string[] = []
+  for (const change of init.comparison.changes) {
+    if (!change.summary || change.collection !== 'entities') continue
+    const entityId = change.after[0] ?? change.before[0]
+    if (!entityId) continue
+    const rowId = model.entityRow.after.get(entityId) ?? model.entityRow.before.get(entityId)
+    if (rowId) ids.push(rowId)
+  }
+  if (ids.length === 0) return []
+  return [
+    {
+      type: 'fact',
+      id: 'needs-justin',
+      count: ids.length,
+      noun: { singular: 'reason Justin is needed', plural: 'reasons Justin is needed' },
+      ids: ids.slice(0, 1000),
+      description: 'Each line names the change and the view that shows it.',
+    },
+  ]
 }

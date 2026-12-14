@@ -20,17 +20,18 @@ import type { RendererProps } from '@githubnext/projections-sdk/kit/react'
 import type { SubjectIconName } from '@githubnext/projections-sdk/renderer'
 import { AREAS, areaOf, changeWords, groupOf, layerTitle, record, sortGroups } from './layers.js'
 
-const KIND_RANK = ['table', 'column', 'constraint', 'route', 'module', 'package']
+const KIND_RANK = ['table', 'column', 'constraint', 'route', 'crossing', 'module', 'package']
 const KIND_WORD: Record<string, string> = {
   table: 'Table',
   column: 'Column',
   constraint: 'Constraint',
   route: 'Route',
+  crossing: 'Boundary import',
   module: 'Module',
   package: 'Package',
 }
-const CODE_FIELDS = new Set(['signature', 'handler', 'path', 'target', 'columns', 'type', 'method', 'name'])
-const READABLE = ['type', 'columns', 'target', 'signature', 'auth', 'handler', 'layer']
+const CODE_FIELDS = new Set(['signature', 'handler', 'path', 'target', 'columns', 'type', 'method', 'name', 'file', 'specifier'])
+const READABLE = ['type', 'columns', 'target', 'signature', 'auth', 'handler', 'layer', 'specifier']
 const AREA_ICON: Record<string, SubjectIconName> = {
   database: 'table',
   api: 'route',
@@ -54,9 +55,27 @@ export function Summary(props: RendererProps) {
     return <ContentView><Text tone="quiet">Nothing to show.</Text></ContentView>
   }
 
+  const flags = flagLines(props)
   const shown = [...AREAS.map((area) => area.id), ...[...areas.keys()].filter((id) => id === 'other')]
   return (
     <ContentView>
+      {flags.length > 0 && (
+        <Group title="Needs Justin" icon="other">
+          <CardGrid label="Needs Justin">
+            {flags.map((flag) => (
+              <ItemCard
+                key={flag.item.id}
+                item={flag.item}
+                selected={selectedId === flag.item.id}
+                onSelect={onSelect}
+                emphasis={isChanged(flag.item.row) ? props.emphasis(flag.item.row) : 0}
+                reason={flag.line}
+                titleFont="text"
+              />
+            ))}
+          </CardGrid>
+        </Group>
+      )}
       {shown.map((areaId) => {
         const area = AREAS.find((item) => item.id === areaId)
         const layers = areas.get(areaId)
@@ -160,20 +179,42 @@ function byEntity(left: DiffEntity, right: DiffEntity): number {
   return left.entity.label < right.entity.label ? -1 : left.entity.label > right.entity.label ? 1 : 0
 }
 
+function flagLines(props: RendererProps): { item: DiffEntity; line: string }[] {
+  if (props.init.mode !== 'comparison') return []
+  const diff = diffModel(props.model)
+  const lines: { item: DiffEntity; line: string }[] = []
+  for (const change of props.init.comparison.changes) {
+    if (!change.summary || change.collection !== 'entities') continue
+    const entityId = change.after[0] ?? change.before[0]
+    if (!entityId) continue
+    const rowId = props.model.entityRow.after.get(entityId) ?? props.model.entityRow.before.get(entityId)
+    const item = rowId ? diff.entity(rowId) : undefined
+    if (!item) continue
+    lines.push({ item, line: change.summary })
+  }
+  return lines
+}
+
 function ItemCard({
   item,
   selected,
   onSelect,
   emphasis,
+  reason,
+  titleFont = 'code',
 }: {
   item: DiffEntity
   selected: boolean
   onSelect: (id: string | null) => void
   emphasis: number
+  reason?: string
+  titleFont?: 'code' | 'text'
 }) {
   const labelField = item.fields.find((field) => field.source === 'entity' && field.key === 'label')
-  const changed = item.fields.filter((field) => field.source === 'data')
-  const label = labelField ? (
+  const changed = reason ? [] : item.fields.filter((field) => field.source === 'data')
+  const label = reason ? (
+    reason
+  ) : labelField ? (
     <ValueChange layout="inline" font="code" before={formatValue(labelField.before)} after={formatValue(labelField.after)} />
   ) : (
     item.entity.label
@@ -182,7 +223,7 @@ function ItemCard({
     <EntityCard
       id={item.id}
       label={label}
-      titleFont="code"
+      titleFont={titleFont}
       kind={KIND_WORD[item.entity.kind] ?? item.entity.kind}
       selected={selected}
       onSelect={onSelect}
@@ -190,7 +231,7 @@ function ItemCard({
       emphasis={emphasis}
       mark={item.change}
     >
-      {changed.length > 0 ? (
+      {!reason && changed.length > 0 ? (
         <Fields>
           {changed.map((field) => {
             const line = fieldLine(field.key, field.before, field.after)
@@ -207,9 +248,9 @@ function ItemCard({
             )
           })}
         </Fields>
-      ) : (
+      ) : !reason ? (
         <ReadableFacts data={record(item.entity.data)} />
-      )}
+      ) : null}
     </EntityCard>
   )
 }

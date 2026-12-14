@@ -87,6 +87,54 @@ export function projectBoundaries(root, files) {
   };
 }
 
+const ADAPTER_LAYERS = new Set(['infrastructure', 'http', 'persistence']);
+
+/**
+ * Domain files that import an adapter, an HTTP edge, or persistence.
+ * One entity per file and import. The layer graph stays in projectBoundaries.
+ */
+export function crossingImports(root, files) {
+  const sourceFiles = files.filter(
+    (file) =>
+      file.startsWith(API_PREFIX) &&
+      (file.endsWith('.ts') || file.endsWith('.tsx')) &&
+      !file.endsWith('.d.ts') &&
+      !file.endsWith('.test.ts') &&
+      !file.endsWith('.test.tsx') &&
+      !file.includes('/node_modules/')
+  );
+  const fileSet = new Set(sourceFiles);
+  const crossings = new Map();
+
+  for (const file of sourceFiles) {
+    const from = layerOf(file.slice(API_PREFIX.length));
+    if (!from || from.data.layer !== 'domain') continue;
+    const source = readFileSync(path.join(root, file), 'utf8');
+    for (const specifier of importSpecifiers(source)) {
+      const target = resolveImport(file, specifier, fileSet);
+      if (!target || !target.startsWith(API_PREFIX)) continue;
+      const to = layerOf(target.slice(API_PREFIX.length));
+      if (!to || !ADAPTER_LAYERS.has(to.data.layer)) continue;
+      const id = `crossing:${file} ${specifier}`;
+      if (crossings.has(id)) continue;
+      crossings.set(id, {
+        id,
+        kind: 'crossing',
+        label: file,
+        data: {
+          file,
+          specifier,
+          fromLayer: from.data.layer,
+          toLayer: to.data.layer,
+        },
+        evidence: [{ kind: 'source', source: file }],
+      });
+    }
+  }
+
+  return [...crossings.values()];
+}
+
 function stripDependencies(pkg) {
   const { dependencies: _dependencies, ...entity } = pkg;
   return entity;

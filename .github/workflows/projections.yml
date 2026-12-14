@@ -18,6 +18,9 @@ jobs:
       - name: Checkout
         uses: actions/checkout@0c366fd6a839edf440554fa01a7085ccba70ac98 # v4
         with:
+          # The needs-Justin step compares this commit with its base. The
+          # token is used for that fetch and then dropped.
+          fetch-depth: 0
           persist-credentials: false
 
       - name: Install Node
@@ -27,9 +30,44 @@ jobs:
       # does not fail the job. fail-on-error is off so a projection problem
       # does not fail the build. The action uploads this run's extractions;
       # compare them with `projections compare --ci`.
+      #
+      # Pinned to projections 0.5.0 (cad59273), the same release as the
+      # overview renderer's SDK tarball. The floating v0 tag moved to 0.6.0.
+      # version pins the CLI this action installs.
       - name: Project
-        uses: githubnext/projections@v0
+        id: project
+        uses: githubnext/projections@cad59273e0d78e465035c1435d7c6c5ab4921b46 # v0.5.0
         with:
+          version: v0.5.0
           trust: true
           enforce: false
           fail-on-error: false
+
+      # Writes the needs-Justin lines to the job summary. The same markdown
+      # is what a pull-request comment would post; this step does not post one.
+      # A comparison problem is written into the summary and does not fail the job.
+      - name: Needs Justin
+        if: always()
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          PUSH_BEFORE: ${{ github.event.before }}
+          HEAD_SHA: ${{ github.sha }}
+          # v0.5.0 installs the CLI here and does not publish the path as an output.
+          PROJECTIONS: ${{ runner.temp }}/projections-cli/bin/projections
+        run: |
+          set +e
+          base="$PR_BASE"
+          if [ "$EVENT_NAME" != "pull_request" ]; then
+            base="$PUSH_BEFORE"
+          fi
+          range="${base}...${HEAD_SHA}"
+          out="${RUNNER_TEMP:-/tmp}/needs-justin.json"
+          "$PROJECTIONS" compare "$range" -p overview --trust --definition head --json --output "$out"
+          status=$?
+          if [ "$status" -eq 0 ]; then
+            node projections/needs-justin/summary.mjs "$out" "$range" >> "$GITHUB_STEP_SUMMARY"
+          else
+            node projections/needs-justin/summary.mjs --unread >> "$GITHUB_STEP_SUMMARY"
+          fi
+          exit 0

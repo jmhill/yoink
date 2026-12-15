@@ -95,8 +95,9 @@ usingDrivers(['playwright'] as const, (ctx) => {
 
     it('walks through owner email, owner invite, and refusals', async () => {
       const stamp = `${Date.now()}`;
-      const justinEmail = 'justin@example.com';
-      const libbyEmail = 'libby@example.com';
+      // Stamp emails so a reused DB still satisfies the global uniqueness constraint.
+      const justinEmail = `justin-${stamp}@example.com`;
+      const libbyEmail = `libby-${stamp}@example.com`;
       const host = await ctx.admin.createOrganization(`host-${stamp}`);
       const justin = await ctx.admin.createUser(host.id, justinEmail, {
         name: 'Justin',

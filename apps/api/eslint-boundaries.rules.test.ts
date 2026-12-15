@@ -29,22 +29,51 @@ afterEach(async () => {
 
 function withRoot(root: string) {
   return config.map((block) => {
-    const settings = block.settings;
-    if (!settings?.['boundaries/root-path']) {
-      return block;
+    let next = block;
+    const settings = next.settings;
+    if (settings?.['boundaries/root-path']) {
+      next = {
+        ...next,
+        settings: {
+          ...settings,
+          'boundaries/root-path': root,
+        },
+      };
     }
-    return {
-      ...block,
-      settings: {
-        ...settings,
-        'boundaries/root-path': root,
-      },
-    };
+    // Type-aware factory rules (switch exhaustiveness) pin tsconfigRootDir to
+    // apps/api. Point them at the temp tree so fixture lint stays isolated.
+    const parserOptions = next.languageOptions?.parserOptions;
+    if (parserOptions?.projectService) {
+      next = {
+        ...next,
+        languageOptions: {
+          ...next.languageOptions,
+          parserOptions: {
+            ...parserOptions,
+            tsconfigRootDir: root,
+          },
+        },
+      };
+    }
+    return next;
   });
 }
 
 async function writeTree(files: Record<string, string>) {
   tempRoot = await mkdtemp(path.join(os.tmpdir(), 'yoink-boundaries-'));
+  await writeFile(
+    path.join(tempRoot, 'tsconfig.json'),
+    JSON.stringify({
+      compilerOptions: {
+        strict: true,
+        noEmit: true,
+        module: 'NodeNext',
+        moduleResolution: 'NodeNext',
+        target: 'ES2022',
+      },
+      include: ['src/**/*'],
+    }),
+  );
   await Promise.all(
     Object.entries(files).map(async ([relativePath, source]) => {
       const fullPath = path.join(tempRoot!, relativePath);

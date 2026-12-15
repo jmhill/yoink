@@ -965,4 +965,53 @@ export default [
       ],
     },
   },
+  {
+    // Factory codebase-shape step 2: exhaustive switches on closed unions.
+    // Type-aware; scoped to domain/application so the lint stays cheap.
+    files: ['src/**/domain/**/*.{ts,tsx}', 'src/**/application/**/*.{ts,tsx}'],
+    ignores: ['**/*.test.ts', '**/*.property.test.ts', '**/*.model.test.ts'],
+    languageOptions: {
+      parserOptions: {
+        projectService: true,
+        tsconfigRootDir: path.dirname(fileURLToPath(import.meta.url)),
+      },
+    },
+    rules: {
+      // Defaults count as covering remaining union members so existing
+      // decide/plan switches stay green; a switch with no default that misses
+      // a member still fails (see eslint-factory.rules.test.ts).
+      '@typescript-eslint/switch-exhaustiveness-check': [
+        'error',
+        { considerDefaultExhaustiveForUnions: true },
+      ],
+    },
+  },
+  {
+    // Factory codebase-shape step 3: domain/application "now" goes through Clock.
+    // Parsing an ISO string or epoch (`new Date(value)`) stays allowed.
+    files: ['src/**/domain/**/*.{ts,tsx}', 'src/**/application/**/*.{ts,tsx}'],
+    ignores: ['**/*.test.ts', '**/*.property.test.ts', '**/*.model.test.ts'],
+    rules: {
+      'no-restricted-syntax': [
+        'error',
+        {
+          selector:
+            'TSAsExpression[expression.type="TSAsExpression"][expression.typeAnnotation.type="TSUnknownKeyword"]',
+          message:
+            'Do not use `as unknown as`. Prefer a typed helper, Zod parse, or fix the types. Tests may use it; production needs an allowlisted override with a reason.',
+        },
+        {
+          selector: "NewExpression[callee.name='Date'][arguments.length=0]",
+          message:
+            'Do not call `new Date()` for "now" in domain/application. Inject the Clock port (`clock.now()`) so tests can freeze time.',
+        },
+        {
+          selector:
+            "CallExpression[callee.object.name='Date'][callee.property.name='now'][arguments.length=0]",
+          message:
+            'Do not call `Date.now()` for "now" in domain/application. Inject the Clock port (`clock.now()`) so tests can freeze time.',
+        },
+      ],
+    },
+  },
 ];

@@ -461,7 +461,9 @@ describe('test-support exemption', () => {
     ]);
   });
 
-  it('fails when a *.test.ts file has no real test', () => {
+  it('fails when a *.test.ts file has no real test (rename dodge)', () => {
+    // Agents used to rename production SQL to *.test.ts so the ownership
+    // walker skipped it. A file that does not register it()/test() fails here.
     expect(sourceHasRealTest('export const seed = () => {};')).toBe(false);
     expect(sourceHasRealTest('describe("empty", () => { /* no test */ });')).toBe(false);
     expect(sourceHasRealTest('// it("commented")\nexport const x = 1;')).toBe(false);

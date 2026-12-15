@@ -166,6 +166,22 @@ node tools/feature-map/generate-index.mjs               # regenerate features/_g
 
 ---
 
+## Acceptance test email uniqueness (feedback-loop lever 5)
+
+Emails are globally unique in the database. Prefer a per-run stamp (`Date.now()` or the HTTP driver's `local+suffix@domain` pattern) whenever a test creates users or owner invites by email. Fixed addresses such as `justin@example.com` make the second run fail on a reused database even when product behavior is fine.
+
+**What `owner-invites.test.ts` checks:** owner assign vs invite, replace/expire/wrong-email/already-used refusals, and matching-email accept — with stamped emails so the suite can rerun without wiping the DB.
+
+**Run (Docker SUT up):**
+
+```bash
+pnpm --filter @yoink/acceptance-tests exec vitest run src/use-cases/owner-invites.test.ts
+```
+
+**Show a failure:** restore `justinEmail = 'justin@example.com'` in the Playwright walkthrough, run the file twice against the same database; the second `createUser` hits the uniqueness constraint. Keep stamped emails on the PR branch.
+
+---
+
 ## Acceptance Tests
 
 Located in `packages/acceptance-tests/`, these tests verify end-to-end behavior against the actual Docker container. They use Dave Farley's 4-layer architecture.

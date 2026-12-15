@@ -64,9 +64,46 @@ pnpm --filter @yoink/api test src/modules/captures/domain/decisions/decide-creat
 # turbo drops the flag)
 pnpm --filter @yoink/api test -- -t "pattern"
 
+# Property-based decide tests (fast-check via vitest)
+pnpm --filter @yoink/api exec vitest run \
+  src/modules/task-management/domain/decisions/decide-reorder.property.test.ts \
+  src/access/domain/decide-passkey.property.test.ts \
+  src/access/domain/membership-roles.property.test.ts \
+  src/modules/task-management/domain/decisions/decide-change-status.property.test.ts \
+  src/modules/captures/domain/decisions/decide-snooze.property.test.ts
+
 # Run acceptance tests with verbose output
 pnpm --filter @yoink/acceptance-tests test
 ```
+
+---
+
+## Property-based tests on pure decide functions
+
+`apps/api` pins `fast-check` as a dev dependency. Colocated `*.property.test.ts` files check invariants on pure decide helpers (no I/O, no Docker). They run with the normal vitest unit suite.
+
+**What they check**
+
+| File | Properties |
+| --- | --- |
+| `decide-reorder.property.test.ts` | `decideReorderOpenTasks` succeeds only for a permutation of open task ids; success orders are `0..n-1`; dropped, duplicated, or unknown ids are rejected |
+| `decide-passkey.property.test.ts` | `decideDeletePasskeyLast` refuses when there are 0 or 1 credentials; delete sequences never take a user who had passkeys down to zero |
+| `membership-roles.property.test.ts` | `roleAtLeast` is a total order; removing or demoting an unblocked non-owner admin leaves ≥1 admin |
+| `decide-change-status.property.test.ts` | `proposed` / `declined` always reject status changes; a bot never moves a project to `done` or reopens one |
+| `decide-snooze.property.test.ts` | `decideSnoozeCapture` succeeds exactly when the capture is not trashed and `until` is after `now` |
+
+**Checked, not written:** `projectNameIsTaken` compares names with `normalizeEntityName` (`trim().toLowerCase()` via `apps/api/src/kernel/name.ts`). A name-uniqueness property should generate collisions under that normalization (e.g. `" Garden "` vs `"garden"`), not raw string equality. No name property in this slice.
+
+**Show a failure (throwaway only — do not merge)**
+
+On a branch you will discard, remove the duplicate-id check in `decide-reorder.ts` (the `new Set(requested).size !== requested.length` clause). Then run:
+
+```bash
+pnpm --filter @yoink/api exec vitest run \
+  src/modules/task-management/domain/decisions/decide-reorder.property.test.ts
+```
+
+The “rejects a dropped, duplicated, or unknown id” property fails. fast-check shrinks to a tiny counterexample such as open ids `["a","aa"]` with requested `["aa","aa"]` (same length, one open id dropped and another duplicated). Length alone cannot catch that case — only the set-size check does. Restore the check before opening a PR; product behavior must not change.
 
 ---
 

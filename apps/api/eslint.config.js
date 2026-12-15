@@ -753,13 +753,20 @@ export default [
             },
             { from: ['edge', 'edge-auth', 'edge-shared'], allow: edgePackages },
             // Colocated tests are not production layers. vitest is the runner.
+            // fast-check is for property tests on pure decide functions only.
             // `@yoink/api-contracts` stays off this list, including type-only
             // imports (the plugin's default import nodes include `import type`).
             // Module tests use the fake clock and id generator. The package
             // stays off domain, application, and infrastructure.
             {
               from: 'module-test',
-              allow: [...domainPackages, 'vitest', '@vitest/*', '@yoink/infrastructure'],
+              allow: [
+                ...domainPackages,
+                'vitest',
+                '@vitest/*',
+                'fast-check',
+                '@yoink/infrastructure',
+              ],
             },
             // M5.11-task-management. The unit-of-work test opens a temp database
             // file. The current element allowed node:*. This test still does.

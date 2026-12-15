@@ -73,3 +73,8 @@ export type {
 
 // Config
 export { getTestConfig } from './config.js';
+
+export {
+  parseAcceptanceDrivers,
+  selectAcceptanceDrivers,
+} from './acceptance-drivers.js';

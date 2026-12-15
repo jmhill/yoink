@@ -3,6 +3,7 @@ import {
   afterAll as vitestAfterAll,
   beforeEach as vitestBeforeEach,
   afterEach as vitestAfterEach,
+  describe as vitestDescribe,
 } from 'vitest';
 import type { Driver, DriverCapability, DriverConfig } from './drivers/index.js';
 import { createHttpDriver, createPlaywrightDriver } from './drivers/index.js';
@@ -12,6 +13,7 @@ import { createHttpActor } from './drivers/http/actor.js';
 import { getTestConfig } from './config.js';
 import type { CoreActor, BrowserActor, AnonymousActor, Admin, Health } from './dsl/index.js';
 import { UnsupportedOperationError } from './dsl/index.js';
+import { selectAcceptanceDrivers } from './acceptance-drivers.js';
 
 /**
  * Credentials for creating an actor with a specific token.
@@ -250,9 +252,24 @@ export function usingDrivers(
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   fn: (ctx: any) => void
 ): void {
+  const selectedDrivers = selectAcceptanceDrivers(drivers);
+
+  // When YOINK_ACCEPTANCE_DRIVERS filters out every requested driver
+  // (e.g. HTTP-only CI vs a Playwright-only file), register a skipped
+  // suite so Vitest still sees the file instead of treating it as empty.
+  if (selectedDrivers.length === 0) {
+    vitestDescribe.skip(
+      `skipped (YOINK_ACCEPTANCE_DRIVERS excludes ${drivers.join(', ')})`,
+      () => {
+        // intentionally empty
+      }
+    );
+    return;
+  }
+
   const config = getTestConfig();
 
-  for (const driverName of drivers) {
+  for (const driverName of selectedDrivers) {
     const driver = createDriver(driverName, config);
 
     // Setup and teardown for this driver

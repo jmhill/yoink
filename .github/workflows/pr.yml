@@ -1,13 +1,18 @@
 name: PR
 
+# PR vs trunk (see docs/operations/CI.md § Affected CI):
+# - Quality: Turbo --affected lint/build/typecheck/unit vs pull_request.base.sha
+# - E2E: when SUT packages are affected → HTTP acceptance + Playwright smoke
+# - Trunk keeps the full unit + full HTTP/Playwright suite
+
 on:
   pull_request:
     branches: [main]
     paths-ignore:
       - "docs/**"
-      - "*.md"
-      - "AGENTS.md"
-      - "CLAUDE.md"
+      - "**/*.md"
+      - "**/AGENTS.md"
+      - "**/CLAUDE.md"
       - ".github/workflows/claude*.yml"
 
 concurrency:
@@ -42,16 +47,28 @@ jobs:
   quality:
     name: Quality Checks
     runs-on: ubuntu-latest
+    env:
+      # Compare the whole PR to its base, not HEAD^1 (multi-commit PRs).
+      TURBO_SCM_BASE: ${{ github.event.pull_request.base.sha }}
 
     steps:
       - name: Checkout
         uses: actions/checkout@0c366fd6a839edf440554fa01a7085ccba70ac98 # v4
+        with:
+          fetch-depth: 0
 
       - name: Setup
         uses: ./.github/actions/setup
 
-      - name: Run quality checks
-        run: pnpm quality
+      - name: Show affected packages
+        run: |
+          echo "TURBO_SCM_BASE=$TURBO_SCM_BASE"
+          pnpm exec turbo run test --affected --dry-run=json \
+            --filter='!@yoink/acceptance-tests' \
+            | jq -r '.packages // [] | .[]'
+
+      - name: Run affected quality checks
+        run: pnpm quality:affected
 
       - name: Upload unit failure diagnostics
         if: failure()
@@ -68,18 +85,60 @@ jobs:
   build-and-test:
     name: Build & E2E Tests
     runs-on: ubuntu-latest
+    env:
+      TURBO_SCM_BASE: ${{ github.event.pull_request.base.sha }}
 
     steps:
       - name: Checkout
         uses: actions/checkout@0c366fd6a839edf440554fa01a7085ccba70ac98 # v4
+        with:
+          fetch-depth: 0
+
+      # Full install so root `turbo` is available for --affected dry-run and e2e.
+      - name: Setup
+        uses: ./.github/actions/setup
+
+      - name: Decide whether E2E is affected
+        id: e2e
+        run: |
+          set +e
+          matched=$(node scripts/turbo-affected-includes.mjs \
+            @yoink/api \
+            @yoink/web \
+            @yoink/admin \
+            @yoink/api-contracts \
+            @yoink/infrastructure \
+            @yoink/ui-base \
+            @yoink/acceptance-testing \
+            @yoink/acceptance-tests)
+          status=$?
+          set -e
+          {
+            echo "matched<<EOF"
+            echo "$matched"
+            echo "EOF"
+            if [ "$status" -eq 0 ]; then
+              echo "run=true"
+            else
+              echo "run=false"
+            fi
+          } >> "$GITHUB_OUTPUT"
+          if [ "$status" -eq 0 ]; then
+            echo "E2E affected packages:"
+            echo "$matched"
+          else
+            echo "No SUT packages affected; skipping Docker E2E."
+          fi
 
       - name: Set up Docker Buildx
+        if: steps.e2e.outputs.run == 'true'
         uses: docker/setup-buildx-action@37fe631027851001ddb9b187196cc803df7f5f0e # v4.3.0
         with:
           # moby/buildkit:buildx-stable-1 via GCR Docker Hub mirror (not registry-1.docker.io)
           driver-opts: image=mirror.gcr.io/moby/buildkit:buildx-stable-1@sha256:cec9f139f45e93c5c69c60f8b07cfad9f43f4ef6b6a6cd917527fea5ff2e3dea
 
       - name: Build Docker image
+        if: steps.e2e.outputs.run == 'true'
         uses: docker/build-push-action@53b7df96c91f9c12dcc8a07bcb9ccacbed38856a # v7.3.0
         with:
           context: .
@@ -89,12 +148,8 @@ jobs:
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
-      - name: Setup
-        uses: ./.github/actions/setup
-        with:
-          install-args: "--frozen-lockfile --filter @yoink/acceptance-tests..."
-
       - name: Cache Playwright browsers
+        if: steps.e2e.outputs.run == 'true'
         uses: actions/cache@cdf6c1fa76f9f475f3d7449005a359c84ca0f306 # v4
         id: playwright-cache
         with:
@@ -102,10 +157,11 @@ jobs:
           key: ${{ runner.os }}-playwright-${{ hashFiles('**/pnpm-lock.yaml') }}
 
       - name: Install Playwright browsers
-        if: steps.playwright-cache.outputs.cache-hit != 'true'
+        if: steps.e2e.outputs.run == 'true' && steps.playwright-cache.outputs.cache-hit != 'true'
         run: pnpm --filter @yoink/acceptance-testing exec playwright install chromium
 
-      - name: Run E2E tests
+      - name: Run PR E2E (HTTP + Playwright smoke)
+        if: steps.e2e.outputs.run == 'true'
         run: |
           mkdir -p e2e-api-logs
           (
@@ -151,6 +207,7 @@ jobs:
           status=0
           IMAGE=yoink-api:pr-${{ github.event.pull_request.number }} \
           CI=true \
+          E2E_MODE=pr \
           ./scripts/e2e-test.sh || status=$?
           wait "$watcher" || true
           exit "$status"
@@ -183,13 +240,13 @@ jobs:
           if-no-files-found: warn
 
       - name: Generate Feature Report
-        if: always()
+        if: always() && steps.e2e.outputs.run == 'true'
         run: |
           REPORT_FILE="packages/acceptance-tests/test-report.md"
           if [ -f "$REPORT_FILE" ]; then
             echo "## Acceptance Test Results" >> $GITHUB_STEP_SUMMARY
             echo "" >> $GITHUB_STEP_SUMMARY
-            echo "Tests run against Docker container with **HTTP + Playwright drivers**" >> $GITHUB_STEP_SUMMARY
+            echo "PR mode: **HTTP acceptance + Playwright smoke** (full suite runs on trunk)" >> $GITHUB_STEP_SUMMARY
             echo "" >> $GITHUB_STEP_SUMMARY
             cat "$REPORT_FILE" >> $GITHUB_STEP_SUMMARY
           fi

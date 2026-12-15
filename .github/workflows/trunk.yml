@@ -5,9 +5,9 @@ on:
     branches: [main]
     paths-ignore:
       - "docs/**"
-      - "*.md"
-      - "AGENTS.md"
-      - "CLAUDE.md"
+      - "**/*.md"
+      - "**/AGENTS.md"
+      - "**/CLAUDE.md"
       - ".github/workflows/claude*.yml"
 
 concurrency:

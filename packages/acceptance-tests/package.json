@@ -5,8 +5,10 @@
   "type": "module",
   "scripts": {
     "lint": "eslint --config eslint.config.js \"src/**/*.{ts,tsx,js,jsx}\"",
-    "test": "vitest run"
+    "test": "vitest run",
+    "test:smoke": "vitest run --config vitest.smoke.config.ts"
   },
+
   "dependencies": {
     "@yoink/acceptance-testing": "workspace:*",
     "@yoink/api-contracts": "workspace:*"

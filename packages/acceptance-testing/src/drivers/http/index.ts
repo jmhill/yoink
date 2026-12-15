@@ -29,9 +29,13 @@ export const createHttpDriver = (config: DriverConfig): Driver => {
       const [localPart, domain] = email.split('@');
       const uniqueEmail = `${localPart}+${suffix}@${domain}`;
 
-      // usingDrivers() logs the admin in for the file. Do NOT login/logout here —
-      // logout clears the shared admin cookie and breaks later admin calls in the
-      // same suite (same constraint as Playwright createActor).
+      // usingDrivers() logs the admin in for the file. Never logout here —
+      // that clears the shared admin cookie and breaks later admin calls
+      // (same constraint as Playwright createActor). Re-login if a prior
+      // test logged out (e.g. agent-identity token-bucket setup).
+      if (!(await admin.isLoggedIn())) {
+        await admin.login();
+      }
       const org = await admin.createOrganization(orgName);
       // Isolated HTTP tenants start as admin (owner is assigned from the
       // admin panel). Playwright createActor still invites as admin.
@@ -51,7 +55,12 @@ export const createHttpDriver = (config: DriverConfig): Driver => {
           token: rawToken,
         },
         {
+          // Product mint refuses bearer tokens, so HTTP createActor mints via
+          // admin. Re-login if needed; never logout (shared cookie for the file).
           provisionAgent: async (name) => {
+            if (!(await admin.isLoggedIn())) {
+              await admin.login();
+            }
             const agentUser = await admin.createUser(
               org.id,
               `agent-setup-${Date.now()}@example.com`,

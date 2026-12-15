@@ -43,6 +43,9 @@ import type {
   ListProjectsQuery,
   ConfirmProjectProposalInput,
   ConfirmProjectProposalResult,
+  CreateInvitationInput,
+  Invitation,
+  AcceptInvitationResult,
 } from '../../dsl/index.js';
 import {
   UnauthorizedError,
@@ -56,6 +59,7 @@ import {
   ForbiddenError,
   CannotDeleteLastPasskeyError,
   TokenLimitReachedError,
+  AlreadyMemberError,
 } from '../../dsl/index.js';
 import type { HttpClient } from './http-client.js';
 import { compileTokenRoute, parseResponseBody } from '../token-route.js';
@@ -3801,21 +3805,101 @@ export const createHttpActor = (
       throw new UnsupportedOperationError('removeMember', 'http');
     },
 
-    // Invitation management operations require session-based auth
-    async createInvitation(_input?: { role?: 'admin' | 'member'; email?: string; expiresInDays?: number }): Promise<{ id: string; code: string; email: string | null; organizationId: string; role: 'admin' | 'member'; expiresAt: string; createdAt: string }> {
-      throw new UnsupportedOperationError('createInvitation', 'http');
+    // Invitations on the token path use /api/invitations (legacy alias). Session
+    // cookie create/list/revoke stays on Playwright via /web-api.
+    async createInvitation(input?: CreateInvitationInput): Promise<Invitation> {
+      const response = await client.post(
+        '/api/invitations',
+        {
+          organizationId: credentials.organizationId,
+          role: input?.role ?? 'member',
+          email: input?.email,
+          expiresInDays: input?.expiresInDays,
+        },
+        authHeaders()
+      );
+      if (response.statusCode === 401) {
+        throw new UnauthorizedError();
+      }
+      if (response.statusCode === 403) {
+        throw new ForbiddenError();
+      }
+      if (response.statusCode === 400) {
+        const error = response.json<{ message?: string }>();
+        throw new ValidationError(error.message ?? 'Invalid invitation');
+      }
+      if (response.statusCode !== 201) {
+        throw new Error(`Failed to create invitation: ${response.body}`);
+      }
+      return response.json<Invitation>();
     },
 
-    async listPendingInvitations(): Promise<{ id: string; code: string; email: string | null; organizationId: string; role: 'admin' | 'member'; expiresAt: string; createdAt: string }[]> {
-      throw new UnsupportedOperationError('listPendingInvitations', 'http');
+    async listPendingInvitations(): Promise<Invitation[]> {
+      const response = await client.get(
+        `/api/organizations/${credentials.organizationId}/invitations`,
+        authHeaders()
+      );
+      if (response.statusCode === 401) {
+        throw new UnauthorizedError();
+      }
+      if (response.statusCode === 403) {
+        throw new ForbiddenError();
+      }
+      if (response.statusCode !== 200) {
+        throw new Error(`Failed to list invitations: ${response.body}`);
+      }
+      return response.json<{ invitations: Invitation[] }>().invitations;
     },
 
-    async revokeInvitation(_invitationId: string): Promise<void> {
-      throw new UnsupportedOperationError('revokeInvitation', 'http');
+    async revokeInvitation(invitationId: string): Promise<void> {
+      const response = await client.delete(`/api/invitations/${invitationId}`, authHeaders());
+      if (response.statusCode === 401) {
+        throw new UnauthorizedError();
+      }
+      if (response.statusCode === 403) {
+        throw new ForbiddenError();
+      }
+      if (response.statusCode === 404) {
+        throw new NotFoundError('Invitation', invitationId);
+      }
+      if (response.statusCode !== 204 && response.statusCode !== 200) {
+        throw new Error(`Failed to revoke invitation: ${response.body}`);
+      }
     },
 
-    async acceptInvitation(_code: string): Promise<{ organizationId: string; organizationName: string; role: 'admin' | 'member' }> {
-      throw new UnsupportedOperationError('acceptInvitation', 'http');
+    async acceptInvitation(code: string): Promise<AcceptInvitationResult> {
+      const response = await client.post('/api/invitations/accept', { code }, authHeaders());
+      if (response.statusCode === 401) {
+        throw new UnauthorizedError();
+      }
+      if (response.statusCode === 404) {
+        throw new NotFoundError('Invitation', code);
+      }
+      if (response.statusCode === 400 || response.statusCode === 409) {
+        const error = response.json<{ message?: string }>();
+        const message = error.message ?? 'Failed to accept invitation';
+        if (message.toLowerCase().includes('already a member')) {
+          throw new AlreadyMemberError();
+        }
+        throw new ValidationError(message);
+      }
+      if (response.statusCode !== 200 && response.statusCode !== 201) {
+        throw new Error(`Failed to accept invitation: ${response.body}`);
+      }
+      const invitation = response.json<
+        Invitation & { organizationName?: string; role: AcceptInvitationResult['role'] }
+      >();
+      let organizationName = invitation.organizationName ?? '';
+      if (!organizationName) {
+        const session = await this.getSessionInfo();
+        organizationName =
+          session.organizations.find((org) => org.id === invitation.organizationId)?.name ?? '';
+      }
+      return {
+        organizationId: invitation.organizationId,
+        organizationName,
+        role: invitation.role,
+      };
     },
   };
 };

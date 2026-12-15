@@ -7,7 +7,33 @@ const WALKTHROUGH_STORY = '185-one-owner';
 /**
  * Every workspace has at most one owner. The admin panel can set it.
  * Once a workspace has an owner, it cannot be left ownerless.
+ *
+ * Admin API refusals (bot cannot be admin) run on HTTP. Panel walkthroughs
+ * and session leave/mint flows stay on Playwright.
  */
+usingDrivers(['http'] as const, (ctx) => {
+  describe(`Workspace owner API [${ctx.driverName}]`, () => {
+    beforeAll(async () => {
+      await ctx.admin.login();
+    });
+
+    afterAll(async () => {
+      await ctx.admin.logout();
+    });
+
+    it('refuses making a bot an admin', async () => {
+      const org = await ctx.admin.createOrganization(`bot-admin-${Date.now()}`);
+      await expect(
+        ctx.admin.createUser(org.id, `bot-${Date.now()}@example.com`, {
+          kind: 'agent',
+          role: 'admin',
+          name: 'Nope',
+        })
+      ).rejects.toThrow(ValidationError);
+    });
+  });
+});
+
 usingDrivers(['playwright'] as const, (ctx) => {
   describe(`Workspace owner [${ctx.driverName}]`, () => {
     beforeAll(async () => {
@@ -69,17 +95,6 @@ usingDrivers(['playwright'] as const, (ctx) => {
       await driveLeave('phone');
       await driveLeave('desktop');
     }, 120_000);
-
-    it('refuses making a bot an admin from the panel', async () => {
-      const org = await ctx.admin.createOrganization(`bot-admin-${Date.now()}`);
-      await expect(
-        ctx.admin.createUser(org.id, `bot-${Date.now()}@example.com`, {
-          kind: 'agent',
-          role: 'admin',
-          name: 'Nope',
-        })
-      ).rejects.toThrow(ValidationError);
-    });
 
     it('drives Make owner and Make admin from the admin panel', async () => {
       const drivePanel = async (viewport: 'phone' | 'desktop') => {

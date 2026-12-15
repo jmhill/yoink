@@ -45,7 +45,7 @@ Every feature file uses the same four H2s:
 
 <!-- BEGIN GENERATED FEATURE INDEX -->
 
-_Generated 2026-12-15T08:36:55.926Z by `node tools/feature-map/generate-index.mjs`. Do not edit between markers — regenerate._
+_Generated 2026-12-15T15:50:02.649Z by `node tools/feature-map/generate-index.mjs`. Do not edit between markers — regenerate._
 
 Counts: 315 DSL actions, 292 checks, 103 use-case files, 45 Playwright `page.request` shortcuts, 5 mixed UI+API methods, 39 PLAN Goal lines, 28 pr-artifact folders.
 
@@ -327,8 +327,8 @@ Grouped here from use-case file names / describe titles (26 files). Extension an
 - `authenticating` [http]
 - `changing-roles` [playwright+http]
 - `invite-lock` [playwright]
-- `leaving-organizations` [playwright+http]
-- `managing-invitations` [playwright+http]
+- `leaving-organizations` [http+playwright]
+- `managing-invitations` [http+playwright]
 - `managing-members` [playwright+http]
 - `managing-sessions` [playwright]
 - `managing-tenants` [http]
@@ -340,14 +340,14 @@ Grouped here from use-case file names / describe titles (26 files). Extension an
 - `passkey-management` [http]
 - `pwa-update-cache-headers` [http]
 - `reissue-agent-token` [http+playwright]
-- `switching-organizations` [playwright+http]
+- `switching-organizations` [http+playwright]
 - `system-health` [http+playwright]
 - `tenant-isolation` [http]
 - `token-list-policy` [http+playwright]
 - `token-security` [http]
 - `web-auth-edge` [playwright]
 - `web-settings-edge` [playwright]
-- `workspace-owner` [playwright]
+- `workspace-owner` [http+playwright]
 
 ### Known gaps (generated)
 

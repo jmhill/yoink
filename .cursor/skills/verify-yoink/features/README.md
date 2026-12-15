@@ -45,7 +45,7 @@ Every feature file uses the same four H2s:
 
 <!-- BEGIN GENERATED FEATURE INDEX -->
 
-_Generated 2026-12-15T08:16:27.686Z by `node tools/feature-map/generate-index.mjs`. Do not edit between markers — regenerate._
+_Generated 2026-12-15T08:36:55.926Z by `node tools/feature-map/generate-index.mjs`. Do not edit between markers — regenerate._
 
 Counts: 315 DSL actions, 292 checks, 103 use-case files, 45 Playwright `page.request` shortcuts, 5 mixed UI+API methods, 39 PLAN Goal lines, 28 pr-artifact folders.
 
@@ -56,13 +56,13 @@ Counts: 315 DSL actions, 292 checks, 103 use-case files, 45 Playwright `page.req
   - `capture-content-linkify` [playwright+http] — Capture content linkify []
   - `capture-snippet-density` [playwright+http] — Dense capture snippets []
   - `capturing-notes` [http+playwright] — Capturing notes []
-  - `deleting-captures` [http+playwright] — Deleting captures []
+  - `deleting-captures` [http] — Deleting captures []
   - `desktop-quick-capture-shortcut` [playwright+http] — Desktop quick-capture shortcut []
   - `inbox-pane-tabs` [playwright+http] — Inbox pane tabs []
   - `inbox-triage-surface` [playwright+http] — Inbox triage surface []
   - `offline-handling` [playwright] — Offline handling []
   - `sharing` [playwright] — Sharing content []
-  - `snoozing-captures` [http+playwright] — Snoozing captures []
+  - `snoozing-captures` [http] — Snoozing captures []
   - `verify-capture-proof` [playwright] — verify-yoink capture proof []
   - `web-inbox-edge` [playwright] — Web Inbox edge []
 - DSL actions (flagged):
@@ -231,7 +231,7 @@ Counts: 315 DSL actions, 292 checks, 103 use-case files, 45 Playwright `page.req
 - Use-cases (11):
   - `creating-and-viewing-projects` [http+playwright] — Creating and viewing projects []
   - `obsidian-notes-mirror` [http+playwright] — Obsidian notes mirror []
-  - `organizing-work` [http+playwright] — Organizing work []
+  - `organizing-work` [http] — Organizing work []
   - `project-history` [http+playwright] — Project history []
   - `project-import` [http+playwright] — Project import []
   - `project-next-action` [http+playwright] — Project next action []

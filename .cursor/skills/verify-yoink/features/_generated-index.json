@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T08:16:27.686Z",
+  "generatedAt": "2026-12-15T08:36:55.926Z",
   "counts": {
     "dslActions": 315,
     "dslChecks": 292,
@@ -1293,8 +1293,7 @@
         "file": "deleting-captures.test.ts",
         "slug": "deleting-captures",
         "drivers": [
-          "http",
-          "playwright"
+          "http"
         ],
         "describes": [
           "Deleting captures [${ctx.driverName}]",
@@ -1362,8 +1361,7 @@
         "file": "snoozing-captures.test.ts",
         "slug": "snoozing-captures",
         "drivers": [
-          "http",
-          "playwright"
+          "http"
         ],
         "describes": [
           "Snoozing captures [${ctx.driverName}]",
@@ -1420,8 +1418,7 @@
         "file": "organizing-work.test.ts",
         "slug": "organizing-work",
         "drivers": [
-          "http",
-          "playwright"
+          "http"
         ],
         "describes": [
           "Organizing work [${ctx.driverName}]",

@@ -9,7 +9,7 @@ import { UnauthorizedError, ValidationError, ConflictError } from '@yoink/accept
  * After create, it appears in All’s pile dropdown, including when it has
  * no tasks. This is not tags; tasks are untouched.
  */
-usingDrivers(['http', 'playwright'] as const, (ctx) => {
+usingDrivers(['http'] as const, (ctx) => {
   describe(`Creating named lists [${ctx.driverName}]`, () => {
     let alice: CoreActor;
     let anonymous: AnonymousActor;

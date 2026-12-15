@@ -2,7 +2,7 @@ import { usingDrivers, describe, it, expect, beforeEach } from '@yoink/acceptanc
 import type { CoreActor } from '@yoink/acceptance-testing';
 import { NotFoundError, ValidationError } from '@yoink/acceptance-testing';
 
-usingDrivers(['http', 'playwright'] as const, (ctx) => {
+usingDrivers(['http'] as const, (ctx) => {
   describe(`Organizing work [${ctx.driverName}]`, () => {
     let alice: CoreActor;
 

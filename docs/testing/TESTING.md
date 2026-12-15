@@ -182,6 +182,28 @@ pnpm --filter @yoink/acceptance-tests exec vitest run src/use-cases/owner-invite
 
 ---
 
+## Acceptance driver selection (feedback-loop lever 1)
+
+Property-style and API acceptance cases default to the HTTP driver. Playwright is for behavior that only shows in the browser, plus a small set of core journeys (PR smoke: health, session, create a capture, invitations).
+
+**First HTTP batch (this slice):** 62 dual-driver cases in 13 use-case files now run on `usingDrivers(['http'])` only. Domain behavior (captures trash/restore/delete/snooze, named lists, list membership/order, project membership) no longer re-runs under Playwright. Separate Playwright blocks in those files stay for UI-only checks. `capturing-notes.test.ts` and `system-health.test.ts` stay dual so PR smoke still exercises create-an-item and health in the browser.
+
+**Dec 14 baseline (factory brief §4):** CI median ~932s; Playwright acceptance ~770s (~457 cases); HTTP ~69s (306). One Dec 14 trunk sample ([run 49400564936](https://github.com/jmhill/yoink/actions/runs/49400564936)): “Run E2E tests” ≈800s. After this batch, static counts are still ~306 HTTP and ~392 Playwright cases (~65 fewer Playwright runs). This environment has no Docker daemon, so full acceptance was not remeasured here — compare the next trunk / full E2E “Run E2E tests” step to those numbers.
+
+**Commands**
+
+```bash
+# Full acceptance (HTTP + remaining Playwright)
+pnpm e2e:test
+
+# Count how many use-case blocks still request both drivers
+rg -n "usingDrivers\(\['http', 'playwright'\]" packages/acceptance-tests/src/use-cases
+```
+
+**Show a failure:** change one of the moved files back to `usingDrivers(['http', 'playwright'])` and run that file with `YOINK_ACCEPTANCE_DRIVERS=playwright`; the case runs in the browser again (and slows the suite) without changing product behavior.
+
+---
+
 ## Acceptance Tests
 
 Located in `packages/acceptance-tests/`, these tests verify end-to-end behavior against the actual Docker container. They use Dave Farley's 4-layer architecture.
@@ -326,45 +348,38 @@ type Health = {
 
 ### Driver Capabilities
 
-Tests declare which drivers they support:
+Tests declare which drivers they support via `usingDrivers`. Default to HTTP; add Playwright only for browser-only behavior or a few core journeys.
 
 ```typescript
-// Runs on both HTTP and Playwright
-describeFeature('Capturing notes', ['http', 'playwright'], ({ it, createActor }) => {
+// Default: domain / API behavior on HTTP
+usingDrivers(['http'] as const, (ctx) => {
   it('can create a new capture', async () => {
-    const alice = await createActor('alice@example.com');
+    const alice = await ctx.createActor('alice@example.com');
     const capture = await alice.createCapture({ content: 'Buy milk' });
     expect(capture.content).toBe('Buy milk');
   });
 });
 
-// HTTP only (API-specific features)
-describeFeature('Capturing notes - API features', ['http'], ({ it, createActor }) => {
-  it('includes user and org info in response', async () => {
-    // Only makes sense for API, not UI
-  });
+// Core journey kept on both (e.g. PR smoke create-an-item / health)
+usingDrivers(['http', 'playwright'] as const, (ctx) => {
+  it('reports healthy', async () => { ... });
 });
 
-// Playwright only (UI-specific tests)
-describeFeature('Session management', ['playwright'], ({ it, createActor }) => {
-  it('can logout via settings page', async () => {
-    // Only available in browser
-  });
+// Browser-only behavior
+usingDrivers(['playwright'] as const, (ctx) => {
+  it('can logout via settings page', async () => { ... });
 });
 ```
 
 ### Multi-Driver Execution
 
-A single vitest run executes each test against all applicable drivers:
+A single vitest run executes each test against all applicable drivers (filtered by `YOINK_ACCEPTANCE_DRIVERS` when set):
 
 - Test names include driver suffix: `can create capture [http]`, `can create capture [playwright]`
 - Custom reporter outputs unified markdown table showing pass/fail/N/A per driver
 - CI displays report in GitHub Actions step summary
-
-**Current test counts:**
-- HTTP driver: ~150 tests
-- Playwright driver: ~50 tests
-- Total: 199 tests (as of Phase 8.11)
+- PR CI: all HTTP acceptance, then Playwright smoke (`vitest.smoke.config.ts`)
+- Trunk CI: full HTTP + Playwright suite
 
 ### Writing Acceptance Tests
 

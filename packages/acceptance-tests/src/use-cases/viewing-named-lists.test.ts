@@ -10,7 +10,7 @@ import { UnauthorizedError } from '@yoink/acceptance-testing';
  * use the product create path so a non-empty view is proven. Empty named
  * lists appear in All’s pile dropdown (overview hides empty groups).
  */
-usingDrivers(['http', 'playwright'] as const, (ctx) => {
+usingDrivers(['http'] as const, (ctx) => {
   describe(`Viewing named lists [${ctx.driverName}]`, () => {
     let alice: CoreActor;
 

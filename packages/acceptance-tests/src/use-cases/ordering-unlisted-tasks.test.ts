@@ -10,7 +10,7 @@ import { UnauthorizedError, ConflictError } from '@yoink/acceptance-testing';
  * unlisted pile only — not a global rank across All/Today/Mine/Upcoming.
  * Pin stays on top of those filters and is not this order.
  */
-usingDrivers(['http', 'playwright'] as const, (ctx) => {
+usingDrivers(['http'] as const, (ctx) => {
   describe(`Ordering unlisted tasks [${ctx.driverName}]`, () => {
     let alice: CoreActor;
     let anonymous: AnonymousActor;

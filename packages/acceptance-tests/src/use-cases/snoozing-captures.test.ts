@@ -10,7 +10,7 @@ import { NotFoundError, ValidationError } from '@yoink/acceptance-testing';
  */
 
 // Core snooze behavior
-usingDrivers(['http', 'playwright'] as const, (ctx) => {
+usingDrivers(['http'] as const, (ctx) => {
   describe(`Snoozing captures [${ctx.driverName}]`, () => {
     let alice: CoreActor;
 

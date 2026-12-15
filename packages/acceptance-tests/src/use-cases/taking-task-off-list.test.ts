@@ -9,7 +9,7 @@ import { UnauthorizedError, ValidationError } from '@yoink/acceptance-testing';
  * Only open tasks may be taken off. Already-unlisted is a no-op. Completed
  * stays put so uncomplete still restores the same list.
  */
-usingDrivers(['http', 'playwright'] as const, (ctx) => {
+usingDrivers(['http'] as const, (ctx) => {
   describe(`Taking a task off a list [${ctx.driverName}]`, () => {
     let alice: CoreActor;
     let anonymous: AnonymousActor;

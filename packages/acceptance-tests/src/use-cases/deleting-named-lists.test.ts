@@ -10,7 +10,7 @@ import { UnauthorizedError, ConflictError } from '@yoink/acceptance-testing';
  * delete, the name is free again. Humans (session) and agent tokens can
  * both delete.
  */
-usingDrivers(['http', 'playwright'] as const, (ctx) => {
+usingDrivers(['http'] as const, (ctx) => {
   describe(`Deleting named lists [${ctx.driverName}]`, () => {
     let alice: CoreActor;
     let anonymous: AnonymousActor;

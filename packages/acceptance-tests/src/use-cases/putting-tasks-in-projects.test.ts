@@ -9,7 +9,7 @@ import { NotFoundError, ValidationError } from '@yoink/acceptance-testing';
  * tasks move in or out. Bots can set or clear a project. The project page
  * lists open tasks newest-created first.
  */
-usingDrivers(['http', 'playwright'] as const, (ctx) => {
+usingDrivers(['http'] as const, (ctx) => {
   describe(`Putting tasks in a project [${ctx.driverName}]`, () => {
     let alice: CoreActor;
 

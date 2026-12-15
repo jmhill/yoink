@@ -7,29 +7,18 @@ import {
 } from '@yoink/acceptance-testing';
 
 /**
- * Personal-org session facts run on HTTP. Leaving an organization requires
- * session auth, so leave refusals stay on Playwright.
+ * Personal-org session facts need signup-shaped actors (Playwright). Leaving
+ * an organization requires session auth. HTTP only covers the unsupported
+ * token-path refusal.
  */
 usingDrivers(['http'] as const, (ctx) => {
-  describe(`Leaving organizations — session info [${ctx.driverName}]`, () => {
+  describe(`Leaving organizations — HTTP stubs [${ctx.driverName}]`, () => {
     beforeAll(async () => {
       await ctx.admin.login();
     });
 
     afterAll(async () => {
       await ctx.admin.logout();
-    });
-
-    it('user always has at least their personal organization', async () => {
-      const carol = await ctx.createActor('carol-orgs-http@example.com');
-
-      const session = await carol.getSessionInfo();
-
-      expect(session.organizations.length).toBeGreaterThanOrEqual(1);
-
-      const personalOrg = session.organizations.find((org) => org.isPersonal);
-      expect(personalOrg).toBeDefined();
-      expect(personalOrg?.role).toBe('owner');
     });
 
     it('leaveOrganization is not supported in HTTP driver (requires session auth)', async () => {
@@ -57,6 +46,18 @@ usingDrivers(['playwright'] as const, (ctx) => {
 
     afterAll(async () => {
       await ctx.admin.logout();
+    });
+
+    it('user always has at least their personal organization', async () => {
+      const carol = await ctx.createActor('carol-orgs@example.com');
+
+      const session = await carol.getSessionInfo();
+
+      expect(session.organizations.length).toBeGreaterThanOrEqual(1);
+
+      const personalOrg = session.organizations.find((org) => org.isPersonal);
+      expect(personalOrg).toBeDefined();
+      expect(personalOrg?.role).toBe('owner');
     });
 
     it('cannot leave personal organization', async () => {

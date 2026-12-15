@@ -133,7 +133,8 @@ usingDrivers(['http'] as const, (ctx) => {
       await expect(member.listPendingInvitations()).rejects.toThrow(ForbiddenError);
     });
 
-    it('owner can manage invitations in personal org', async () => {
+    it('tenant admin can manage invitations in their org', async () => {
+      // HTTP createActor provisions an admin tenant (no signup personal org).
       const owner = await ctx.createActor(`owner-invites-${stamp()}@example.com`);
 
       const invitation = await owner.createInvitation({ role: 'admin' });

@@ -2587,6 +2587,14 @@ export const createHttpActor = (
       throw new UnsupportedOperationError('saveWalkthroughScreenshot', 'http');
     },
 
+    async saveAccessibilitySnapshot(_input: {
+      story: string;
+      step: string;
+      root?: string;
+    }): Promise<void> {
+      throw new UnsupportedOperationError('saveAccessibilitySnapshot', 'http');
+    },
+
     async openJoin(_code: string): Promise<void> {
       throw new UnsupportedOperationError('openJoin', 'http');
     },

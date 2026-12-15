@@ -3,6 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import {
+  accessibilitySnapshotPath,
   findRepoRoot,
   OPEN_DIALOG_CONTENT,
   walkthroughScreenshotPath,
@@ -48,6 +49,19 @@ describe('walkthroughScreenshotPath', () => {
         step: 'edit_project_picker',
       })
     ).toThrow(/kebab-case/);
+  });
+});
+
+describe('accessibilitySnapshotPath', () => {
+  it('writes snake_case aria YAML under the given story folder', () => {
+    expect(
+      accessibilitySnapshotPath({
+        repoRoot: '/repo',
+        story: 'verify-capture',
+        viewport: 'desktop',
+        step: 'inbox_with_note',
+      })
+    ).toBe('/repo/docs/pr-artifacts/verify-capture/desktop_inbox_with_note.aria.yml');
   });
 });
 

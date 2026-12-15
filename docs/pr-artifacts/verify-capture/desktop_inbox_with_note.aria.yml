@@ -1,0 +1,45 @@
+- link "Yoink":
+  - /url: /
+  - img "Yoink"
+- button "alice-verify-capture-proof+1797322582200-nbut1q@example.com's Workspace"
+- link "Settings":
+  - /url: /settings
+- heading "Capture" [level=1]
+- tablist:
+  - tab "Inbox" [selected]
+  - tab "Snoozed"
+  - tab "Trash"
+- textbox "Quick capture..."
+- button "Add" [disabled]
+- paragraph: Verify capture proof note
+- paragraph: typed · just now
+- button "Promote"
+- button "Snooze"
+- button "Trash"
+- navigation "App rail":
+  - heading "Yoink" [level=1]
+  - link "Capture":
+    - /url: /
+  - link "Process 1":
+    - /url: /process
+  - link "Work":
+    - /url: /work
+  - link "Today":
+    - /url: /tasks?filter=today
+  - link "Upcoming":
+    - /url: /tasks?filter=upcoming
+  - link "My tasks":
+    - /url: /tasks?filter=mine
+  - link "Done":
+    - /url: /tasks?filter=completed
+  - text: Lists
+  - link "Unlisted":
+    - /url: /tasks?pile=unlisted
+  - text: "0"
+  - button "+ New list"
+  - link "Review":
+    - /url: /projects
+  - button "+ New project"
+- region "Notifications alt+T":
+  - list:
+    - listitem: Capture added

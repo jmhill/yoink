@@ -10,7 +10,8 @@ For initial product vision and roadmap, see [PRODUCT_VISION.md](./design/PRODUCT
 
 ## Current Status
 
-**CI: affected-only PR checks** - In review (Turbo `--affected` unit/quality vs PR base SHA; PR E2E is HTTP acceptance + Playwright smoke when SUT packages change; trunk keeps the full suite; `paths-ignore` covers nested `**/*.md` / `**/AGENTS.md`. Factory feedback-loop lever 2.)
+**API AGENTS reference slice** - In review (`apps/api/AGENTS.md` names `modules/task-management/` as the migrated template, fixes the domain-model block, and relocates the migration changelog wall into `docs/architecture/adr/001-migration-plan.md` as historical notes; execution index stays the only status list.)
+**CI: affected-only PR checks** - Done (#435). Turbo `--affected` unit/quality vs PR base SHA; PR E2E is HTTP acceptance + Playwright smoke when SUT packages change; trunk keeps the full suite; `paths-ignore` covers nested `**/*.md` / `**/AGENTS.md`. Factory feedback-loop lever 2.
 **Projections: database and API routes** - In review (GitHub Next Projections for the migration schema, the HTTP routes, and the module layers. The view that opens first is a short summary of what was added, changed, or removed in each layer. A rule flags removing a route before its retirement date. Part of #428.)
 **Sidebar count while saving** - In review (While list adds are still saving, the sidebar count for that list stays equal to the rows on the list. A failed save drops the count when that row leaves.)
 **List add field keeps focus** - Done (#424, `8ed31c7e`, merged 2026-12-11). On a list, the add box stays focused while a save is in flight. Each Enter queues its own item and the saves run one at a time, in the order typed. A failed save puts that text back when the box is empty, and leaves a newer draft alone.

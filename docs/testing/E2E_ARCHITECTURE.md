@@ -160,8 +160,13 @@ TEST_BASE_URL=https://staging.example.com \
 TEST_ADMIN_PASSWORD=staging-password \
 pnpm --filter @yoink/acceptance-tests test
 
-# Run with a specific driver (future)
-DRIVER=playwright pnpm --filter @yoink/acceptance-tests test
+# Restrict drivers (PR CI uses http-only, then Playwright smoke)
+YOINK_ACCEPTANCE_DRIVERS=http pnpm --filter @yoink/acceptance-tests test
+YOINK_ACCEPTANCE_DRIVERS=playwright pnpm --filter @yoink/acceptance-tests test:smoke
+
+# Full local E2E (HTTP + Playwright) vs PR-shaped E2E
+pnpm e2e:test
+pnpm e2e:test:pr
 ```
 
 ## Configuration
@@ -170,7 +175,10 @@ DRIVER=playwright pnpm --filter @yoink/acceptance-tests test
 |----------|-------------|---------|
 | `TEST_BASE_URL` | Base URL of system under test | `http://localhost:3333` |
 | `TEST_ADMIN_PASSWORD` | Admin panel password | `test-admin-password` |
-| `DRIVER` | Which driver to use (default: `http`) | `http`, `playwright` |
+| `YOINK_ACCEPTANCE_DRIVERS` | Comma list of drivers to run (`http`, `playwright`); unset = both | `http` |
+| `E2E_MODE` | `full` (default) or `pr` (HTTP + smoke) for `scripts/e2e-test.sh` | `pr` |
+
+PR vs trunk split is documented in [CI: Affected CI](../operations/CI.md#affected-ci-pr-vs-trunk).
 
 ## Design Decisions
 

@@ -46,8 +46,14 @@ pnpm test:watch
 # Run tests with coverage
 pnpm test:coverage
 
-# Acceptance tests against Docker container
+# Acceptance tests against Docker container (full HTTP + Playwright)
 pnpm e2e:test
+
+# PR-shaped acceptance (HTTP all + Playwright smoke)
+pnpm e2e:test:pr
+
+# Affected unit quality gate (set TURBO_SCM_BASE to a git SHA, e.g. merge-base with main)
+pnpm quality:affected
 
 # Run specific unit test file
 pnpm --filter @yoink/api test src/modules/captures/domain/decisions/decide-create.test.ts

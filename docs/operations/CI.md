@@ -1,3 +1,39 @@
+# CI
+
+## Affected CI (PR vs trunk)
+
+| Surface | PR (`.github/workflows/pr.yml`) | Trunk (`.github/workflows/trunk.yml`) |
+|---|---|---|
+| Lint / build / typecheck / unit | Turbo `--affected` vs `pull_request.base.sha` (`pnpm quality:affected`) | Full `pnpm quality` |
+| HTTP acceptance | All HTTP driver tests, only when a SUT package is affected | Full suite (HTTP + Playwright) |
+| Playwright | Small required smoke set only (`test:smoke`) | Full suite |
+| Docs / markdown-only | Skipped via `paths-ignore` (`docs/**`, `**/*.md`, `**/AGENTS.md`, `**/CLAUDE.md`) | Same ignores |
+
+SUT packages for the PR E2E gate: `@yoink/api`, `@yoink/web`, `@yoink/admin`, `@yoink/api-contracts`, `@yoink/infrastructure`, `@yoink/ui-base`, `@yoink/acceptance-testing`, `@yoink/acceptance-tests`.
+
+Playwright smoke files (sign-in/session, create an item, invite someone, health): `system-health`, `managing-sessions`, `capturing-notes`, `managing-invitations` under `packages/acceptance-tests/src/use-cases/`.
+
+### Show affected filtering working
+
+```bash
+# List packages Turbo would test vs main (same base SHA idea as PR CI)
+TURBO_SCM_BASE=$(git merge-base HEAD origin/main) \
+  pnpm exec turbo run test --affected --dry-run=json \
+  --filter='!@yoink/acceptance-tests' \
+  | jq -r '.packages[]'
+
+# Run the affected unit quality gate locally
+TURBO_SCM_BASE=$(git merge-base HEAD origin/main) pnpm quality:affected
+
+# PR-shaped acceptance (needs a running Docker SUT; or use e2e:test:pr)
+YOINK_ACCEPTANCE_DRIVERS=http pnpm --filter @yoink/acceptance-tests test
+YOINK_ACCEPTANCE_DRIVERS=playwright pnpm --filter @yoink/acceptance-tests test:smoke
+```
+
+A docs-only change under `apps/api/AGENTS.md` must not start PR Quality/E2E (`**/AGENTS.md` is ignored). Touching `apps/api/src/**` should list `@yoink/api` in the dry-run and run affected quality + PR E2E.
+
+---
+
 # CI images
 
 GitHub Actions and the Fly deploy build pull container images. Anonymous

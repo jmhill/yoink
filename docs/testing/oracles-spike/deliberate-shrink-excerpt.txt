@@ -1,0 +1,32 @@
+39:{ seed: 1, path: "0:0", endOnFailure: true }
+40:Counterexample: [{"commands":[{"kind":"create","actor":"person","name":"Harbor","status":"proposed","openTasks":0}]}]
+48:Caused by: OracleViolation: project-proposal-lifecycle violated at checkpoint "outcomes" (law: project-proposal-lifecycle.decides).
+51:History: {"commands":[{"kind":"create","actor":"person","name":"Harbor","status":"proposed","openTasks":0}]}
+79:{ seed: 1, path: "1:1:0:1:3:3", endOnFailure: true }
+80:Counterexample: [{"commands":[{"kind":"create","actor":"person","name":"Harbor","status":"proposed","openTasks":0},{"kind":"restore","actor":"person","index":0}]}]
+88:Caused by: OracleViolation: project-proposal-lifecycle violated at checkpoint "outcomes" (law: project-proposal-lifecycle.decides).
+91:History: {"commands":[{"kind":"create","actor":"person","name":"Harbor","status":"proposed","openTasks":0},{"kind":"restore","actor":"person","index":0}]}
+124:{ seed: 2, path: "0:0", endOnFailure: true }
+125:Counterexample: [{"commands":[{"kind":"create","actor":"person","name":"Harbor","status":"proposed","openTasks":0}]}]
+133:Caused by: OracleViolation: project-proposal-lifecycle violated at checkpoint "outcomes" (law: project-proposal-lifecycle.decides).
+136:History: {"commands":[{"kind":"create","actor":"person","name":"Harbor","status":"proposed","openTasks":0}]}
+164:{ seed: 2, path: "8:1:2:4:4:3:3:3:3", endOnFailure: true }
+165:Counterexample: [{"commands":[{"kind":"create","actor":"person","name":"Harbor","status":"proposed","openTasks":0},{"kind":"confirm","actor":"person","index":0,"to":"active","waitingOn":undefined}]}]
+173:Caused by: OracleViolation: project-proposal-lifecycle violated at checkpoint "outcomes" (law: project-proposal-lifecycle.decides).
+176:History: {"commands":[{"kind":"create","actor":"person","name":"Harbor","status":"proposed","openTasks":0},{"kind":"confirm","actor":"person","index":0,"to":"active","waitingOn":undefined}]}
+209:{ seed: 3, path: "0:0", endOnFailure: true }
+210:Counterexample: [{"commands":[{"kind":"create","actor":"person","name":"Harbor","status":"proposed","openTasks":0}]}]
+218:Caused by: OracleViolation: project-proposal-lifecycle violated at checkpoint "outcomes" (law: project-proposal-lifecycle.decides).
+221:History: {"commands":[{"kind":"create","actor":"person","name":"Harbor","status":"proposed","openTasks":0}]}
+249:{ seed: 3, path: "18:6:5:3:3:3", endOnFailure: true }
+250:Counterexample: [{"commands":[{"kind":"create","actor":"person","name":"Harbor","status":"proposed","openTasks":0},{"kind":"confirm","actor":"person","index":0,"to":"active","waitingOn":undefined}]}]
+258:Caused by: OracleViolation: project-proposal-lifecycle violated at checkpoint "outcomes" (law: project-proposal-lifecycle.decides).
+261:History: {"commands":[{"kind":"create","actor":"person","name":"Harbor","status":"proposed","openTasks":0},{"kind":"confirm","actor":"person","index":0,"to":"active","waitingOn":undefined}]}
+294:{ seed: -1177168720, path: "0:0", endOnFailure: true }
+295:Counterexample: [{"commands":[{"kind":"create","actor":"person","name":"Harbor","status":"proposed","openTasks":0}]}]
+302:Caused by: OracleViolation: project-proposal-lifecycle violated at checkpoint "outcomes" (law: project-proposal-lifecycle.decides).
+305:History: {"commands":[{"kind":"create","actor":"person","name":"Harbor","status":"proposed","openTasks":0}]}
+328:{ seed: -1177168720, path: "16:1:0:0:0:1:3:3:3:3:3:3", endOnFailure: true }
+329:Counterexample: [{"commands":[{"kind":"create","actor":"person","name":"Harbor","status":"proposed","openTasks":0},{"kind":"change","actor":"person","index":0,"to":"active","waitingOn":undefined,"openTasksChoice":undefined}]}]
+336:Caused by: OracleViolation: project-proposal-lifecycle violated at checkpoint "outcomes" (law: project-proposal-lifecycle.decides).
+339:History: {"commands":[{"kind":"create","actor":"person","name":"Harbor","status":"proposed","openTasks":0},{"kind":"change","actor":"person","index":0,"to":"active","waitingOn":undefined,"openTasksChoice":undefined}]}

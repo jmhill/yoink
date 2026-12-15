@@ -125,6 +125,13 @@ const elements = [
     mode: 'full',
     capture: ['module'],
   },
+  // TanStack Oracles spike: `*.oracle.ts` are tests (Vitest 4 only), not domain.
+  {
+    type: 'module-test',
+    pattern: 'src/modules/([^/]+)/**/*.oracle.ts',
+    mode: 'full',
+    capture: ['module'],
+  },
   // ADR §4.2 names port contract tests `*.contract.ts`. They are tests, so
   // they are module-test rather than module-infrastructure.
   {
@@ -765,6 +772,7 @@ export default [
                 'vitest',
                 '@vitest/*',
                 'fast-check',
+                '@tanstack/oracles',
                 '@yoink/infrastructure',
               ],
             },
@@ -816,7 +824,7 @@ export default [
     // Tests may import fakes. Clock, IdGenerator, and PasswordHasher types
     // live in kernel. The package still holds the runtime implementations.
     files: ['src/**/{domain,application}/**/*.ts'],
-    ignores: ['**/*.test.ts'],
+    ignores: ['**/*.test.ts', '**/*.oracle.ts'],
     rules: {
       'no-restricted-imports': [
         'error',

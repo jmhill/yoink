@@ -1,12 +1,6 @@
-import { defineConfig, mergeConfig } from 'vitest/config';
-import { sharedConfig } from '../../vitest.shared.js';
-
-export default mergeConfig(
-  sharedConfig,
-  defineConfig({
-    test: {
-      name: 'api',
-      root: import.meta.dirname,
-    },
-  })
-);
+/**
+ * Default Vitest config for tools that discover `vitest.config.ts`.
+ * Ordinary unit/property/model tests: `pnpm test` → Vitest 3 + `vitest.unit.config.ts`.
+ * Oracles: `pnpm test:oracles` → Vitest 4 + `vitest.oracle.config.ts`.
+ */
+export { default } from './vitest.unit.config.js';

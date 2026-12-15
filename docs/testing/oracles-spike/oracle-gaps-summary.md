@@ -1,0 +1,1247 @@
+# Oracle check report
+
+Run 61008b0e635b. Inputs: 5 source files, 1 oracle files, 0 ordinary test files, 0 authored mutants, seed 1, pool forks.
+
+416 mutants (0 authored). 104 killed by a law on a reproducible route, 76 crashed production, **312 gaps**.
+
+## Baseline
+
+```text
+oracle-gaps: baseline pass src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts: 38 tests
+oracle-gaps: baseline all 1 oracle file pass
+```
+
+## How to use this report
+
+A gap is evidence that the oracle cannot see some difference in production. It does not say which model rule to add. For each gap:
+
+1. State the law it reveals: one that is missing, misstated, or not enforced. Several gaps often reveal one law.
+2. Name the law's authority: a contract document and section, or a maintainer decision.
+3. Re-plan the oracle around that law: its grammar or domain, model, observations, or comparison. Do not patch the line, except dead code, whose gap says to remove the code.
+4. Run the check again.
+
+Rerun one mutant with `--only <id>`, or every gap of this report with `--gaps-of <this report's directory>`.
+
+## Gaps
+
+### fn statusForActor (src/modules/task-management/domain/decisions/decide-create-project.ts)
+
+- **crashed**, line 29: ` requirePerson(command.actor) ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-create-project.ts#statusForActor:value-undefined:const person = requirePerson ( command . actor ) ; `; rerun: `--only modules/task-management/domain/decisions/decide-create-project.ts:M1`
+  - Production threw `TypeError: Cannot read properties of undefined (reading 'isOk')` in `project-proposal-lifecycle > fixed seed 1: propose-then-confirm`; record the error as an observation in the driver, and state the law that decides this input's outcome.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+  - Detail: TypeError: Cannot read properties of undefined (reading 'isOk')
+- **crashed**, line 33: ` err(projectProposeRequiresBotError()) ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-create-project.ts#statusForActor:return-undefined:return err ( projectProposeRequiresBotError ( ) ) ; `; rerun: `--only modules/task-management/domain/decisions/decide-create-project.ts:M8`
+  - Production threw `TypeError: Cannot read properties of undefined (reading 'isErr')` in `project-proposal-lifecycle > fixed seed 1: person-propose-rejected`; record the error as an observation in the driver, and state the law that decides this input's outcome.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+  - Detail: TypeError: Cannot read properties of undefined (reading 'isErr')
+- **crashed**, line 33: ` err(projectProposeRequiresBotError()) ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-create-project.ts#statusForActor:value-undefined:return err ( projectProposeRequiresBotError ( ) ) ; `; rerun: `--only modules/task-management/domain/decisions/decide-create-project.ts:M9`
+  - Production threw `TypeError: Cannot read properties of undefined (reading 'isErr')` in `project-proposal-lifecycle > fixed seed 1: person-propose-rejected`; record the error as an observation in the driver, and state the law that decides this input's outcome.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+  - Detail: TypeError: Cannot read properties of undefined (reading 'isErr')
+- **branch-never-taken**, line 35: ` requested !== undefined && requested !== 'active' && requ... ` → ` false `
+  - Key: ` src/modules/task-management/domain/decisions/decide-create-project.ts#statusForActor:if-false:if ( requested !== undefined && requested !== 'active' && requested !== 'someday' ) { return err ( invalidProjectStatusError ( ) ) ; } `; rerun: `--only modules/task-management/domain/decisions/decide-create-project.ts:M12`
+  - Add an owner history where the condition on line 35 is true, so the branch it guards runs.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+- **unreached**, line 36: ` err(invalidProjectStatusError()) ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-create-project.ts#statusForActor:return-undefined:return err ( invalidProjectStatusError ( ) ) ; `; rerun: `--only modules/task-management/domain/decisions/decide-create-project.ts:M18`
+  - Add an owner test that runs line 36 and asserts on its result.
+- **unreached**, line 36: ` err(invalidProjectStatusError()) ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-create-project.ts#statusForActor:value-undefined:return err ( invalidProjectStatusError ( ) ) ; `; rerun: `--only modules/task-management/domain/decisions/decide-create-project.ts:M19`
+  - Add an owner test that runs line 36 and asserts on its result.
+- **unreached**, line 36: ` invalidProjectStatusError() ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-create-project.ts#statusForActor:value-undefined:return err ( invalidProjectStatusError ( ) ) ;~2 `; rerun: `--only modules/task-management/domain/decisions/decide-create-project.ts:M20`
+  - Add an owner test that runs line 36 and asserts on its result.
+- **crashed**, line 38: ` ok(requested ?? 'active') ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-create-project.ts#statusForActor:return-undefined:return ok ( requested ?? 'active' ) ; `; rerun: `--only modules/task-management/domain/decisions/decide-create-project.ts:M21`
+  - Production threw `TypeError: Cannot read properties of undefined (reading 'isErr')` in `project-proposal-lifecycle > fixed seed 1: done-blocked-by-open-tasks`; record the error as an observation in the driver, and state the law that decides this input's outcome.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+  - Detail: TypeError: Cannot read properties of undefined (reading 'isErr')
+- **crashed**, line 38: ` ok(requested ?? 'active') ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-create-project.ts#statusForActor:value-undefined:return ok ( requested ?? 'active' ) ; `; rerun: `--only modules/task-management/domain/decisions/decide-create-project.ts:M22`
+  - Production threw `TypeError: Cannot read properties of undefined (reading 'isErr')` in `project-proposal-lifecycle > fixed seed 1: done-blocked-by-open-tasks`; record the error as an observation in the driver, and state the law that decides this input's outcome.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+  - Detail: TypeError: Cannot read properties of undefined (reading 'isErr')
+- **not-distinguished**, line 38: ` ?? ` → ` && `
+  - Key: ` src/modules/task-management/domain/decisions/decide-create-project.ts#statusForActor:binary-swap:return ok ( requested ?? 'active' ) ; `; rerun: `--only modules/task-management/domain/decisions/decide-create-project.ts:M23`
+  - Add an owner history where the left operand of `??` on line 38 is truthy, so `??` and `&&` give different results, and assert on the result.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+- **crashed**, line 42: ` err(projectCreateRequiresPersonError()) ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-create-project.ts#statusForActor:return-undefined:return err ( projectCreateRequiresPersonError ( ) ) ; `; rerun: `--only modules/task-management/domain/decisions/decide-create-project.ts:M27`
+  - Production threw `TypeError: Cannot read properties of undefined (reading 'isErr')` in `project-proposal-lifecycle > fixed seed 1: generated`; record the error as an observation in the driver, and state the law that decides this input's outcome.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+  - Detail: TypeError: Cannot read properties of undefined (reading 'isErr')
+- **crashed**, line 42: ` err(projectCreateRequiresPersonError()) ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-create-project.ts#statusForActor:value-undefined:return err ( projectCreateRequiresPersonError ( ) ) ; `; rerun: `--only modules/task-management/domain/decisions/decide-create-project.ts:M28`
+  - Production threw `TypeError: Cannot read properties of undefined (reading 'isErr')` in `project-proposal-lifecycle > fixed seed 1: generated`; record the error as an observation in the driver, and state the law that decides this input's outcome.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+  - Detail: TypeError: Cannot read properties of undefined (reading 'isErr')
+- **crashed**, line 44: ` ok('proposed') ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-create-project.ts#statusForActor:return-undefined:return ok ( 'proposed' ) ; `; rerun: `--only modules/task-management/domain/decisions/decide-create-project.ts:M30`
+  - Production threw `TypeError: Cannot read properties of undefined (reading 'isErr')` in `project-proposal-lifecycle > fixed seed 1: propose-then-confirm`; record the error as an observation in the driver, and state the law that decides this input's outcome.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+  - Detail: TypeError: Cannot read properties of undefined (reading 'isErr')
+- **crashed**, line 44: ` ok('proposed') ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-create-project.ts#statusForActor:value-undefined:return ok ( 'proposed' ) ; `; rerun: `--only modules/task-management/domain/decisions/decide-create-project.ts:M31`
+  - Production threw `TypeError: Cannot read properties of undefined (reading 'isErr')` in `project-proposal-lifecycle > fixed seed 1: propose-then-confirm`; record the error as an observation in the driver, and state the law that decides this input's outcome.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+  - Detail: TypeError: Cannot read properties of undefined (reading 'isErr')
+
+### fn decideCreateProject (src/modules/task-management/domain/decisions/decide-create-project.ts)
+
+- **crashed**, line 53: ` statusForActor(command) ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-create-project.ts#decideCreateProject:value-undefined:const status = statusForActor ( command ) ; `; rerun: `--only modules/task-management/domain/decisions/decide-create-project.ts:M32`
+  - Production threw `TypeError: Cannot read properties of undefined (reading 'isErr')` in `project-proposal-lifecycle > fixed seed 1: propose-then-confirm`; record the error as an observation in the driver, and state the law that decides this input's outcome.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+  - Detail: TypeError: Cannot read properties of undefined (reading 'isErr')
+- **crashed**, line 55: ` err(status.error) ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-create-project.ts#decideCreateProject:return-undefined:return err ( status . error ) ; `; rerun: `--only modules/task-management/domain/decisions/decide-create-project.ts:M36`
+  - Production threw `TypeError: Cannot read properties of undefined (reading 'isOk')` in `project-proposal-lifecycle > fixed seed 1: person-propose-rejected`; record the error as an observation in the driver, and state the law that decides this input's outcome.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+  - Detail: TypeError: Cannot read properties of undefined (reading 'isOk')
+- **crashed**, line 55: ` err(status.error) ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-create-project.ts#decideCreateProject:value-undefined:return err ( status . error ) ; `; rerun: `--only modules/task-management/domain/decisions/decide-create-project.ts:M37`
+  - Production threw `TypeError: Cannot read properties of undefined (reading 'isOk')` in `project-proposal-lifecycle > fixed seed 1: person-propose-rejected`; record the error as an observation in the driver, and state the law that decides this input's outcome.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+  - Detail: TypeError: Cannot read properties of undefined (reading 'isOk')
+- **crashed**, line 58: ` parseProjectName(command.name) ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-create-project.ts#decideCreateProject:value-undefined:const parsed = parseProjectName ( command . name ) ; `; rerun: `--only modules/task-management/domain/decisions/decide-create-project.ts:M38`
+  - Production threw `TypeError: Cannot read properties of undefined (reading 'isErr')` in `project-proposal-lifecycle > fixed seed 1: propose-then-confirm`; record the error as an observation in the driver, and state the law that decides this input's outcome.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+  - Detail: TypeError: Cannot read properties of undefined (reading 'isErr')
+- **branch-never-taken**, line 59: ` parsed.isErr() ` → ` false `
+  - Key: ` src/modules/task-management/domain/decisions/decide-create-project.ts#decideCreateProject:if-false:if ( parsed . isErr ( ) ) { return err ( parsed . error ) ; } `; rerun: `--only modules/task-management/domain/decisions/decide-create-project.ts:M40`
+  - Add an owner history where the condition on line 59 is true, so the branch it guards runs.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+- **not-distinguished**, line 59: ` parsed.isErr() ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-create-project.ts#decideCreateProject:value-undefined:if ( parsed . isErr ( ) ) { return err ( parsed . error ) ; } `; rerun: `--only modules/task-management/domain/decisions/decide-create-project.ts:M41`
+  - Add an owner history where the call on line 59 returns a value that changes an asserted result when it is `undefined`, and assert on the result.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+- **unreached**, line 60: ` err(parsed.error) ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-create-project.ts#decideCreateProject:return-undefined:return err ( parsed . error ) ; `; rerun: `--only modules/task-management/domain/decisions/decide-create-project.ts:M42`
+  - Add an owner test that runs line 60 and asserts on its result.
+- **unreached**, line 60: ` err(parsed.error) ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-create-project.ts#decideCreateProject:value-undefined:return err ( parsed . error ) ; `; rerun: `--only modules/task-management/domain/decisions/decide-create-project.ts:M43`
+  - Add an owner test that runs line 60 and asserts on its result.
+- **crashed**, line 65: ` err(duplicateProjectNameError(name)) ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-create-project.ts#decideCreateProject:return-undefined:return err ( duplicateProjectNameError ( name ) ) ; `; rerun: `--only modules/task-management/domain/decisions/decide-create-project.ts:M47`
+  - Production threw `TypeError: Cannot read properties of undefined (reading 'isOk')` in `project-proposal-lifecycle > fixed seed 1: generated`; record the error as an observation in the driver, and state the law that decides this input's outcome.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+  - Detail: TypeError: Cannot read properties of undefined (reading 'isOk')
+- **crashed**, line 65: ` err(duplicateProjectNameError(name)) ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-create-project.ts#decideCreateProject:value-undefined:return err ( duplicateProjectNameError ( name ) ) ; `; rerun: `--only modules/task-management/domain/decisions/decide-create-project.ts:M48`
+  - Production threw `TypeError: Cannot read properties of undefined (reading 'isOk')` in `project-proposal-lifecycle > fixed seed 1: generated`; record the error as an observation in the driver, and state the law that decides this input's outcome.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+  - Detail: TypeError: Cannot read properties of undefined (reading 'isOk')
+- **not-distinguished**, line 68: ` parseProjectObjective(command.objective) ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-create-project.ts#decideCreateProject:value-undefined:const objective = parseProjectObjective ( command . objective ) ; `; rerun: `--only modules/task-management/domain/decisions/decide-create-project.ts:M50`
+  - Add an owner history where the call on line 68 returns a value that changes an asserted result when it is `undefined`, and assert on the result.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+- **crashed**, line 69: ` parseProjectReason(command.reason) ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-create-project.ts#decideCreateProject:value-undefined:const reason = parseProjectReason ( command . reason ) ; `; rerun: `--only modules/task-management/domain/decisions/decide-create-project.ts:M51`
+  - Production threw `TypeError: Cannot read properties of undefined (reading 'isErr')` in `project-proposal-lifecycle > fixed seed 1: propose-then-confirm`; record the error as an observation in the driver, and state the law that decides this input's outcome.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+  - Detail: TypeError: Cannot read properties of undefined (reading 'isErr')
+- **branch-never-taken**, line 70: ` reason.isErr() ` → ` false `
+  - Key: ` src/modules/task-management/domain/decisions/decide-create-project.ts#decideCreateProject:if-false:if ( reason . isErr ( ) ) { return err ( reason . error ) ; } `; rerun: `--only modules/task-management/domain/decisions/decide-create-project.ts:M53`
+  - Add an owner history where the condition on line 70 is true, so the branch it guards runs.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+- **not-distinguished**, line 70: ` reason.isErr() ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-create-project.ts#decideCreateProject:value-undefined:if ( reason . isErr ( ) ) { return err ( reason . error ) ; } `; rerun: `--only modules/task-management/domain/decisions/decide-create-project.ts:M54`
+  - Add an owner history where the call on line 70 returns a value that changes an asserted result when it is `undefined`, and assert on the result.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+- **unreached**, line 71: ` err(reason.error) ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-create-project.ts#decideCreateProject:return-undefined:return err ( reason . error ) ; `; rerun: `--only modules/task-management/domain/decisions/decide-create-project.ts:M55`
+  - Add an owner test that runs line 71 and asserts on its result.
+- **unreached**, line 71: ` err(reason.error) ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-create-project.ts#decideCreateProject:value-undefined:return err ( reason . error ) ; `; rerun: `--only modules/task-management/domain/decisions/decide-create-project.ts:M56`
+  - Add an owner test that runs line 71 and asserts on its result.
+- **crashed**, line 73: ` parseSuggestedNextAction(command.suggestedNextAction) ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-create-project.ts#decideCreateProject:value-undefined:const suggestedNextAction = parseSuggestedNextAction ( command . suggestedNextAction ) ; `; rerun: `--only modules/task-management/domain/decisions/decide-create-project.ts:M57`
+  - Production threw `TypeError: Cannot read properties of undefined (reading 'isErr')` in `project-proposal-lifecycle > fixed seed 1: propose-then-confirm`; record the error as an observation in the driver, and state the law that decides this input's outcome.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+  - Detail: TypeError: Cannot read properties of undefined (reading 'isErr')
+- **branch-never-taken**, line 74: ` suggestedNextAction.isErr() ` → ` false `
+  - Key: ` src/modules/task-management/domain/decisions/decide-create-project.ts#decideCreateProject:if-false:if ( suggestedNextAction . isErr ( ) ) { return err ( suggestedNextAction . error ) ; } `; rerun: `--only modules/task-management/domain/decisions/decide-create-project.ts:M59`
+  - Add an owner history where the condition on line 74 is true, so the branch it guards runs.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+- **not-distinguished**, line 74: ` suggestedNextAction.isErr() ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-create-project.ts#decideCreateProject:value-undefined:if ( suggestedNextAction . isErr ( ) ) { return err ( suggestedNextAction . error ) ; } `; rerun: `--only modules/task-management/domain/decisions/decide-create-project.ts:M60`
+  - Add an owner history where the call on line 74 returns a value that changes an asserted result when it is `undefined`, and assert on the result.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+- **unreached**, line 75: ` err(suggestedNextAction.error) ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-create-project.ts#decideCreateProject:return-undefined:return err ( suggestedNextAction . error ) ; `; rerun: `--only modules/task-management/domain/decisions/decide-create-project.ts:M61`
+  - Add an owner test that runs line 75 and asserts on its result.
+- **unreached**, line 75: ` err(suggestedNextAction.error) ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-create-project.ts#decideCreateProject:value-undefined:return err ( suggestedNextAction . error ) ; `; rerun: `--only modules/task-management/domain/decisions/decide-create-project.ts:M62`
+  - Add an owner test that runs line 75 and asserts on its result.
+- **crashed**, line 78: ` ok({ type: 'ProjectCreated', id, organizationId: command.... ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-create-project.ts#decideCreateProject:return-undefined:return ok ( { type : 'ProjectCreated' , id , organizationId : command . organizationId , createdById : command . createdById , name , status : status . value , createdAt : now , occurredAt : now , ... ( command . captureId !== undefined ? { captureId : command . captureId } : { } ) , ... ( objective !== undefined ? { objective } : { } ) , ... ( reason . value !== undefined ? { reason : reason . value } : { } ) , ... ( suggestedNextAction . value !== undefined ? { suggestedNextAction : suggestedNextAction . value } : { } ) , } ) ; `; rerun: `--only modules/task-management/domain/decisions/decide-create-project.ts:M63`
+  - Production threw `TypeError: Cannot read properties of undefined (reading 'isOk')` in `project-proposal-lifecycle > fixed seed 1: propose-then-confirm`; record the error as an observation in the driver, and state the law that decides this input's outcome.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+  - Detail: TypeError: Cannot read properties of undefined (reading 'isOk')
+- **crashed**, line 78: ` ok({ type: 'ProjectCreated', id, organizationId: command.... ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-create-project.ts#decideCreateProject:value-undefined:return ok ( { type : 'ProjectCreated' , id , organizationId : command . organizationId , createdById : command . createdById , name , status : status . value , createdAt : now , occurredAt : now , ... ( command . captureId !== undefined ? { captureId : command . captureId } : { } ) , ... ( objective !== undefined ? { objective } : { } ) , ... ( reason . value !== undefined ? { reason : reason . value } : { } ) , ... ( suggestedNextAction . value !== undefined ? { suggestedNextAction : suggestedNextAction . value } : { } ) , } ) ; `; rerun: `--only modules/task-management/domain/decisions/decide-create-project.ts:M64`
+  - Production threw `TypeError: Cannot read properties of undefined (reading 'isOk')` in `project-proposal-lifecycle > fixed seed 1: propose-then-confirm`; record the error as an observation in the driver, and state the law that decides this input's outcome.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+  - Detail: TypeError: Cannot read properties of undefined (reading 'isOk')
+- **not-distinguished**, line 79: ` type: 'ProjectCreated' ` → `  `
+  - Key: ` src/modules/task-management/domain/decisions/decide-create-project.ts#decideCreateProject:field-drop:return ok ( { type : 'ProjectCreated' , id , organizationId : command . organizationId , createdById : command . createdById , name , status : status . value , createdAt : now , occurredAt : now , ... ( command . captureId !== undefined ? { captureId : command . captureId } : { } ) , ... ( objective !== undefined ? { objective } : { } ) , ... ( reason . value !== undefined ? { reason : reason . value } : { } ) , ... ( suggestedNextAction . value !== undefined ? { suggestedNextAction : suggestedNextAction . value } : { } ) , } ) ; `; rerun: `--only modules/task-management/domain/decisions/decide-create-project.ts:M65`
+  - Add an owner history that reads the property dropped on line 79, so that its absence changes an asserted result, and assert on the result.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+- **not-distinguished**, line 80: ` id ` → `  `
+  - Key: ` src/modules/task-management/domain/decisions/decide-create-project.ts#decideCreateProject:field-drop:return ok ( { type : 'ProjectCreated' , id , organizationId : command . organizationId , createdById : command . createdById , name , status : status . value , createdAt : now , occurredAt : now , ... ( command . captureId !== undefined ? { captureId : command . captureId } : { } ) , ... ( objective !== undefined ? { objective } : { } ) , ... ( reason . value !== undefined ? { reason : reason . value } : { } ) , ... ( suggestedNextAction . value !== undefined ? { suggestedNextAction : suggestedNextAction . value } : { } ) , } ) ;~2 `; rerun: `--only modules/task-management/domain/decisions/decide-create-project.ts:M66`
+  - Add an owner history that reads the property dropped on line 80, so that its absence changes an asserted result, and assert on the result.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+- **not-distinguished**, line 81: ` organizationId: command.organizationId ` → `  `
+  - Key: ` src/modules/task-management/domain/decisions/decide-create-project.ts#decideCreateProject:field-drop:return ok ( { type : 'ProjectCreated' , id , organizationId : command . organizationId , createdById : command . createdById , name , status : status . value , createdAt : now , occurredAt : now , ... ( command . captureId !== undefined ? { captureId : command . captureId } : { } ) , ... ( objective !== undefined ? { objective } : { } ) , ... ( reason . value !== undefined ? { reason : reason . value } : { } ) , ... ( suggestedNextAction . value !== undefined ? { suggestedNextAction : suggestedNextAction . value } : { } ) , } ) ;~3 `; rerun: `--only modules/task-management/domain/decisions/decide-create-project.ts:M67`
+  - Add an owner history that reads the property dropped on line 81, so that its absence changes an asserted result, and assert on the result.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+- **not-distinguished**, line 82: ` createdById: command.createdById ` → `  `
+  - Key: ` src/modules/task-management/domain/decisions/decide-create-project.ts#decideCreateProject:field-drop:return ok ( { type : 'ProjectCreated' , id , organizationId : command . organizationId , createdById : command . createdById , name , status : status . value , createdAt : now , occurredAt : now , ... ( command . captureId !== undefined ? { captureId : command . captureId } : { } ) , ... ( objective !== undefined ? { objective } : { } ) , ... ( reason . value !== undefined ? { reason : reason . value } : { } ) , ... ( suggestedNextAction . value !== undefined ? { suggestedNextAction : suggestedNextAction . value } : { } ) , } ) ;~4 `; rerun: `--only modules/task-management/domain/decisions/decide-create-project.ts:M68`
+  - Add an owner history that reads the property dropped on line 82, so that its absence changes an asserted result, and assert on the result.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+- **crashed**, line 83: ` name ` → `  `
+  - Key: ` src/modules/task-management/domain/decisions/decide-create-project.ts#decideCreateProject:field-drop:return ok ( { type : 'ProjectCreated' , id , organizationId : command . organizationId , createdById : command . createdById , name , status : status . value , createdAt : now , occurredAt : now , ... ( command . captureId !== undefined ? { captureId : command . captureId } : { } ) , ... ( objective !== undefined ? { objective } : { } ) , ... ( reason . value !== undefined ? { reason : reason . value } : { } ) , ... ( suggestedNextAction . value !== undefined ? { suggestedNextAction : suggestedNextAction . value } : { } ) , } ) ;~5 `; rerun: `--only modules/task-management/domain/decisions/decide-create-project.ts:M69`
+  - Production threw `TypeError: Cannot read properties of undefined (reading 'trim')` in `project-proposal-lifecycle > fixed seed 1: propose-decline-restore`; record the error as an observation in the driver, and state the law that decides this input's outcome.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+  - Detail: TypeError: Cannot read properties of undefined (reading 'trim')
+- **not-distinguished**, line 85: ` createdAt: now ` → `  `
+  - Key: ` src/modules/task-management/domain/decisions/decide-create-project.ts#decideCreateProject:field-drop:return ok ( { type : 'ProjectCreated' , id , organizationId : command . organizationId , createdById : command . createdById , name , status : status . value , createdAt : now , occurredAt : now , ... ( command . captureId !== undefined ? { captureId : command . captureId } : { } ) , ... ( objective !== undefined ? { objective } : { } ) , ... ( reason . value !== undefined ? { reason : reason . value } : { } ) , ... ( suggestedNextAction . value !== undefined ? { suggestedNextAction : suggestedNextAction . value } : { } ) , } ) ;~7 `; rerun: `--only modules/task-management/domain/decisions/decide-create-project.ts:M71`
+  - Add an owner history that reads the property dropped on line 85, so that its absence changes an asserted result, and assert on the result.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+- **not-distinguished**, line 86: ` occurredAt: now ` → `  `
+  - Key: ` src/modules/task-management/domain/decisions/decide-create-project.ts#decideCreateProject:field-drop:return ok ( { type : 'ProjectCreated' , id , organizationId : command . organizationId , createdById : command . createdById , name , status : status . value , createdAt : now , occurredAt : now , ... ( command . captureId !== undefined ? { captureId : command . captureId } : { } ) , ... ( objective !== undefined ? { objective } : { } ) , ... ( reason . value !== undefined ? { reason : reason . value } : { } ) , ... ( suggestedNextAction . value !== undefined ? { suggestedNextAction : suggestedNextAction . value } : { } ) , } ) ;~8 `; rerun: `--only modules/task-management/domain/decisions/decide-create-project.ts:M72`
+  - Add an owner history that reads the property dropped on line 86, so that its absence changes an asserted result, and assert on the result.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+- **extra-work**, line 87: ` !== ` → ` === `
+  - Key: ` src/modules/task-management/domain/decisions/decide-create-project.ts#decideCreateProject:binary-swap:return ok ( { type : 'ProjectCreated' , id , organizationId : command . organizationId , createdById : command . createdById , name , status : status . value , createdAt : now , occurredAt : now , ... ( command . captureId !== undefined ? { captureId : command . captureId } : { } ) , ... ( objective !== undefined ? { objective } : { } ) , ... ( reason . value !== undefined ? { reason : reason . value } : { } ) , ... ( suggestedNextAction . value !== undefined ? { suggestedNextAction : suggestedNextAction . value } : { } ) , } ) ; `; rerun: `--only modules/task-management/domain/decisions/decide-create-project.ts:M73`
+  - Declare `work: { ratio: 1.01 }` on the `oracleProperty` that registers `project-proposal-lifecycle > fixed seed 1: propose-then-confirm`, so that its work bound rejects this mutant: there it changed no observation, and its work rose from 276 to 279 site evaluations (1.011× the unmodified run's).
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+- **unreached**, line 87: ` captureId: command.captureId ` → `  `
+  - Key: ` src/modules/task-management/domain/decisions/decide-create-project.ts#decideCreateProject:field-drop:return ok ( { type : 'ProjectCreated' , id , organizationId : command . organizationId , createdById : command . createdById , name , status : status . value , createdAt : now , occurredAt : now , ... ( command . captureId !== undefined ? { captureId : command . captureId } : { } ) , ... ( objective !== undefined ? { objective } : { } ) , ... ( reason . value !== undefined ? { reason : reason . value } : { } ) , ... ( suggestedNextAction . value !== undefined ? { suggestedNextAction : suggestedNextAction . value } : { } ) , } ) ;~9 `; rerun: `--only modules/task-management/domain/decisions/decide-create-project.ts:M74`
+  - Add an owner test that runs line 87 and asserts on its result.
+- **extra-work**, line 88: ` !== ` → ` === `
+  - Key: ` src/modules/task-management/domain/decisions/decide-create-project.ts#decideCreateProject:binary-swap:return ok ( { type : 'ProjectCreated' , id , organizationId : command . organizationId , createdById : command . createdById , name , status : status . value , createdAt : now , occurredAt : now , ... ( command . captureId !== undefined ? { captureId : command . captureId } : { } ) , ... ( objective !== undefined ? { objective } : { } ) , ... ( reason . value !== undefined ? { reason : reason . value } : { } ) , ... ( suggestedNextAction . value !== undefined ? { suggestedNextAction : suggestedNextAction . value } : { } ) , } ) ;~2 `; rerun: `--only modules/task-management/domain/decisions/decide-create-project.ts:M75`
+  - Declare `work: { ratio: 1.01 }` on the `oracleProperty` that registers `project-proposal-lifecycle > fixed seed 1: propose-then-confirm`, so that its work bound rejects this mutant: there it changed no observation, and its work rose from 276 to 279 site evaluations (1.011× the unmodified run's).
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+- **unreached**, line 88: ` objective ` → `  `
+  - Key: ` src/modules/task-management/domain/decisions/decide-create-project.ts#decideCreateProject:field-drop:return ok ( { type : 'ProjectCreated' , id , organizationId : command . organizationId , createdById : command . createdById , name , status : status . value , createdAt : now , occurredAt : now , ... ( command . captureId !== undefined ? { captureId : command . captureId } : { } ) , ... ( objective !== undefined ? { objective } : { } ) , ... ( reason . value !== undefined ? { reason : reason . value } : { } ) , ... ( suggestedNextAction . value !== undefined ? { suggestedNextAction : suggestedNextAction . value } : { } ) , } ) ;~10 `; rerun: `--only modules/task-management/domain/decisions/decide-create-project.ts:M76`
+  - Add an owner test that runs line 88 and asserts on its result.
+- **extra-work**, line 89: ` !== ` → ` === `
+  - Key: ` src/modules/task-management/domain/decisions/decide-create-project.ts#decideCreateProject:binary-swap:return ok ( { type : 'ProjectCreated' , id , organizationId : command . organizationId , createdById : command . createdById , name , status : status . value , createdAt : now , occurredAt : now , ... ( command . captureId !== undefined ? { captureId : command . captureId } : { } ) , ... ( objective !== undefined ? { objective } : { } ) , ... ( reason . value !== undefined ? { reason : reason . value } : { } ) , ... ( suggestedNextAction . value !== undefined ? { suggestedNextAction : suggestedNextAction . value } : { } ) , } ) ;~3 `; rerun: `--only modules/task-management/domain/decisions/decide-create-project.ts:M77`
+  - Declare `work: { ratio: 1.01 }` on the `oracleProperty` that registers `project-proposal-lifecycle > fixed seed 1: propose-then-confirm`, so that its work bound rejects this mutant: there it changed no observation, and its work rose from 276 to 279 site evaluations (1.011× the unmodified run's).
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+- **unreached**, line 89: ` reason: reason.value ` → `  `
+  - Key: ` src/modules/task-management/domain/decisions/decide-create-project.ts#decideCreateProject:field-drop:return ok ( { type : 'ProjectCreated' , id , organizationId : command . organizationId , createdById : command . createdById , name , status : status . value , createdAt : now , occurredAt : now , ... ( command . captureId !== undefined ? { captureId : command . captureId } : { } ) , ... ( objective !== undefined ? { objective } : { } ) , ... ( reason . value !== undefined ? { reason : reason . value } : { } ) , ... ( suggestedNextAction . value !== undefined ? { suggestedNextAction : suggestedNextAction . value } : { } ) , } ) ;~11 `; rerun: `--only modules/task-management/domain/decisions/decide-create-project.ts:M78`
+  - Add an owner test that runs line 89 and asserts on its result.
+- **extra-work**, line 90: ` !== ` → ` === `
+  - Key: ` src/modules/task-management/domain/decisions/decide-create-project.ts#decideCreateProject:binary-swap:return ok ( { type : 'ProjectCreated' , id , organizationId : command . organizationId , createdById : command . createdById , name , status : status . value , createdAt : now , occurredAt : now , ... ( command . captureId !== undefined ? { captureId : command . captureId } : { } ) , ... ( objective !== undefined ? { objective } : { } ) , ... ( reason . value !== undefined ? { reason : reason . value } : { } ) , ... ( suggestedNextAction . value !== undefined ? { suggestedNextAction : suggestedNextAction . value } : { } ) , } ) ;~4 `; rerun: `--only modules/task-management/domain/decisions/decide-create-project.ts:M79`
+  - Declare `work: { ratio: 1.01 }` on the `oracleProperty` that registers `project-proposal-lifecycle > fixed seed 1: propose-then-confirm`, so that its work bound rejects this mutant: there it changed no observation, and its work rose from 276 to 279 site evaluations (1.011× the unmodified run's).
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+- **unreached**, line 91: ` suggestedNextAction: suggestedNextAction.value ` → `  `
+  - Key: ` src/modules/task-management/domain/decisions/decide-create-project.ts#decideCreateProject:field-drop:return ok ( { type : 'ProjectCreated' , id , organizationId : command . organizationId , createdById : command . createdById , name , status : status . value , createdAt : now , occurredAt : now , ... ( command . captureId !== undefined ? { captureId : command . captureId } : { } ) , ... ( objective !== undefined ? { objective } : { } ) , ... ( reason . value !== undefined ? { reason : reason . value } : { } ) , ... ( suggestedNextAction . value !== undefined ? { suggestedNextAction : suggestedNextAction . value } : { } ) , } ) ;~12 `; rerun: `--only modules/task-management/domain/decisions/decide-create-project.ts:M80`
+  - Add an owner test that runs line 91 and asserts on its result.
+
+### fn waitingFieldsFor (src/modules/task-management/domain/decisions/decide-confirm-proposal.ts)
+
+- **branch-never-taken**, line 44: ` status !== 'waiting' ` → ` true `
+  - Key: ` src/modules/task-management/domain/decisions/decide-confirm-proposal.ts#waitingFieldsFor:if-true:if ( status !== 'waiting' ) { return ok ( { waitingOn : null , waitingSince : null } ) ; } `; rerun: `--only modules/task-management/domain/decisions/decide-confirm-proposal.ts:M1`
+  - Add an owner history where the condition on line 44 is false, so the branch it guards runs.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+- **crashed**, line 45: ` ok({ waitingOn: null, waitingSince: null }) ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-confirm-proposal.ts#waitingFieldsFor:return-undefined:return ok ( { waitingOn : null , waitingSince : null } ) ; `; rerun: `--only modules/task-management/domain/decisions/decide-confirm-proposal.ts:M4`
+  - Production threw `TypeError: Cannot read properties of undefined (reading 'isErr')` in `project-proposal-lifecycle > fixed seed 1: propose-then-confirm`; record the error as an observation in the driver, and state the law that decides this input's outcome.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+  - Detail: TypeError: Cannot read properties of undefined (reading 'isErr')
+- **crashed**, line 45: ` ok({ waitingOn: null, waitingSince: null }) ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-confirm-proposal.ts#waitingFieldsFor:value-undefined:return ok ( { waitingOn : null , waitingSince : null } ) ; `; rerun: `--only modules/task-management/domain/decisions/decide-confirm-proposal.ts:M5`
+  - Production threw `TypeError: Cannot read properties of undefined (reading 'isErr')` in `project-proposal-lifecycle > fixed seed 1: propose-then-confirm`; record the error as an observation in the driver, and state the law that decides this input's outcome.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+  - Detail: TypeError: Cannot read properties of undefined (reading 'isErr')
+- **not-distinguished**, line 45: ` waitingOn: null ` → `  `
+  - Key: ` src/modules/task-management/domain/decisions/decide-confirm-proposal.ts#waitingFieldsFor:field-drop:return ok ( { waitingOn : null , waitingSince : null } ) ; `; rerun: `--only modules/task-management/domain/decisions/decide-confirm-proposal.ts:M6`
+  - Add an owner history that reads the property dropped on line 45, so that its absence changes an asserted result, and assert on the result.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+- **not-distinguished**, line 45: ` waitingSince: null ` → `  `
+  - Key: ` src/modules/task-management/domain/decisions/decide-confirm-proposal.ts#waitingFieldsFor:field-drop:return ok ( { waitingOn : null , waitingSince : null } ) ;~2 `; rerun: `--only modules/task-management/domain/decisions/decide-confirm-proposal.ts:M7`
+  - Add an owner history that reads the property dropped on line 45, so that its absence changes an asserted result, and assert on the result.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+- **unreached**, line 48: ` command.waitingOn === undefined || command.waitingOn === ... ` → ` true `
+  - Key: ` src/modules/task-management/domain/decisions/decide-confirm-proposal.ts#waitingFieldsFor:if-true:if ( command . waitingOn === undefined || command . waitingOn === null ) { return err ( projectWaitingOnRequiredError ( ) ) ; } `; rerun: `--only modules/task-management/domain/decisions/decide-confirm-proposal.ts:M8`
+  - Add an owner test that runs line 48 and asserts on its result.
+- **unreached**, line 48: ` command.waitingOn === undefined || command.waitingOn === ... ` → ` false `
+  - Key: ` src/modules/task-management/domain/decisions/decide-confirm-proposal.ts#waitingFieldsFor:if-false:if ( command . waitingOn === undefined || command . waitingOn === null ) { return err ( projectWaitingOnRequiredError ( ) ) ; } `; rerun: `--only modules/task-management/domain/decisions/decide-confirm-proposal.ts:M9`
+  - Add an owner test that runs line 48 and asserts on its result.
+- **unreached**, line 48: ` || ` → ` && `
+  - Key: ` src/modules/task-management/domain/decisions/decide-confirm-proposal.ts#waitingFieldsFor:binary-swap:if ( command . waitingOn === undefined || command . waitingOn === null ) { return err ( projectWaitingOnRequiredError ( ) ) ; } `; rerun: `--only modules/task-management/domain/decisions/decide-confirm-proposal.ts:M10`
+  - Add an owner test that runs line 48 and asserts on its result.
+- **unreached**, line 48: ` === ` → ` !== `
+  - Key: ` src/modules/task-management/domain/decisions/decide-confirm-proposal.ts#waitingFieldsFor:binary-swap:if ( command . waitingOn === undefined || command . waitingOn === null ) { return err ( projectWaitingOnRequiredError ( ) ) ; }~2 `; rerun: `--only modules/task-management/domain/decisions/decide-confirm-proposal.ts:M11`
+  - Add an owner test that runs line 48 and asserts on its result.
+- **unreached**, line 48: ` === ` → ` !== `
+  - Key: ` src/modules/task-management/domain/decisions/decide-confirm-proposal.ts#waitingFieldsFor:binary-swap:if ( command . waitingOn === undefined || command . waitingOn === null ) { return err ( projectWaitingOnRequiredError ( ) ) ; }~3 `; rerun: `--only modules/task-management/domain/decisions/decide-confirm-proposal.ts:M12`
+  - Add an owner test that runs line 48 and asserts on its result.
+- **unreached**, line 49: ` err(projectWaitingOnRequiredError()) ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-confirm-proposal.ts#waitingFieldsFor:return-undefined:return err ( projectWaitingOnRequiredError ( ) ) ; `; rerun: `--only modules/task-management/domain/decisions/decide-confirm-proposal.ts:M13`
+  - Add an owner test that runs line 49 and asserts on its result.
+- **unreached**, line 49: ` err(projectWaitingOnRequiredError()) ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-confirm-proposal.ts#waitingFieldsFor:value-undefined:return err ( projectWaitingOnRequiredError ( ) ) ; `; rerun: `--only modules/task-management/domain/decisions/decide-confirm-proposal.ts:M14`
+  - Add an owner test that runs line 49 and asserts on its result.
+- **unreached**, line 49: ` projectWaitingOnRequiredError() ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-confirm-proposal.ts#waitingFieldsFor:value-undefined:return err ( projectWaitingOnRequiredError ( ) ) ;~2 `; rerun: `--only modules/task-management/domain/decisions/decide-confirm-proposal.ts:M15`
+  - Add an owner test that runs line 49 and asserts on its result.
+- **unreached**, line 52: ` parseWaitingOn(command.waitingOn) ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-confirm-proposal.ts#waitingFieldsFor:value-undefined:const parsedOn = parseWaitingOn ( command . waitingOn ) ; `; rerun: `--only modules/task-management/domain/decisions/decide-confirm-proposal.ts:M16`
+  - Add an owner test that runs line 52 and asserts on its result.
+- **unreached**, line 53: ` parsedOn.isErr() ` → ` true `
+  - Key: ` src/modules/task-management/domain/decisions/decide-confirm-proposal.ts#waitingFieldsFor:if-true:if ( parsedOn . isErr ( ) ) { return err ( parsedOn . error ) ; } `; rerun: `--only modules/task-management/domain/decisions/decide-confirm-proposal.ts:M17`
+  - Add an owner test that runs line 53 and asserts on its result.
+- **unreached**, line 53: ` parsedOn.isErr() ` → ` false `
+  - Key: ` src/modules/task-management/domain/decisions/decide-confirm-proposal.ts#waitingFieldsFor:if-false:if ( parsedOn . isErr ( ) ) { return err ( parsedOn . error ) ; } `; rerun: `--only modules/task-management/domain/decisions/decide-confirm-proposal.ts:M18`
+  - Add an owner test that runs line 53 and asserts on its result.
+- **unreached**, line 53: ` parsedOn.isErr() ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-confirm-proposal.ts#waitingFieldsFor:value-undefined:if ( parsedOn . isErr ( ) ) { return err ( parsedOn . error ) ; } `; rerun: `--only modules/task-management/domain/decisions/decide-confirm-proposal.ts:M19`
+  - Add an owner test that runs line 53 and asserts on its result.
+- **unreached**, line 54: ` err(parsedOn.error) ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-confirm-proposal.ts#waitingFieldsFor:return-undefined:return err ( parsedOn . error ) ; `; rerun: `--only modules/task-management/domain/decisions/decide-confirm-proposal.ts:M20`
+  - Add an owner test that runs line 54 and asserts on its result.
+- **unreached**, line 54: ` err(parsedOn.error) ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-confirm-proposal.ts#waitingFieldsFor:value-undefined:return err ( parsedOn . error ) ; `; rerun: `--only modules/task-management/domain/decisions/decide-confirm-proposal.ts:M21`
+  - Add an owner test that runs line 54 and asserts on its result.
+- **unreached**, line 57: ` command.waitingSince === undefined || command.waitingSinc... ` → ` true `
+  - Key: ` src/modules/task-management/domain/decisions/decide-confirm-proposal.ts#waitingFieldsFor:if-true:if ( command . waitingSince === undefined || command . waitingSince === null ) { return ok ( { waitingOn : parsedOn . value , waitingSince : null } ) ; } `; rerun: `--only modules/task-management/domain/decisions/decide-confirm-proposal.ts:M22`
+  - Add an owner test that runs line 57 and asserts on its result.
+- **unreached**, line 57: ` command.waitingSince === undefined || command.waitingSinc... ` → ` false `
+  - Key: ` src/modules/task-management/domain/decisions/decide-confirm-proposal.ts#waitingFieldsFor:if-false:if ( command . waitingSince === undefined || command . waitingSince === null ) { return ok ( { waitingOn : parsedOn . value , waitingSince : null } ) ; } `; rerun: `--only modules/task-management/domain/decisions/decide-confirm-proposal.ts:M23`
+  - Add an owner test that runs line 57 and asserts on its result.
+- **unreached**, line 57: ` || ` → ` && `
+  - Key: ` src/modules/task-management/domain/decisions/decide-confirm-proposal.ts#waitingFieldsFor:binary-swap:if ( command . waitingSince === undefined || command . waitingSince === null ) { return ok ( { waitingOn : parsedOn . value , waitingSince : null } ) ; } `; rerun: `--only modules/task-management/domain/decisions/decide-confirm-proposal.ts:M24`
+  - Add an owner test that runs line 57 and asserts on its result.
+- **unreached**, line 57: ` === ` → ` !== `
+  - Key: ` src/modules/task-management/domain/decisions/decide-confirm-proposal.ts#waitingFieldsFor:binary-swap:if ( command . waitingSince === undefined || command . waitingSince === null ) { return ok ( { waitingOn : parsedOn . value , waitingSince : null } ) ; }~2 `; rerun: `--only modules/task-management/domain/decisions/decide-confirm-proposal.ts:M25`
+  - Add an owner test that runs line 57 and asserts on its result.
+- **unreached**, line 57: ` === ` → ` !== `
+  - Key: ` src/modules/task-management/domain/decisions/decide-confirm-proposal.ts#waitingFieldsFor:binary-swap:if ( command . waitingSince === undefined || command . waitingSince === null ) { return ok ( { waitingOn : parsedOn . value , waitingSince : null } ) ; }~3 `; rerun: `--only modules/task-management/domain/decisions/decide-confirm-proposal.ts:M26`
+  - Add an owner test that runs line 57 and asserts on its result.
+- **unreached**, line 58: ` ok({ waitingOn: parsedOn.value, waitingSince: null }) ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-confirm-proposal.ts#waitingFieldsFor:return-undefined:return ok ( { waitingOn : parsedOn . value , waitingSince : null } ) ; `; rerun: `--only modules/task-management/domain/decisions/decide-confirm-proposal.ts:M27`
+  - Add an owner test that runs line 58 and asserts on its result.
+- **unreached**, line 58: ` ok({ waitingOn: parsedOn.value, waitingSince: null }) ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-confirm-proposal.ts#waitingFieldsFor:value-undefined:return ok ( { waitingOn : parsedOn . value , waitingSince : null } ) ; `; rerun: `--only modules/task-management/domain/decisions/decide-confirm-proposal.ts:M28`
+  - Add an owner test that runs line 58 and asserts on its result.
+- **unreached**, line 58: ` waitingOn: parsedOn.value ` → `  `
+  - Key: ` src/modules/task-management/domain/decisions/decide-confirm-proposal.ts#waitingFieldsFor:field-drop:return ok ( { waitingOn : parsedOn . value , waitingSince : null } ) ; `; rerun: `--only modules/task-management/domain/decisions/decide-confirm-proposal.ts:M29`
+  - Add an owner test that runs line 58 and asserts on its result.
+- **unreached**, line 58: ` waitingSince: null ` → `  `
+  - Key: ` src/modules/task-management/domain/decisions/decide-confirm-proposal.ts#waitingFieldsFor:field-drop:return ok ( { waitingOn : parsedOn . value , waitingSince : null } ) ;~2 `; rerun: `--only modules/task-management/domain/decisions/decide-confirm-proposal.ts:M30`
+  - Add an owner test that runs line 58 and asserts on its result.
+- **unreached**, line 61: ` parseWaitingSince(command.waitingSince) ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-confirm-proposal.ts#waitingFieldsFor:value-undefined:const parsedSince = parseWaitingSince ( command . waitingSince ) ; `; rerun: `--only modules/task-management/domain/decisions/decide-confirm-proposal.ts:M31`
+  - Add an owner test that runs line 61 and asserts on its result.
+- **unreached**, line 62: ` parsedSince.isErr() ` → ` true `
+  - Key: ` src/modules/task-management/domain/decisions/decide-confirm-proposal.ts#waitingFieldsFor:if-true:if ( parsedSince . isErr ( ) ) { return err ( parsedSince . error ) ; } `; rerun: `--only modules/task-management/domain/decisions/decide-confirm-proposal.ts:M32`
+  - Add an owner test that runs line 62 and asserts on its result.
+- **unreached**, line 62: ` parsedSince.isErr() ` → ` false `
+  - Key: ` src/modules/task-management/domain/decisions/decide-confirm-proposal.ts#waitingFieldsFor:if-false:if ( parsedSince . isErr ( ) ) { return err ( parsedSince . error ) ; } `; rerun: `--only modules/task-management/domain/decisions/decide-confirm-proposal.ts:M33`
+  - Add an owner test that runs line 62 and asserts on its result.
+- **unreached**, line 62: ` parsedSince.isErr() ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-confirm-proposal.ts#waitingFieldsFor:value-undefined:if ( parsedSince . isErr ( ) ) { return err ( parsedSince . error ) ; } `; rerun: `--only modules/task-management/domain/decisions/decide-confirm-proposal.ts:M34`
+  - Add an owner test that runs line 62 and asserts on its result.
+- **unreached**, line 63: ` err(parsedSince.error) ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-confirm-proposal.ts#waitingFieldsFor:return-undefined:return err ( parsedSince . error ) ; `; rerun: `--only modules/task-management/domain/decisions/decide-confirm-proposal.ts:M35`
+  - Add an owner test that runs line 63 and asserts on its result.
+- **unreached**, line 63: ` err(parsedSince.error) ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-confirm-proposal.ts#waitingFieldsFor:value-undefined:return err ( parsedSince . error ) ; `; rerun: `--only modules/task-management/domain/decisions/decide-confirm-proposal.ts:M36`
+  - Add an owner test that runs line 63 and asserts on its result.
+- **unreached**, line 66: ` ok({ waitingOn: parsedOn.value, waitingSince: parsedSince... ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-confirm-proposal.ts#waitingFieldsFor:return-undefined:return ok ( { waitingOn : parsedOn . value , waitingSince : parsedSince . value } ) ; `; rerun: `--only modules/task-management/domain/decisions/decide-confirm-proposal.ts:M37`
+  - Add an owner test that runs line 66 and asserts on its result.
+- **unreached**, line 66: ` ok({ waitingOn: parsedOn.value, waitingSince: parsedSince... ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-confirm-proposal.ts#waitingFieldsFor:value-undefined:return ok ( { waitingOn : parsedOn . value , waitingSince : parsedSince . value } ) ; `; rerun: `--only modules/task-management/domain/decisions/decide-confirm-proposal.ts:M38`
+  - Add an owner test that runs line 66 and asserts on its result.
+- **unreached**, line 66: ` waitingOn: parsedOn.value ` → `  `
+  - Key: ` src/modules/task-management/domain/decisions/decide-confirm-proposal.ts#waitingFieldsFor:field-drop:return ok ( { waitingOn : parsedOn . value , waitingSince : parsedSince . value } ) ; `; rerun: `--only modules/task-management/domain/decisions/decide-confirm-proposal.ts:M39`
+  - Add an owner test that runs line 66 and asserts on its result.
+- **unreached**, line 66: ` waitingSince: parsedSince.value ` → `  `
+  - Key: ` src/modules/task-management/domain/decisions/decide-confirm-proposal.ts#waitingFieldsFor:field-drop:return ok ( { waitingOn : parsedOn . value , waitingSince : parsedSince . value } ) ;~2 `; rerun: `--only modules/task-management/domain/decisions/decide-confirm-proposal.ts:M40`
+  - Add an owner test that runs line 66 and asserts on its result.
+
+### fn decideConfirmProposal (src/modules/task-management/domain/decisions/decide-confirm-proposal.ts)
+
+- **crashed**, line 75: ` requirePerson(command.actor) ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-confirm-proposal.ts#decideConfirmProposal:value-undefined:const person = requirePerson ( command . actor ) ; `; rerun: `--only modules/task-management/domain/decisions/decide-confirm-proposal.ts:M41`
+  - Production threw `TypeError: Cannot read properties of undefined (reading 'isErr')` in `project-proposal-lifecycle > fixed seed 1: propose-then-confirm`; record the error as an observation in the driver, and state the law that decides this input's outcome.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+  - Detail: TypeError: Cannot read properties of undefined (reading 'isErr')
+- **crashed**, line 77: ` err(projectConfirmRequiresPersonError()) ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-confirm-proposal.ts#decideConfirmProposal:return-undefined:return err ( projectConfirmRequiresPersonError ( ) ) ; `; rerun: `--only modules/task-management/domain/decisions/decide-confirm-proposal.ts:M45`
+  - Production threw `TypeError: Cannot read properties of undefined (reading 'isOk')` in `project-proposal-lifecycle > fixed seed 1: bot-cannot-confirm`; record the error as an observation in the driver, and state the law that decides this input's outcome.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+  - Detail: TypeError: Cannot read properties of undefined (reading 'isOk')
+- **crashed**, line 77: ` err(projectConfirmRequiresPersonError()) ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-confirm-proposal.ts#decideConfirmProposal:value-undefined:return err ( projectConfirmRequiresPersonError ( ) ) ; `; rerun: `--only modules/task-management/domain/decisions/decide-confirm-proposal.ts:M46`
+  - Production threw `TypeError: Cannot read properties of undefined (reading 'isOk')` in `project-proposal-lifecycle > fixed seed 1: bot-cannot-confirm`; record the error as an observation in the driver, and state the law that decides this input's outcome.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+  - Detail: TypeError: Cannot read properties of undefined (reading 'isOk')
+- **crashed**, line 81: ` err(projectNotProposedError(project.id)) ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-confirm-proposal.ts#decideConfirmProposal:return-undefined:return err ( projectNotProposedError ( project . id ) ) ; `; rerun: `--only modules/task-management/domain/decisions/decide-confirm-proposal.ts:M51`
+  - Production threw `TypeError: Cannot read properties of undefined (reading 'isOk')` in `project-proposal-lifecycle > fixed seed 1: generated`; record the error as an observation in the driver, and state the law that decides this input's outcome.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+  - Detail: TypeError: Cannot read properties of undefined (reading 'isOk')
+- **crashed**, line 81: ` err(projectNotProposedError(project.id)) ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-confirm-proposal.ts#decideConfirmProposal:value-undefined:return err ( projectNotProposedError ( project . id ) ) ; `; rerun: `--only modules/task-management/domain/decisions/decide-confirm-proposal.ts:M52`
+  - Production threw `TypeError: Cannot read properties of undefined (reading 'isOk')` in `project-proposal-lifecycle > fixed seed 1: generated`; record the error as an observation in the driver, and state the law that decides this input's outcome.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+  - Detail: TypeError: Cannot read properties of undefined (reading 'isOk')
+- **not-distinguished**, line 84: ` ?? ` → ` && `
+  - Key: ` src/modules/task-management/domain/decisions/decide-confirm-proposal.ts#decideConfirmProposal:binary-swap:const status = command . status ?? 'active' ; `; rerun: `--only modules/task-management/domain/decisions/decide-confirm-proposal.ts:M54`
+  - Add an owner history where the left operand of `??` on line 84 is truthy, so `??` and `&&` give different results, and assert on the result.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+- **crashed**, line 85: ` waitingFieldsFor(command, status) ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-confirm-proposal.ts#decideConfirmProposal:value-undefined:const waiting = waitingFieldsFor ( command , status ) ; `; rerun: `--only modules/task-management/domain/decisions/decide-confirm-proposal.ts:M55`
+  - Production threw `TypeError: Cannot read properties of undefined (reading 'isErr')` in `project-proposal-lifecycle > fixed seed 1: propose-then-confirm`; record the error as an observation in the driver, and state the law that decides this input's outcome.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+  - Detail: TypeError: Cannot read properties of undefined (reading 'isErr')
+- **branch-never-taken**, line 86: ` waiting.isErr() ` → ` false `
+  - Key: ` src/modules/task-management/domain/decisions/decide-confirm-proposal.ts#decideConfirmProposal:if-false:if ( waiting . isErr ( ) ) { return err ( waiting . error ) ; } `; rerun: `--only modules/task-management/domain/decisions/decide-confirm-proposal.ts:M57`
+  - Add an owner history where the condition on line 86 is true, so the branch it guards runs.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+- **not-distinguished**, line 86: ` waiting.isErr() ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-confirm-proposal.ts#decideConfirmProposal:value-undefined:if ( waiting . isErr ( ) ) { return err ( waiting . error ) ; } `; rerun: `--only modules/task-management/domain/decisions/decide-confirm-proposal.ts:M58`
+  - Add an owner history where the call on line 86 returns a value that changes an asserted result when it is `undefined`, and assert on the result.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+- **unreached**, line 87: ` err(waiting.error) ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-confirm-proposal.ts#decideConfirmProposal:return-undefined:return err ( waiting . error ) ; `; rerun: `--only modules/task-management/domain/decisions/decide-confirm-proposal.ts:M59`
+  - Add an owner test that runs line 87 and asserts on its result.
+- **unreached**, line 87: ` err(waiting.error) ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-confirm-proposal.ts#decideConfirmProposal:value-undefined:return err ( waiting . error ) ; `; rerun: `--only modules/task-management/domain/decisions/decide-confirm-proposal.ts:M60`
+  - Add an owner test that runs line 87 and asserts on its result.
+- **crashed**, line 91: ` command.name !== undefined ` → ` true `
+  - Key: ` src/modules/task-management/domain/decisions/decide-confirm-proposal.ts#decideConfirmProposal:if-true:if ( command . name !== undefined ) { const parsed = parseProjectName ( command . name ) ; if ( parsed . isErr ( ) ) { return err ( parsed . error ) ; } const parsedName = parsed . value ; if ( parsedName !== project . name ) { const others = existingNames . filter ( ( existing ) => normalizeProjectName ( existing ) !== normalizeProjectName ( project . name ) ) ; if ( projectNameIsTaken ( parsedName , others ) ) { return err ( duplicateProjectNameError ( parsedName ) ) ; } name = parsedName ; } } `; rerun: `--only modules/task-management/domain/decisions/decide-confirm-proposal.ts:M61`
+  - Production threw `TypeError: Cannot read properties of undefined (reading 'trim')` in `project-proposal-lifecycle > fixed seed 1: propose-then-confirm`; record the error as an observation in the driver, and state the law that decides this input's outcome.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+  - Detail: TypeError: Cannot read properties of undefined (reading 'trim')
+- **branch-never-taken**, line 91: ` command.name !== undefined ` → ` false `
+  - Key: ` src/modules/task-management/domain/decisions/decide-confirm-proposal.ts#decideConfirmProposal:if-false:if ( command . name !== undefined ) { const parsed = parseProjectName ( command . name ) ; if ( parsed . isErr ( ) ) { return err ( parsed . error ) ; } const parsedName = parsed . value ; if ( parsedName !== project . name ) { const others = existingNames . filter ( ( existing ) => normalizeProjectName ( existing ) !== normalizeProjectName ( project . name ) ) ; if ( projectNameIsTaken ( parsedName , others ) ) { return err ( duplicateProjectNameError ( parsedName ) ) ; } name = parsedName ; } } `; rerun: `--only modules/task-management/domain/decisions/decide-confirm-proposal.ts:M62`
+  - Add an owner history where the condition on line 91 is true, so the branch it guards runs.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+- **crashed**, line 91: ` !== ` → ` === `
+  - Key: ` src/modules/task-management/domain/decisions/decide-confirm-proposal.ts#decideConfirmProposal:binary-swap:if ( command . name !== undefined ) { const parsed = parseProjectName ( command . name ) ; if ( parsed . isErr ( ) ) { return err ( parsed . error ) ; } const parsedName = parsed . value ; if ( parsedName !== project . name ) { const others = existingNames . filter ( ( existing ) => normalizeProjectName ( existing ) !== normalizeProjectName ( project . name ) ) ; if ( projectNameIsTaken ( parsedName , others ) ) { return err ( duplicateProjectNameError ( parsedName ) ) ; } name = parsedName ; } } `; rerun: `--only modules/task-management/domain/decisions/decide-confirm-proposal.ts:M63`
+  - Production threw `TypeError: Cannot read properties of undefined (reading 'trim')` in `project-proposal-lifecycle > fixed seed 1: propose-then-confirm`; record the error as an observation in the driver, and state the law that decides this input's outcome.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+  - Detail: TypeError: Cannot read properties of undefined (reading 'trim')
+- **unreached**, line 92: ` parseProjectName(command.name) ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-confirm-proposal.ts#decideConfirmProposal:value-undefined:const parsed = parseProjectName ( command . name ) ; `; rerun: `--only modules/task-management/domain/decisions/decide-confirm-proposal.ts:M64`
+  - Add an owner test that runs line 92 and asserts on its result.
+- **unreached**, line 93: ` parsed.isErr() ` → ` true `
+  - Key: ` src/modules/task-management/domain/decisions/decide-confirm-proposal.ts#decideConfirmProposal:if-true:if ( parsed . isErr ( ) ) { return err ( parsed . error ) ; } `; rerun: `--only modules/task-management/domain/decisions/decide-confirm-proposal.ts:M65`
+  - Add an owner test that runs line 93 and asserts on its result.
+- **unreached**, line 93: ` parsed.isErr() ` → ` false `
+  - Key: ` src/modules/task-management/domain/decisions/decide-confirm-proposal.ts#decideConfirmProposal:if-false:if ( parsed . isErr ( ) ) { return err ( parsed . error ) ; } `; rerun: `--only modules/task-management/domain/decisions/decide-confirm-proposal.ts:M66`
+  - Add an owner test that runs line 93 and asserts on its result.
+- **unreached**, line 93: ` parsed.isErr() ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-confirm-proposal.ts#decideConfirmProposal:value-undefined:if ( parsed . isErr ( ) ) { return err ( parsed . error ) ; } `; rerun: `--only modules/task-management/domain/decisions/decide-confirm-proposal.ts:M67`
+  - Add an owner test that runs line 93 and asserts on its result.
+- **unreached**, line 94: ` err(parsed.error) ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-confirm-proposal.ts#decideConfirmProposal:return-undefined:return err ( parsed . error ) ; `; rerun: `--only modules/task-management/domain/decisions/decide-confirm-proposal.ts:M68`
+  - Add an owner test that runs line 94 and asserts on its result.
+- **unreached**, line 94: ` err(parsed.error) ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-confirm-proposal.ts#decideConfirmProposal:value-undefined:return err ( parsed . error ) ; `; rerun: `--only modules/task-management/domain/decisions/decide-confirm-proposal.ts:M69`
+  - Add an owner test that runs line 94 and asserts on its result.
+- **unreached**, line 97: ` parsedName !== project.name ` → ` true `
+  - Key: ` src/modules/task-management/domain/decisions/decide-confirm-proposal.ts#decideConfirmProposal:if-true:if ( parsedName !== project . name ) { const others = existingNames . filter ( ( existing ) => normalizeProjectName ( existing ) !== normalizeProjectName ( project . name ) ) ; if ( projectNameIsTaken ( parsedName , others ) ) { return err ( duplicateProjectNameError ( parsedName ) ) ; } name = parsedName ; } `; rerun: `--only modules/task-management/domain/decisions/decide-confirm-proposal.ts:M70`
+  - Add an owner test that runs line 97 and asserts on its result.
+- **unreached**, line 97: ` parsedName !== project.name ` → ` false `
+  - Key: ` src/modules/task-management/domain/decisions/decide-confirm-proposal.ts#decideConfirmProposal:if-false:if ( parsedName !== project . name ) { const others = existingNames . filter ( ( existing ) => normalizeProjectName ( existing ) !== normalizeProjectName ( project . name ) ) ; if ( projectNameIsTaken ( parsedName , others ) ) { return err ( duplicateProjectNameError ( parsedName ) ) ; } name = parsedName ; } `; rerun: `--only modules/task-management/domain/decisions/decide-confirm-proposal.ts:M71`
+  - Add an owner test that runs line 97 and asserts on its result.
+- **unreached**, line 97: ` !== ` → ` === `
+  - Key: ` src/modules/task-management/domain/decisions/decide-confirm-proposal.ts#decideConfirmProposal:binary-swap:if ( parsedName !== project . name ) { const others = existingNames . filter ( ( existing ) => normalizeProjectName ( existing ) !== normalizeProjectName ( project . name ) ) ; if ( projectNameIsTaken ( parsedName , others ) ) { return err ( duplicateProjectNameError ( parsedName ) ) ; } name = parsedName ; } `; rerun: `--only modules/task-management/domain/decisions/decide-confirm-proposal.ts:M72`
+  - Add an owner test that runs line 97 and asserts on its result.
+- **unreached**, line 98: ` existingNames.filter( (existing) => normalizeProjectName(... ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-confirm-proposal.ts#decideConfirmProposal:value-undefined:const others = existingNames . filter ( ( existing ) => normalizeProjectName ( existing ) !== normalizeProjectName ( project . name ) ) ; `; rerun: `--only modules/task-management/domain/decisions/decide-confirm-proposal.ts:M73`
+  - Add an owner test that runs line 98 and asserts on its result.
+- **unreached**, line 99: ` !== ` → ` === `
+  - Key: ` src/modules/task-management/domain/decisions/decide-confirm-proposal.ts#decideConfirmProposal:binary-swap:const others = existingNames . filter ( ( existing ) => normalizeProjectName ( existing ) !== normalizeProjectName ( project . name ) ) ; `; rerun: `--only modules/task-management/domain/decisions/decide-confirm-proposal.ts:M74`
+  - Add an owner test that runs line 99 and asserts on its result.
+- **unreached**, line 99: ` normalizeProjectName(existing) ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-confirm-proposal.ts#decideConfirmProposal:value-undefined:const others = existingNames . filter ( ( existing ) => normalizeProjectName ( existing ) !== normalizeProjectName ( project . name ) ) ;~2 `; rerun: `--only modules/task-management/domain/decisions/decide-confirm-proposal.ts:M75`
+  - Add an owner test that runs line 99 and asserts on its result.
+- **unreached**, line 99: ` normalizeProjectName(project.name) ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-confirm-proposal.ts#decideConfirmProposal:value-undefined:const others = existingNames . filter ( ( existing ) => normalizeProjectName ( existing ) !== normalizeProjectName ( project . name ) ) ;~3 `; rerun: `--only modules/task-management/domain/decisions/decide-confirm-proposal.ts:M76`
+  - Add an owner test that runs line 99 and asserts on its result.
+- **unreached**, line 101: ` projectNameIsTaken(parsedName, others) ` → ` true `
+  - Key: ` src/modules/task-management/domain/decisions/decide-confirm-proposal.ts#decideConfirmProposal:if-true:if ( projectNameIsTaken ( parsedName , others ) ) { return err ( duplicateProjectNameError ( parsedName ) ) ; } `; rerun: `--only modules/task-management/domain/decisions/decide-confirm-proposal.ts:M77`
+  - Add an owner test that runs line 101 and asserts on its result.
+- **unreached**, line 101: ` projectNameIsTaken(parsedName, others) ` → ` false `
+  - Key: ` src/modules/task-management/domain/decisions/decide-confirm-proposal.ts#decideConfirmProposal:if-false:if ( projectNameIsTaken ( parsedName , others ) ) { return err ( duplicateProjectNameError ( parsedName ) ) ; } `; rerun: `--only modules/task-management/domain/decisions/decide-confirm-proposal.ts:M78`
+  - Add an owner test that runs line 101 and asserts on its result.
+- **unreached**, line 101: ` projectNameIsTaken(parsedName, others) ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-confirm-proposal.ts#decideConfirmProposal:value-undefined:if ( projectNameIsTaken ( parsedName , others ) ) { return err ( duplicateProjectNameError ( parsedName ) ) ; } `; rerun: `--only modules/task-management/domain/decisions/decide-confirm-proposal.ts:M79`
+  - Add an owner test that runs line 101 and asserts on its result.
+- **unreached**, line 102: ` err(duplicateProjectNameError(parsedName)) ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-confirm-proposal.ts#decideConfirmProposal:return-undefined:return err ( duplicateProjectNameError ( parsedName ) ) ; `; rerun: `--only modules/task-management/domain/decisions/decide-confirm-proposal.ts:M80`
+  - Add an owner test that runs line 102 and asserts on its result.
+- **unreached**, line 102: ` err(duplicateProjectNameError(parsedName)) ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-confirm-proposal.ts#decideConfirmProposal:value-undefined:return err ( duplicateProjectNameError ( parsedName ) ) ; `; rerun: `--only modules/task-management/domain/decisions/decide-confirm-proposal.ts:M81`
+  - Add an owner test that runs line 102 and asserts on its result.
+- **unreached**, line 102: ` duplicateProjectNameError(parsedName) ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-confirm-proposal.ts#decideConfirmProposal:value-undefined:return err ( duplicateProjectNameError ( parsedName ) ) ;~2 `; rerun: `--only modules/task-management/domain/decisions/decide-confirm-proposal.ts:M82`
+  - Add an owner test that runs line 102 and asserts on its result.
+- **extra-work**, line 109: ` command.objective !== undefined ` → ` true `
+  - Key: ` src/modules/task-management/domain/decisions/decide-confirm-proposal.ts#decideConfirmProposal:if-true:if ( command . objective !== undefined ) { const parsedObjective = parseProjectObjective ( command . objective ) ; if ( parsedObjective !== project . objective ) { objective = parsedObjective ?? null ; } } `; rerun: `--only modules/task-management/domain/decisions/decide-confirm-proposal.ts:M83`
+  - Declare `work: { ratio: 1.04 }` on the `oracleProperty` that registers `project-proposal-lifecycle > fixed seed 1: propose-then-confirm`, so that its work bound rejects this mutant: there it changed no observation, and its work rose from 276 to 288 site evaluations (1.043× the unmodified run's).
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+- **branch-never-taken**, line 109: ` command.objective !== undefined ` → ` false `
+  - Key: ` src/modules/task-management/domain/decisions/decide-confirm-proposal.ts#decideConfirmProposal:if-false:if ( command . objective !== undefined ) { const parsedObjective = parseProjectObjective ( command . objective ) ; if ( parsedObjective !== project . objective ) { objective = parsedObjective ?? null ; } } `; rerun: `--only modules/task-management/domain/decisions/decide-confirm-proposal.ts:M84`
+  - Add an owner history where the condition on line 109 is true, so the branch it guards runs.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+- **extra-work**, line 109: ` !== ` → ` === `
+  - Key: ` src/modules/task-management/domain/decisions/decide-confirm-proposal.ts#decideConfirmProposal:binary-swap:if ( command . objective !== undefined ) { const parsedObjective = parseProjectObjective ( command . objective ) ; if ( parsedObjective !== project . objective ) { objective = parsedObjective ?? null ; } } `; rerun: `--only modules/task-management/domain/decisions/decide-confirm-proposal.ts:M85`
+  - Declare `work: { ratio: 1.04 }` on the `oracleProperty` that registers `project-proposal-lifecycle > fixed seed 1: propose-then-confirm`, so that its work bound rejects this mutant: there it changed no observation, and its work rose from 276 to 288 site evaluations (1.043× the unmodified run's).
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+- **unreached**, line 110: ` parseProjectObjective(command.objective) ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-confirm-proposal.ts#decideConfirmProposal:value-undefined:const parsedObjective = parseProjectObjective ( command . objective ) ; `; rerun: `--only modules/task-management/domain/decisions/decide-confirm-proposal.ts:M86`
+  - Add an owner test that runs line 110 and asserts on its result.
+- **unreached**, line 111: ` parsedObjective !== project.objective ` → ` true `
+  - Key: ` src/modules/task-management/domain/decisions/decide-confirm-proposal.ts#decideConfirmProposal:if-true:if ( parsedObjective !== project . objective ) { objective = parsedObjective ?? null ; } `; rerun: `--only modules/task-management/domain/decisions/decide-confirm-proposal.ts:M87`
+  - Add an owner test that runs line 111 and asserts on its result.
+- **unreached**, line 111: ` parsedObjective !== project.objective ` → ` false `
+  - Key: ` src/modules/task-management/domain/decisions/decide-confirm-proposal.ts#decideConfirmProposal:if-false:if ( parsedObjective !== project . objective ) { objective = parsedObjective ?? null ; } `; rerun: `--only modules/task-management/domain/decisions/decide-confirm-proposal.ts:M88`
+  - Add an owner test that runs line 111 and asserts on its result.
+- **unreached**, line 111: ` !== ` → ` === `
+  - Key: ` src/modules/task-management/domain/decisions/decide-confirm-proposal.ts#decideConfirmProposal:binary-swap:if ( parsedObjective !== project . objective ) { objective = parsedObjective ?? null ; } `; rerun: `--only modules/task-management/domain/decisions/decide-confirm-proposal.ts:M89`
+  - Add an owner test that runs line 111 and asserts on its result.
+- **unreached**, line 112: ` ?? ` → ` && `
+  - Key: ` src/modules/task-management/domain/decisions/decide-confirm-proposal.ts#decideConfirmProposal:binary-swap:objective = parsedObjective ?? null ; `; rerun: `--only modules/task-management/domain/decisions/decide-confirm-proposal.ts:M90`
+  - Add an owner test that runs line 112 and asserts on its result.
+- **not-observed**, line 117: ` === ` → ` !== `
+  - Key: ` src/modules/task-management/domain/decisions/decide-confirm-proposal.ts#decideConfirmProposal:binary-swap:const suggested = command . suggestedNextAction === undefined ? ok ( project . suggestedNextAction ) : parseSuggestedNextAction ( command . suggestedNextAction ) ; `; rerun: `--only modules/task-management/domain/decisions/decide-confirm-proposal.ts:M91`
+  - Observe the value this code changes in `project-proposal-lifecycle > fixed seed 1: propose-then-confirm`, and assert on it. Where the mutated code computes the same result as the original, add a history where it computes something different.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+- **crashed**, line 118: ` ok(project.suggestedNextAction) ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-confirm-proposal.ts#decideConfirmProposal:value-undefined:const suggested = command . suggestedNextAction === undefined ? ok ( project . suggestedNextAction ) : parseSuggestedNextAction ( command . suggestedNextAction ) ; `; rerun: `--only modules/task-management/domain/decisions/decide-confirm-proposal.ts:M92`
+  - Production threw `TypeError: Cannot read properties of undefined (reading 'isErr')` in `project-proposal-lifecycle > fixed seed 1: propose-then-confirm`; record the error as an observation in the driver, and state the law that decides this input's outcome.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+  - Detail: TypeError: Cannot read properties of undefined (reading 'isErr')
+- **unreached**, line 119: ` parseSuggestedNextAction(command.suggestedNextAction) ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-confirm-proposal.ts#decideConfirmProposal:value-undefined:const suggested = command . suggestedNextAction === undefined ? ok ( project . suggestedNextAction ) : parseSuggestedNextAction ( command . suggestedNextAction ) ;~2 `; rerun: `--only modules/task-management/domain/decisions/decide-confirm-proposal.ts:M93`
+  - Add an owner test that runs line 119 and asserts on its result.
+- **branch-never-taken**, line 120: ` suggested.isErr() ` → ` false `
+  - Key: ` src/modules/task-management/domain/decisions/decide-confirm-proposal.ts#decideConfirmProposal:if-false:if ( suggested . isErr ( ) ) { return err ( suggested . error ) ; } `; rerun: `--only modules/task-management/domain/decisions/decide-confirm-proposal.ts:M95`
+  - Add an owner history where the condition on line 120 is true, so the branch it guards runs.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+- **not-distinguished**, line 120: ` suggested.isErr() ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-confirm-proposal.ts#decideConfirmProposal:value-undefined:if ( suggested . isErr ( ) ) { return err ( suggested . error ) ; } `; rerun: `--only modules/task-management/domain/decisions/decide-confirm-proposal.ts:M96`
+  - Add an owner history where the call on line 120 returns a value that changes an asserted result when it is `undefined`, and assert on the result.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+- **unreached**, line 121: ` err(suggested.error) ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-confirm-proposal.ts#decideConfirmProposal:return-undefined:return err ( suggested . error ) ; `; rerun: `--only modules/task-management/domain/decisions/decide-confirm-proposal.ts:M97`
+  - Add an owner test that runs line 121 and asserts on its result.
+- **unreached**, line 121: ` err(suggested.error) ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-confirm-proposal.ts#decideConfirmProposal:value-undefined:return err ( suggested . error ) ; `; rerun: `--only modules/task-management/domain/decisions/decide-confirm-proposal.ts:M98`
+  - Add an owner test that runs line 121 and asserts on its result.
+- **extra-work**, line 125: ` !== ` → ` === `
+  - Key: ` src/modules/task-management/domain/decisions/decide-confirm-proposal.ts#decideConfirmProposal:binary-swap:const suggestedNextAction = suggested . value !== project . suggestedNextAction ? ( suggested . value ?? null ) : undefined ; `; rerun: `--only modules/task-management/domain/decisions/decide-confirm-proposal.ts:M99`
+  - Declare `work: { ratio: 1.09 }` on the `oracleProperty` that registers `project-proposal-lifecycle > fixed seed 1: propose-then-confirm`, so that its work bound rejects this mutant: there it changed no observation, and its work rose from 276 to 303 site evaluations (1.098× the unmodified run's).
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+- **unreached**, line 125: ` ?? ` → ` && `
+  - Key: ` src/modules/task-management/domain/decisions/decide-confirm-proposal.ts#decideConfirmProposal:binary-swap:const suggestedNextAction = suggested . value !== project . suggestedNextAction ? ( suggested . value ?? null ) : undefined ;~2 `; rerun: `--only modules/task-management/domain/decisions/decide-confirm-proposal.ts:M100`
+  - Add an owner test that runs line 125 and asserts on its result.
+- **not-distinguished**, line 128: ` || ` → ` && `
+  - Key: ` src/modules/task-management/domain/decisions/decide-confirm-proposal.ts#decideConfirmProposal:binary-swap:const hasUpdate = name !== undefined || objective !== undefined || suggestedNextAction !== undefined ; `; rerun: `--only modules/task-management/domain/decisions/decide-confirm-proposal.ts:M101`
+  - Add an owner history where one operand of `||` on line 128 is falsy and the other is truthy, so `&&` and `||` give different results, and assert on the result.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+- **not-distinguished**, line 128: ` || ` → ` && `
+  - Key: ` src/modules/task-management/domain/decisions/decide-confirm-proposal.ts#decideConfirmProposal:binary-swap:const hasUpdate = name !== undefined || objective !== undefined || suggestedNextAction !== undefined ;~2 `; rerun: `--only modules/task-management/domain/decisions/decide-confirm-proposal.ts:M102`
+  - Add an owner history where one operand of `||` on line 128 is falsy and the other is truthy, so `&&` and `||` give different results, and assert on the result.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+- **extra-work**, line 128: ` !== ` → ` === `
+  - Key: ` src/modules/task-management/domain/decisions/decide-confirm-proposal.ts#decideConfirmProposal:binary-swap:const hasUpdate = name !== undefined || objective !== undefined || suggestedNextAction !== undefined ;~3 `; rerun: `--only modules/task-management/domain/decisions/decide-confirm-proposal.ts:M103`
+  - Declare `work: { ratio: 1.05 }` on the `oracleProperty` that registers `project-proposal-lifecycle > fixed seed 1: propose-then-confirm`, so that its work bound rejects this mutant: there it changed no observation, and its work rose from 276 to 291 site evaluations (1.054× the unmodified run's).
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+- **extra-work**, line 128: ` !== ` → ` === `
+  - Key: ` src/modules/task-management/domain/decisions/decide-confirm-proposal.ts#decideConfirmProposal:binary-swap:const hasUpdate = name !== undefined || objective !== undefined || suggestedNextAction !== undefined ;~4 `; rerun: `--only modules/task-management/domain/decisions/decide-confirm-proposal.ts:M104`
+  - Declare `work: { ratio: 1.06 }` on the `oracleProperty` that registers `project-proposal-lifecycle > fixed seed 1: propose-then-confirm`, so that its work bound rejects this mutant: there it changed no observation, and its work rose from 276 to 294 site evaluations (1.065× the unmodified run's).
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+- **extra-work**, line 128: ` !== ` → ` === `
+  - Key: ` src/modules/task-management/domain/decisions/decide-confirm-proposal.ts#decideConfirmProposal:binary-swap:const hasUpdate = name !== undefined || objective !== undefined || suggestedNextAction !== undefined ;~5 `; rerun: `--only modules/task-management/domain/decisions/decide-confirm-proposal.ts:M105`
+  - Declare `work: { ratio: 1.07 }` on the `oracleProperty` that registers `project-proposal-lifecycle > fixed seed 1: propose-then-confirm`, so that its work bound rejects this mutant: there it changed no observation, and its work rose from 276 to 297 site evaluations (1.076× the unmodified run's).
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+- **unreached**, line 132: ` type: 'ProjectUpdated' ` → `  `
+  - Key: ` src/modules/task-management/domain/decisions/decide-confirm-proposal.ts#decideConfirmProposal:field-drop:const updated : ProjectUpdated | null = hasUpdate ? { type : 'ProjectUpdated' , id : project . id , organizationId : project . organizationId , occurredAt : now , ... ( name !== undefined ? { name } : { } ) , ... ( objective !== undefined ? { objective } : { } ) , ... ( suggestedNextAction !== undefined ? { suggestedNextAction } : { } ) , } : null ; `; rerun: `--only modules/task-management/domain/decisions/decide-confirm-proposal.ts:M106`
+  - Add an owner test that runs line 132 and asserts on its result.
+- **unreached**, line 133: ` id: project.id ` → `  `
+  - Key: ` src/modules/task-management/domain/decisions/decide-confirm-proposal.ts#decideConfirmProposal:field-drop:const updated : ProjectUpdated | null = hasUpdate ? { type : 'ProjectUpdated' , id : project . id , organizationId : project . organizationId , occurredAt : now , ... ( name !== undefined ? { name } : { } ) , ... ( objective !== undefined ? { objective } : { } ) , ... ( suggestedNextAction !== undefined ? { suggestedNextAction } : { } ) , } : null ;~2 `; rerun: `--only modules/task-management/domain/decisions/decide-confirm-proposal.ts:M107`
+  - Add an owner test that runs line 133 and asserts on its result.
+- **unreached**, line 134: ` organizationId: project.organizationId ` → `  `
+  - Key: ` src/modules/task-management/domain/decisions/decide-confirm-proposal.ts#decideConfirmProposal:field-drop:const updated : ProjectUpdated | null = hasUpdate ? { type : 'ProjectUpdated' , id : project . id , organizationId : project . organizationId , occurredAt : now , ... ( name !== undefined ? { name } : { } ) , ... ( objective !== undefined ? { objective } : { } ) , ... ( suggestedNextAction !== undefined ? { suggestedNextAction } : { } ) , } : null ;~3 `; rerun: `--only modules/task-management/domain/decisions/decide-confirm-proposal.ts:M108`
+  - Add an owner test that runs line 134 and asserts on its result.
+- **unreached**, line 135: ` occurredAt: now ` → `  `
+  - Key: ` src/modules/task-management/domain/decisions/decide-confirm-proposal.ts#decideConfirmProposal:field-drop:const updated : ProjectUpdated | null = hasUpdate ? { type : 'ProjectUpdated' , id : project . id , organizationId : project . organizationId , occurredAt : now , ... ( name !== undefined ? { name } : { } ) , ... ( objective !== undefined ? { objective } : { } ) , ... ( suggestedNextAction !== undefined ? { suggestedNextAction } : { } ) , } : null ;~4 `; rerun: `--only modules/task-management/domain/decisions/decide-confirm-proposal.ts:M109`
+  - Add an owner test that runs line 135 and asserts on its result.
+- **unreached**, line 136: ` !== ` → ` === `
+  - Key: ` src/modules/task-management/domain/decisions/decide-confirm-proposal.ts#decideConfirmProposal:binary-swap:const updated : ProjectUpdated | null = hasUpdate ? { type : 'ProjectUpdated' , id : project . id , organizationId : project . organizationId , occurredAt : now , ... ( name !== undefined ? { name } : { } ) , ... ( objective !== undefined ? { objective } : { } ) , ... ( suggestedNextAction !== undefined ? { suggestedNextAction } : { } ) , } : null ; `; rerun: `--only modules/task-management/domain/decisions/decide-confirm-proposal.ts:M110`
+  - Add an owner test that runs line 136 and asserts on its result.
+- **unreached**, line 136: ` name ` → `  `
+  - Key: ` src/modules/task-management/domain/decisions/decide-confirm-proposal.ts#decideConfirmProposal:field-drop:const updated : ProjectUpdated | null = hasUpdate ? { type : 'ProjectUpdated' , id : project . id , organizationId : project . organizationId , occurredAt : now , ... ( name !== undefined ? { name } : { } ) , ... ( objective !== undefined ? { objective } : { } ) , ... ( suggestedNextAction !== undefined ? { suggestedNextAction } : { } ) , } : null ;~5 `; rerun: `--only modules/task-management/domain/decisions/decide-confirm-proposal.ts:M111`
+  - Add an owner test that runs line 136 and asserts on its result.
+- **unreached**, line 137: ` !== ` → ` === `
+  - Key: ` src/modules/task-management/domain/decisions/decide-confirm-proposal.ts#decideConfirmProposal:binary-swap:const updated : ProjectUpdated | null = hasUpdate ? { type : 'ProjectUpdated' , id : project . id , organizationId : project . organizationId , occurredAt : now , ... ( name !== undefined ? { name } : { } ) , ... ( objective !== undefined ? { objective } : { } ) , ... ( suggestedNextAction !== undefined ? { suggestedNextAction } : { } ) , } : null ;~2 `; rerun: `--only modules/task-management/domain/decisions/decide-confirm-proposal.ts:M112`
+  - Add an owner test that runs line 137 and asserts on its result.
+- **unreached**, line 137: ` objective ` → `  `
+  - Key: ` src/modules/task-management/domain/decisions/decide-confirm-proposal.ts#decideConfirmProposal:field-drop:const updated : ProjectUpdated | null = hasUpdate ? { type : 'ProjectUpdated' , id : project . id , organizationId : project . organizationId , occurredAt : now , ... ( name !== undefined ? { name } : { } ) , ... ( objective !== undefined ? { objective } : { } ) , ... ( suggestedNextAction !== undefined ? { suggestedNextAction } : { } ) , } : null ;~6 `; rerun: `--only modules/task-management/domain/decisions/decide-confirm-proposal.ts:M113`
+  - Add an owner test that runs line 137 and asserts on its result.
+- **unreached**, line 138: ` !== ` → ` === `
+  - Key: ` src/modules/task-management/domain/decisions/decide-confirm-proposal.ts#decideConfirmProposal:binary-swap:const updated : ProjectUpdated | null = hasUpdate ? { type : 'ProjectUpdated' , id : project . id , organizationId : project . organizationId , occurredAt : now , ... ( name !== undefined ? { name } : { } ) , ... ( objective !== undefined ? { objective } : { } ) , ... ( suggestedNextAction !== undefined ? { suggestedNextAction } : { } ) , } : null ;~3 `; rerun: `--only modules/task-management/domain/decisions/decide-confirm-proposal.ts:M114`
+  - Add an owner test that runs line 138 and asserts on its result.
+- **unreached**, line 138: ` suggestedNextAction ` → `  `
+  - Key: ` src/modules/task-management/domain/decisions/decide-confirm-proposal.ts#decideConfirmProposal:field-drop:const updated : ProjectUpdated | null = hasUpdate ? { type : 'ProjectUpdated' , id : project . id , organizationId : project . organizationId , occurredAt : now , ... ( name !== undefined ? { name } : { } ) , ... ( objective !== undefined ? { objective } : { } ) , ... ( suggestedNextAction !== undefined ? { suggestedNextAction } : { } ) , } : null ;~7 `; rerun: `--only modules/task-management/domain/decisions/decide-confirm-proposal.ts:M115`
+  - Add an owner test that runs line 138 and asserts on its result.
+- **crashed**, line 142: ` ok({ updated, statusChanged: { type: 'ProjectStatusChange... ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-confirm-proposal.ts#decideConfirmProposal:return-undefined:return ok ( { updated , statusChanged : { type : 'ProjectStatusChanged' , id : project . id , organizationId : project . organizationId , from : 'proposed' , to : status , waitingOn : waiting . value . waitingOn , waitingSince : waiting . value . waitingSince , occurredAt : now , } , suggestedNextAction : suggested . value , } ) ; `; rerun: `--only modules/task-management/domain/decisions/decide-confirm-proposal.ts:M116`
+  - Production threw `TypeError: Cannot read properties of undefined (reading 'isOk')` in `project-proposal-lifecycle > fixed seed 1: propose-then-confirm`; record the error as an observation in the driver, and state the law that decides this input's outcome.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+  - Detail: TypeError: Cannot read properties of undefined (reading 'isOk')
+- **crashed**, line 142: ` ok({ updated, statusChanged: { type: 'ProjectStatusChange... ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-confirm-proposal.ts#decideConfirmProposal:value-undefined:return ok ( { updated , statusChanged : { type : 'ProjectStatusChanged' , id : project . id , organizationId : project . organizationId , from : 'proposed' , to : status , waitingOn : waiting . value . waitingOn , waitingSince : waiting . value . waitingSince , occurredAt : now , } , suggestedNextAction : suggested . value , } ) ; `; rerun: `--only modules/task-management/domain/decisions/decide-confirm-proposal.ts:M117`
+  - Production threw `TypeError: Cannot read properties of undefined (reading 'isOk')` in `project-proposal-lifecycle > fixed seed 1: propose-then-confirm`; record the error as an observation in the driver, and state the law that decides this input's outcome.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+  - Detail: TypeError: Cannot read properties of undefined (reading 'isOk')
+- **not-distinguished**, line 143: ` updated ` → `  `
+  - Key: ` src/modules/task-management/domain/decisions/decide-confirm-proposal.ts#decideConfirmProposal:field-drop:return ok ( { updated , statusChanged : { type : 'ProjectStatusChanged' , id : project . id , organizationId : project . organizationId , from : 'proposed' , to : status , waitingOn : waiting . value . waitingOn , waitingSince : waiting . value . waitingSince , occurredAt : now , } , suggestedNextAction : suggested . value , } ) ; `; rerun: `--only modules/task-management/domain/decisions/decide-confirm-proposal.ts:M118`
+  - Add an owner history that reads the property dropped on line 143, so that its absence changes an asserted result, and assert on the result.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+- **crashed**, line 144: ` statusChanged: { type: 'ProjectStatusChanged', id: projec... ` → `  `
+  - Key: ` src/modules/task-management/domain/decisions/decide-confirm-proposal.ts#decideConfirmProposal:field-drop:return ok ( { updated , statusChanged : { type : 'ProjectStatusChanged' , id : project . id , organizationId : project . organizationId , from : 'proposed' , to : status , waitingOn : waiting . value . waitingOn , waitingSince : waiting . value . waitingSince , occurredAt : now , } , suggestedNextAction : suggested . value , } ) ;~2 `; rerun: `--only modules/task-management/domain/decisions/decide-confirm-proposal.ts:M119`
+  - Production threw `TypeError: Cannot read properties of undefined (reading 'to')` in `project-proposal-lifecycle > fixed seed 1: propose-then-confirm`; record the error as an observation in the driver, and state the law that decides this input's outcome.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+  - Detail: TypeError: Cannot read properties of undefined (reading 'to')
+- **not-distinguished**, line 145: ` type: 'ProjectStatusChanged' ` → `  `
+  - Key: ` src/modules/task-management/domain/decisions/decide-confirm-proposal.ts#decideConfirmProposal:field-drop:return ok ( { updated , statusChanged : { type : 'ProjectStatusChanged' , id : project . id , organizationId : project . organizationId , from : 'proposed' , to : status , waitingOn : waiting . value . waitingOn , waitingSince : waiting . value . waitingSince , occurredAt : now , } , suggestedNextAction : suggested . value , } ) ;~3 `; rerun: `--only modules/task-management/domain/decisions/decide-confirm-proposal.ts:M120`
+  - Add an owner history that reads the property dropped on line 145, so that its absence changes an asserted result, and assert on the result.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+- **not-distinguished**, line 146: ` id: project.id ` → `  `
+  - Key: ` src/modules/task-management/domain/decisions/decide-confirm-proposal.ts#decideConfirmProposal:field-drop:return ok ( { updated , statusChanged : { type : 'ProjectStatusChanged' , id : project . id , organizationId : project . organizationId , from : 'proposed' , to : status , waitingOn : waiting . value . waitingOn , waitingSince : waiting . value . waitingSince , occurredAt : now , } , suggestedNextAction : suggested . value , } ) ;~4 `; rerun: `--only modules/task-management/domain/decisions/decide-confirm-proposal.ts:M121`
+  - Add an owner history that reads the property dropped on line 146, so that its absence changes an asserted result, and assert on the result.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+- **not-distinguished**, line 147: ` organizationId: project.organizationId ` → `  `
+  - Key: ` src/modules/task-management/domain/decisions/decide-confirm-proposal.ts#decideConfirmProposal:field-drop:return ok ( { updated , statusChanged : { type : 'ProjectStatusChanged' , id : project . id , organizationId : project . organizationId , from : 'proposed' , to : status , waitingOn : waiting . value . waitingOn , waitingSince : waiting . value . waitingSince , occurredAt : now , } , suggestedNextAction : suggested . value , } ) ;~5 `; rerun: `--only modules/task-management/domain/decisions/decide-confirm-proposal.ts:M122`
+  - Add an owner history that reads the property dropped on line 147, so that its absence changes an asserted result, and assert on the result.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+- **not-distinguished**, line 148: ` from: 'proposed' ` → `  `
+  - Key: ` src/modules/task-management/domain/decisions/decide-confirm-proposal.ts#decideConfirmProposal:field-drop:return ok ( { updated , statusChanged : { type : 'ProjectStatusChanged' , id : project . id , organizationId : project . organizationId , from : 'proposed' , to : status , waitingOn : waiting . value . waitingOn , waitingSince : waiting . value . waitingSince , occurredAt : now , } , suggestedNextAction : suggested . value , } ) ;~6 `; rerun: `--only modules/task-management/domain/decisions/decide-confirm-proposal.ts:M123`
+  - Add an owner history that reads the property dropped on line 148, so that its absence changes an asserted result, and assert on the result.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+- **not-distinguished**, line 149: ` to: status ` → `  `
+  - Key: ` src/modules/task-management/domain/decisions/decide-confirm-proposal.ts#decideConfirmProposal:field-drop:return ok ( { updated , statusChanged : { type : 'ProjectStatusChanged' , id : project . id , organizationId : project . organizationId , from : 'proposed' , to : status , waitingOn : waiting . value . waitingOn , waitingSince : waiting . value . waitingSince , occurredAt : now , } , suggestedNextAction : suggested . value , } ) ;~7 `; rerun: `--only modules/task-management/domain/decisions/decide-confirm-proposal.ts:M124`
+  - Add an owner history that reads the property dropped on line 149, so that its absence changes an asserted result, and assert on the result.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+- **not-distinguished**, line 150: ` waitingOn: waiting.value.waitingOn ` → `  `
+  - Key: ` src/modules/task-management/domain/decisions/decide-confirm-proposal.ts#decideConfirmProposal:field-drop:return ok ( { updated , statusChanged : { type : 'ProjectStatusChanged' , id : project . id , organizationId : project . organizationId , from : 'proposed' , to : status , waitingOn : waiting . value . waitingOn , waitingSince : waiting . value . waitingSince , occurredAt : now , } , suggestedNextAction : suggested . value , } ) ;~8 `; rerun: `--only modules/task-management/domain/decisions/decide-confirm-proposal.ts:M125`
+  - Add an owner history that reads the property dropped on line 150, so that its absence changes an asserted result, and assert on the result.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+- **not-distinguished**, line 151: ` waitingSince: waiting.value.waitingSince ` → `  `
+  - Key: ` src/modules/task-management/domain/decisions/decide-confirm-proposal.ts#decideConfirmProposal:field-drop:return ok ( { updated , statusChanged : { type : 'ProjectStatusChanged' , id : project . id , organizationId : project . organizationId , from : 'proposed' , to : status , waitingOn : waiting . value . waitingOn , waitingSince : waiting . value . waitingSince , occurredAt : now , } , suggestedNextAction : suggested . value , } ) ;~9 `; rerun: `--only modules/task-management/domain/decisions/decide-confirm-proposal.ts:M126`
+  - Add an owner history that reads the property dropped on line 151, so that its absence changes an asserted result, and assert on the result.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+- **not-distinguished**, line 152: ` occurredAt: now ` → `  `
+  - Key: ` src/modules/task-management/domain/decisions/decide-confirm-proposal.ts#decideConfirmProposal:field-drop:return ok ( { updated , statusChanged : { type : 'ProjectStatusChanged' , id : project . id , organizationId : project . organizationId , from : 'proposed' , to : status , waitingOn : waiting . value . waitingOn , waitingSince : waiting . value . waitingSince , occurredAt : now , } , suggestedNextAction : suggested . value , } ) ;~10 `; rerun: `--only modules/task-management/domain/decisions/decide-confirm-proposal.ts:M127`
+  - Add an owner history that reads the property dropped on line 152, so that its absence changes an asserted result, and assert on the result.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+- **not-distinguished**, line 154: ` suggestedNextAction: suggested.value ` → `  `
+  - Key: ` src/modules/task-management/domain/decisions/decide-confirm-proposal.ts#decideConfirmProposal:field-drop:return ok ( { updated , statusChanged : { type : 'ProjectStatusChanged' , id : project . id , organizationId : project . organizationId , from : 'proposed' , to : status , waitingOn : waiting . value . waitingOn , waitingSince : waiting . value . waitingSince , occurredAt : now , } , suggestedNextAction : suggested . value , } ) ;~11 `; rerun: `--only modules/task-management/domain/decisions/decide-confirm-proposal.ts:M128`
+  - Add an owner history that reads the property dropped on line 154, so that its absence changes an asserted result, and assert on the result.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+
+### fn decideDeclineProposal (src/modules/task-management/domain/decisions/decide-decline-proposal.ts)
+
+- **crashed**, line 29: ` requirePerson(command.actor) ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-decline-proposal.ts#decideDeclineProposal:value-undefined:const person = requirePerson ( command . actor ) ; `; rerun: `--only modules/task-management/domain/decisions/decide-decline-proposal.ts:M1`
+  - Production threw `TypeError: Cannot read properties of undefined (reading 'isErr')` in `project-proposal-lifecycle > fixed seed 1: propose-decline-restore`; record the error as an observation in the driver, and state the law that decides this input's outcome.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+  - Detail: TypeError: Cannot read properties of undefined (reading 'isErr')
+- **crashed**, line 31: ` err(projectDeclineRequiresPersonError()) ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-decline-proposal.ts#decideDeclineProposal:return-undefined:return err ( projectDeclineRequiresPersonError ( ) ) ; `; rerun: `--only modules/task-management/domain/decisions/decide-decline-proposal.ts:M5`
+  - Production threw `TypeError: Cannot read properties of undefined (reading 'isOk')` in `project-proposal-lifecycle > fixed seed 1: generated`; record the error as an observation in the driver, and state the law that decides this input's outcome.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+  - Detail: TypeError: Cannot read properties of undefined (reading 'isOk')
+- **crashed**, line 31: ` err(projectDeclineRequiresPersonError()) ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-decline-proposal.ts#decideDeclineProposal:value-undefined:return err ( projectDeclineRequiresPersonError ( ) ) ; `; rerun: `--only modules/task-management/domain/decisions/decide-decline-proposal.ts:M6`
+  - Production threw `TypeError: Cannot read properties of undefined (reading 'isOk')` in `project-proposal-lifecycle > fixed seed 1: generated`; record the error as an observation in the driver, and state the law that decides this input's outcome.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+  - Detail: TypeError: Cannot read properties of undefined (reading 'isOk')
+- **crashed**, line 35: ` err(projectNotProposedError(project.id)) ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-decline-proposal.ts#decideDeclineProposal:return-undefined:return err ( projectNotProposedError ( project . id ) ) ; `; rerun: `--only modules/task-management/domain/decisions/decide-decline-proposal.ts:M11`
+  - Production threw `TypeError: Cannot read properties of undefined (reading 'isOk')` in `project-proposal-lifecycle > fixed seed 1: generated`; record the error as an observation in the driver, and state the law that decides this input's outcome.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+  - Detail: TypeError: Cannot read properties of undefined (reading 'isOk')
+- **crashed**, line 35: ` err(projectNotProposedError(project.id)) ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-decline-proposal.ts#decideDeclineProposal:value-undefined:return err ( projectNotProposedError ( project . id ) ) ; `; rerun: `--only modules/task-management/domain/decisions/decide-decline-proposal.ts:M12`
+  - Production threw `TypeError: Cannot read properties of undefined (reading 'isOk')` in `project-proposal-lifecycle > fixed seed 1: generated`; record the error as an observation in the driver, and state the law that decides this input's outcome.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+  - Detail: TypeError: Cannot read properties of undefined (reading 'isOk')
+- **crashed**, line 38: ` ok({ type: 'ProjectStatusChanged', id: project.id, organi... ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-decline-proposal.ts#decideDeclineProposal:return-undefined:return ok ( { type : 'ProjectStatusChanged' , id : project . id , organizationId : project . organizationId , from : 'proposed' , to : 'declined' , waitingOn : null , waitingSince : null , occurredAt : now , } ) ; `; rerun: `--only modules/task-management/domain/decisions/decide-decline-proposal.ts:M14`
+  - Production threw `TypeError: Cannot read properties of undefined (reading 'isOk')` in `project-proposal-lifecycle > fixed seed 1: propose-decline-restore`; record the error as an observation in the driver, and state the law that decides this input's outcome.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+  - Detail: TypeError: Cannot read properties of undefined (reading 'isOk')
+- **crashed**, line 38: ` ok({ type: 'ProjectStatusChanged', id: project.id, organi... ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-decline-proposal.ts#decideDeclineProposal:value-undefined:return ok ( { type : 'ProjectStatusChanged' , id : project . id , organizationId : project . organizationId , from : 'proposed' , to : 'declined' , waitingOn : null , waitingSince : null , occurredAt : now , } ) ; `; rerun: `--only modules/task-management/domain/decisions/decide-decline-proposal.ts:M15`
+  - Production threw `TypeError: Cannot read properties of undefined (reading 'isOk')` in `project-proposal-lifecycle > fixed seed 1: propose-decline-restore`; record the error as an observation in the driver, and state the law that decides this input's outcome.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+  - Detail: TypeError: Cannot read properties of undefined (reading 'isOk')
+- **not-distinguished**, line 39: ` type: 'ProjectStatusChanged' ` → `  `
+  - Key: ` src/modules/task-management/domain/decisions/decide-decline-proposal.ts#decideDeclineProposal:field-drop:return ok ( { type : 'ProjectStatusChanged' , id : project . id , organizationId : project . organizationId , from : 'proposed' , to : 'declined' , waitingOn : null , waitingSince : null , occurredAt : now , } ) ; `; rerun: `--only modules/task-management/domain/decisions/decide-decline-proposal.ts:M16`
+  - Add an owner history that reads the property dropped on line 39, so that its absence changes an asserted result, and assert on the result.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+- **not-distinguished**, line 40: ` id: project.id ` → `  `
+  - Key: ` src/modules/task-management/domain/decisions/decide-decline-proposal.ts#decideDeclineProposal:field-drop:return ok ( { type : 'ProjectStatusChanged' , id : project . id , organizationId : project . organizationId , from : 'proposed' , to : 'declined' , waitingOn : null , waitingSince : null , occurredAt : now , } ) ;~2 `; rerun: `--only modules/task-management/domain/decisions/decide-decline-proposal.ts:M17`
+  - Add an owner history that reads the property dropped on line 40, so that its absence changes an asserted result, and assert on the result.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+- **not-distinguished**, line 41: ` organizationId: project.organizationId ` → `  `
+  - Key: ` src/modules/task-management/domain/decisions/decide-decline-proposal.ts#decideDeclineProposal:field-drop:return ok ( { type : 'ProjectStatusChanged' , id : project . id , organizationId : project . organizationId , from : 'proposed' , to : 'declined' , waitingOn : null , waitingSince : null , occurredAt : now , } ) ;~3 `; rerun: `--only modules/task-management/domain/decisions/decide-decline-proposal.ts:M18`
+  - Add an owner history that reads the property dropped on line 41, so that its absence changes an asserted result, and assert on the result.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+- **not-distinguished**, line 42: ` from: 'proposed' ` → `  `
+  - Key: ` src/modules/task-management/domain/decisions/decide-decline-proposal.ts#decideDeclineProposal:field-drop:return ok ( { type : 'ProjectStatusChanged' , id : project . id , organizationId : project . organizationId , from : 'proposed' , to : 'declined' , waitingOn : null , waitingSince : null , occurredAt : now , } ) ;~4 `; rerun: `--only modules/task-management/domain/decisions/decide-decline-proposal.ts:M19`
+  - Add an owner history that reads the property dropped on line 42, so that its absence changes an asserted result, and assert on the result.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+- **not-distinguished**, line 43: ` to: 'declined' ` → `  `
+  - Key: ` src/modules/task-management/domain/decisions/decide-decline-proposal.ts#decideDeclineProposal:field-drop:return ok ( { type : 'ProjectStatusChanged' , id : project . id , organizationId : project . organizationId , from : 'proposed' , to : 'declined' , waitingOn : null , waitingSince : null , occurredAt : now , } ) ;~5 `; rerun: `--only modules/task-management/domain/decisions/decide-decline-proposal.ts:M20`
+  - Add an owner history that reads the property dropped on line 43, so that its absence changes an asserted result, and assert on the result.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+- **not-distinguished**, line 44: ` waitingOn: null ` → `  `
+  - Key: ` src/modules/task-management/domain/decisions/decide-decline-proposal.ts#decideDeclineProposal:field-drop:return ok ( { type : 'ProjectStatusChanged' , id : project . id , organizationId : project . organizationId , from : 'proposed' , to : 'declined' , waitingOn : null , waitingSince : null , occurredAt : now , } ) ;~6 `; rerun: `--only modules/task-management/domain/decisions/decide-decline-proposal.ts:M21`
+  - Add an owner history that reads the property dropped on line 44, so that its absence changes an asserted result, and assert on the result.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+- **not-distinguished**, line 45: ` waitingSince: null ` → `  `
+  - Key: ` src/modules/task-management/domain/decisions/decide-decline-proposal.ts#decideDeclineProposal:field-drop:return ok ( { type : 'ProjectStatusChanged' , id : project . id , organizationId : project . organizationId , from : 'proposed' , to : 'declined' , waitingOn : null , waitingSince : null , occurredAt : now , } ) ;~7 `; rerun: `--only modules/task-management/domain/decisions/decide-decline-proposal.ts:M22`
+  - Add an owner history that reads the property dropped on line 45, so that its absence changes an asserted result, and assert on the result.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+- **not-distinguished**, line 46: ` occurredAt: now ` → `  `
+  - Key: ` src/modules/task-management/domain/decisions/decide-decline-proposal.ts#decideDeclineProposal:field-drop:return ok ( { type : 'ProjectStatusChanged' , id : project . id , organizationId : project . organizationId , from : 'proposed' , to : 'declined' , waitingOn : null , waitingSince : null , occurredAt : now , } ) ;~8 `; rerun: `--only modules/task-management/domain/decisions/decide-decline-proposal.ts:M23`
+  - Add an owner history that reads the property dropped on line 46, so that its absence changes an asserted result, and assert on the result.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+
+### fn decideRestoreProposal (src/modules/task-management/domain/decisions/decide-restore-proposal.ts)
+
+- **crashed**, line 33: ` requirePerson(command.actor) ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-restore-proposal.ts#decideRestoreProposal:value-undefined:const person = requirePerson ( command . actor ) ; `; rerun: `--only modules/task-management/domain/decisions/decide-restore-proposal.ts:M1`
+  - Production threw `TypeError: Cannot read properties of undefined (reading 'isErr')` in `project-proposal-lifecycle > fixed seed 1: propose-decline-restore`; record the error as an observation in the driver, and state the law that decides this input's outcome.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+  - Detail: TypeError: Cannot read properties of undefined (reading 'isErr')
+- **crashed**, line 35: ` err(projectRestoreRequiresPersonError()) ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-restore-proposal.ts#decideRestoreProposal:return-undefined:return err ( projectRestoreRequiresPersonError ( ) ) ; `; rerun: `--only modules/task-management/domain/decisions/decide-restore-proposal.ts:M5`
+  - Production threw `TypeError: Cannot read properties of undefined (reading 'isOk')` in `project-proposal-lifecycle > fixed seed 1: generated`; record the error as an observation in the driver, and state the law that decides this input's outcome.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+  - Detail: TypeError: Cannot read properties of undefined (reading 'isOk')
+- **crashed**, line 35: ` err(projectRestoreRequiresPersonError()) ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-restore-proposal.ts#decideRestoreProposal:value-undefined:return err ( projectRestoreRequiresPersonError ( ) ) ; `; rerun: `--only modules/task-management/domain/decisions/decide-restore-proposal.ts:M6`
+  - Production threw `TypeError: Cannot read properties of undefined (reading 'isOk')` in `project-proposal-lifecycle > fixed seed 1: generated`; record the error as an observation in the driver, and state the law that decides this input's outcome.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+  - Detail: TypeError: Cannot read properties of undefined (reading 'isOk')
+- **crashed**, line 39: ` err(projectNotDeclinedError(project.id)) ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-restore-proposal.ts#decideRestoreProposal:return-undefined:return err ( projectNotDeclinedError ( project . id ) ) ; `; rerun: `--only modules/task-management/domain/decisions/decide-restore-proposal.ts:M11`
+  - Production threw `TypeError: Cannot read properties of undefined (reading 'isOk')` in `project-proposal-lifecycle > fixed seed 1: generated`; record the error as an observation in the driver, and state the law that decides this input's outcome.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+  - Detail: TypeError: Cannot read properties of undefined (reading 'isOk')
+- **crashed**, line 39: ` err(projectNotDeclinedError(project.id)) ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-restore-proposal.ts#decideRestoreProposal:value-undefined:return err ( projectNotDeclinedError ( project . id ) ) ; `; rerun: `--only modules/task-management/domain/decisions/decide-restore-proposal.ts:M12`
+  - Production threw `TypeError: Cannot read properties of undefined (reading 'isOk')` in `project-proposal-lifecycle > fixed seed 1: generated`; record the error as an observation in the driver, and state the law that decides this input's outcome.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+  - Detail: TypeError: Cannot read properties of undefined (reading 'isOk')
+- **branch-never-taken**, line 42: ` projectNameIsTaken(project.name, existingNames) ` → ` false `
+  - Key: ` src/modules/task-management/domain/decisions/decide-restore-proposal.ts#decideRestoreProposal:if-false:if ( projectNameIsTaken ( project . name , existingNames ) ) { return err ( duplicateProjectNameError ( project . name ) ) ; } `; rerun: `--only modules/task-management/domain/decisions/decide-restore-proposal.ts:M15`
+  - Add an owner history where the condition on line 42 is true, so the branch it guards runs.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+- **not-distinguished**, line 42: ` projectNameIsTaken(project.name, existingNames) ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-restore-proposal.ts#decideRestoreProposal:value-undefined:if ( projectNameIsTaken ( project . name , existingNames ) ) { return err ( duplicateProjectNameError ( project . name ) ) ; } `; rerun: `--only modules/task-management/domain/decisions/decide-restore-proposal.ts:M16`
+  - Add an owner history where the call on line 42 returns a value that changes an asserted result when it is `undefined`, and assert on the result.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+- **unreached**, line 43: ` err(duplicateProjectNameError(project.name)) ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-restore-proposal.ts#decideRestoreProposal:return-undefined:return err ( duplicateProjectNameError ( project . name ) ) ; `; rerun: `--only modules/task-management/domain/decisions/decide-restore-proposal.ts:M17`
+  - Add an owner test that runs line 43 and asserts on its result.
+- **unreached**, line 43: ` err(duplicateProjectNameError(project.name)) ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-restore-proposal.ts#decideRestoreProposal:value-undefined:return err ( duplicateProjectNameError ( project . name ) ) ; `; rerun: `--only modules/task-management/domain/decisions/decide-restore-proposal.ts:M18`
+  - Add an owner test that runs line 43 and asserts on its result.
+- **unreached**, line 43: ` duplicateProjectNameError(project.name) ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-restore-proposal.ts#decideRestoreProposal:value-undefined:return err ( duplicateProjectNameError ( project . name ) ) ;~2 `; rerun: `--only modules/task-management/domain/decisions/decide-restore-proposal.ts:M19`
+  - Add an owner test that runs line 43 and asserts on its result.
+- **crashed**, line 46: ` ok({ type: 'ProjectStatusChanged', id: project.id, organi... ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-restore-proposal.ts#decideRestoreProposal:return-undefined:return ok ( { type : 'ProjectStatusChanged' , id : project . id , organizationId : project . organizationId , from : 'declined' , to : 'proposed' , waitingOn : null , waitingSince : null , occurredAt : now , } ) ; `; rerun: `--only modules/task-management/domain/decisions/decide-restore-proposal.ts:M20`
+  - Production threw `TypeError: Cannot read properties of undefined (reading 'isOk')` in `project-proposal-lifecycle > fixed seed 1: propose-decline-restore`; record the error as an observation in the driver, and state the law that decides this input's outcome.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+  - Detail: TypeError: Cannot read properties of undefined (reading 'isOk')
+- **crashed**, line 46: ` ok({ type: 'ProjectStatusChanged', id: project.id, organi... ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-restore-proposal.ts#decideRestoreProposal:value-undefined:return ok ( { type : 'ProjectStatusChanged' , id : project . id , organizationId : project . organizationId , from : 'declined' , to : 'proposed' , waitingOn : null , waitingSince : null , occurredAt : now , } ) ; `; rerun: `--only modules/task-management/domain/decisions/decide-restore-proposal.ts:M21`
+  - Production threw `TypeError: Cannot read properties of undefined (reading 'isOk')` in `project-proposal-lifecycle > fixed seed 1: propose-decline-restore`; record the error as an observation in the driver, and state the law that decides this input's outcome.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+  - Detail: TypeError: Cannot read properties of undefined (reading 'isOk')
+- **not-distinguished**, line 47: ` type: 'ProjectStatusChanged' ` → `  `
+  - Key: ` src/modules/task-management/domain/decisions/decide-restore-proposal.ts#decideRestoreProposal:field-drop:return ok ( { type : 'ProjectStatusChanged' , id : project . id , organizationId : project . organizationId , from : 'declined' , to : 'proposed' , waitingOn : null , waitingSince : null , occurredAt : now , } ) ; `; rerun: `--only modules/task-management/domain/decisions/decide-restore-proposal.ts:M22`
+  - Add an owner history that reads the property dropped on line 47, so that its absence changes an asserted result, and assert on the result.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+- **not-distinguished**, line 48: ` id: project.id ` → `  `
+  - Key: ` src/modules/task-management/domain/decisions/decide-restore-proposal.ts#decideRestoreProposal:field-drop:return ok ( { type : 'ProjectStatusChanged' , id : project . id , organizationId : project . organizationId , from : 'declined' , to : 'proposed' , waitingOn : null , waitingSince : null , occurredAt : now , } ) ;~2 `; rerun: `--only modules/task-management/domain/decisions/decide-restore-proposal.ts:M23`
+  - Add an owner history that reads the property dropped on line 48, so that its absence changes an asserted result, and assert on the result.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+- **not-distinguished**, line 49: ` organizationId: project.organizationId ` → `  `
+  - Key: ` src/modules/task-management/domain/decisions/decide-restore-proposal.ts#decideRestoreProposal:field-drop:return ok ( { type : 'ProjectStatusChanged' , id : project . id , organizationId : project . organizationId , from : 'declined' , to : 'proposed' , waitingOn : null , waitingSince : null , occurredAt : now , } ) ;~3 `; rerun: `--only modules/task-management/domain/decisions/decide-restore-proposal.ts:M24`
+  - Add an owner history that reads the property dropped on line 49, so that its absence changes an asserted result, and assert on the result.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+- **not-distinguished**, line 50: ` from: 'declined' ` → `  `
+  - Key: ` src/modules/task-management/domain/decisions/decide-restore-proposal.ts#decideRestoreProposal:field-drop:return ok ( { type : 'ProjectStatusChanged' , id : project . id , organizationId : project . organizationId , from : 'declined' , to : 'proposed' , waitingOn : null , waitingSince : null , occurredAt : now , } ) ;~4 `; rerun: `--only modules/task-management/domain/decisions/decide-restore-proposal.ts:M25`
+  - Add an owner history that reads the property dropped on line 50, so that its absence changes an asserted result, and assert on the result.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+- **not-distinguished**, line 51: ` to: 'proposed' ` → `  `
+  - Key: ` src/modules/task-management/domain/decisions/decide-restore-proposal.ts#decideRestoreProposal:field-drop:return ok ( { type : 'ProjectStatusChanged' , id : project . id , organizationId : project . organizationId , from : 'declined' , to : 'proposed' , waitingOn : null , waitingSince : null , occurredAt : now , } ) ;~5 `; rerun: `--only modules/task-management/domain/decisions/decide-restore-proposal.ts:M26`
+  - Add an owner history that reads the property dropped on line 51, so that its absence changes an asserted result, and assert on the result.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+- **not-distinguished**, line 52: ` waitingOn: null ` → `  `
+  - Key: ` src/modules/task-management/domain/decisions/decide-restore-proposal.ts#decideRestoreProposal:field-drop:return ok ( { type : 'ProjectStatusChanged' , id : project . id , organizationId : project . organizationId , from : 'declined' , to : 'proposed' , waitingOn : null , waitingSince : null , occurredAt : now , } ) ;~6 `; rerun: `--only modules/task-management/domain/decisions/decide-restore-proposal.ts:M27`
+  - Add an owner history that reads the property dropped on line 52, so that its absence changes an asserted result, and assert on the result.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+- **not-distinguished**, line 53: ` waitingSince: null ` → `  `
+  - Key: ` src/modules/task-management/domain/decisions/decide-restore-proposal.ts#decideRestoreProposal:field-drop:return ok ( { type : 'ProjectStatusChanged' , id : project . id , organizationId : project . organizationId , from : 'declined' , to : 'proposed' , waitingOn : null , waitingSince : null , occurredAt : now , } ) ;~7 `; rerun: `--only modules/task-management/domain/decisions/decide-restore-proposal.ts:M28`
+  - Add an owner history that reads the property dropped on line 53, so that its absence changes an asserted result, and assert on the result.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+- **not-distinguished**, line 54: ` occurredAt: now ` → `  `
+  - Key: ` src/modules/task-management/domain/decisions/decide-restore-proposal.ts#decideRestoreProposal:field-drop:return ok ( { type : 'ProjectStatusChanged' , id : project . id , organizationId : project . organizationId , from : 'declined' , to : 'proposed' , waitingOn : null , waitingSince : null , occurredAt : now , } ) ;~8 `; rerun: `--only modules/task-management/domain/decisions/decide-restore-proposal.ts:M29`
+  - Add an owner history that reads the property dropped on line 54, so that its absence changes an asserted result, and assert on the result.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+
+### fn isAssignableStatus (src/modules/task-management/domain/decisions/decide-change-status.ts)
+
+- **not-observed**, line 25: ` === ` → ` !== `
+  - Key: ` src/modules/task-management/domain/decisions/decide-change-status.ts#isAssignableStatus:binary-swap:const isAssignableStatus = ( status : string ) : status is AssignableProjectStatus => ASSIGNABLE_STATUSES . some ( ( value ) => value === status ) ; `; rerun: `--only modules/task-management/domain/decisions/decide-change-status.ts:M2`
+  - Observe the value this code changes in `project-proposal-lifecycle > fixed seed 1: done-blocked-by-open-tasks`, and assert on it. Where the mutated code computes the same result as the original, add a history where it computes something different.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+
+### fn decideChangeProjectStatus (src/modules/task-management/domain/decisions/decide-change-status.ts)
+
+- **branch-never-taken**, line 47: ` !isAssignableStatus(command.status) ` → ` false `
+  - Key: ` src/modules/task-management/domain/decisions/decide-change-status.ts#decideChangeProjectStatus:if-false:if ( ! isAssignableStatus ( command . status ) ) { return err ( invalidProjectStatusError ( ) ) ; } `; rerun: `--only modules/task-management/domain/decisions/decide-change-status.ts:M4`
+  - Add an owner history where the condition on line 47 is true, so the branch it guards runs.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+- **unreached**, line 48: ` err(invalidProjectStatusError()) ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-change-status.ts#decideChangeProjectStatus:return-undefined:return err ( invalidProjectStatusError ( ) ) ; `; rerun: `--only modules/task-management/domain/decisions/decide-change-status.ts:M7`
+  - Add an owner test that runs line 48 and asserts on its result.
+- **unreached**, line 48: ` err(invalidProjectStatusError()) ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-change-status.ts#decideChangeProjectStatus:value-undefined:return err ( invalidProjectStatusError ( ) ) ; `; rerun: `--only modules/task-management/domain/decisions/decide-change-status.ts:M8`
+  - Add an owner test that runs line 48 and asserts on its result.
+- **unreached**, line 48: ` invalidProjectStatusError() ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-change-status.ts#decideChangeProjectStatus:value-undefined:return err ( invalidProjectStatusError ( ) ) ;~2 `; rerun: `--only modules/task-management/domain/decisions/decide-change-status.ts:M9`
+  - Add an owner test that runs line 48 and asserts on its result.
+- **crashed**, line 52: ` err(invalidProjectStatusError()) ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-change-status.ts#decideChangeProjectStatus:return-undefined:return err ( invalidProjectStatusError ( ) ) ;~2 `; rerun: `--only modules/task-management/domain/decisions/decide-change-status.ts:M15`
+  - Production threw `TypeError: Cannot read properties of undefined (reading 'isOk')` in `project-proposal-lifecycle > fixed seed 1: generated`; record the error as an observation in the driver, and state the law that decides this input's outcome.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+  - Detail: TypeError: Cannot read properties of undefined (reading 'isOk')
+- **crashed**, line 52: ` err(invalidProjectStatusError()) ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-change-status.ts#decideChangeProjectStatus:value-undefined:return err ( invalidProjectStatusError ( ) ) ;~3 `; rerun: `--only modules/task-management/domain/decisions/decide-change-status.ts:M16`
+  - Production threw `TypeError: Cannot read properties of undefined (reading 'isOk')` in `project-proposal-lifecycle > fixed seed 1: generated`; record the error as an observation in the driver, and state the law that decides this input's outcome.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+  - Detail: TypeError: Cannot read properties of undefined (reading 'isOk')
+- **crashed**, line 58: ` requirePerson(command.actor) ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-change-status.ts#decideChangeProjectStatus:value-undefined:const person = requirePerson ( command . actor ) ; `; rerun: `--only modules/task-management/domain/decisions/decide-change-status.ts:M23`
+  - Production threw `TypeError: Cannot read properties of undefined (reading 'isErr')` in `project-proposal-lifecycle > fixed seed 1: done-blocked-by-open-tasks`; record the error as an observation in the driver, and state the law that decides this input's outcome.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+  - Detail: TypeError: Cannot read properties of undefined (reading 'isErr')
+- **crashed**, line 60: ` err(projectDoneRequiresPersonError()) ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-change-status.ts#decideChangeProjectStatus:return-undefined:return err ( projectDoneRequiresPersonError ( ) ) ; `; rerun: `--only modules/task-management/domain/decisions/decide-change-status.ts:M27`
+  - Production threw `TypeError: Cannot read properties of undefined (reading 'isOk')` in `project-proposal-lifecycle > fixed seed 1: generated`; record the error as an observation in the driver, and state the law that decides this input's outcome.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+  - Detail: TypeError: Cannot read properties of undefined (reading 'isOk')
+- **crashed**, line 60: ` err(projectDoneRequiresPersonError()) ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-change-status.ts#decideChangeProjectStatus:value-undefined:return err ( projectDoneRequiresPersonError ( ) ) ; `; rerun: `--only modules/task-management/domain/decisions/decide-change-status.ts:M28`
+  - Production threw `TypeError: Cannot read properties of undefined (reading 'isOk')` in `project-proposal-lifecycle > fixed seed 1: generated`; record the error as an observation in the driver, and state the law that decides this input's outcome.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+  - Detail: TypeError: Cannot read properties of undefined (reading 'isOk')
+- **not-infected**, line 62: ` > ` → ` >= `
+  - Key: ` src/modules/task-management/domain/decisions/decide-change-status.ts#decideChangeProjectStatus:binary-swap:if ( openTaskCount > 0 && command . openTasks === undefined ) { return err ( projectHasOpenTasksError ( openTaskCount ) ) ; }~2 `; rerun: `--only modules/task-management/domain/decisions/decide-change-status.ts:M33`
+  - Add a history whose operands are equal, where `>` and `>=` disagree. Operands seen: ` 2 ` and ` 0 `.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+- **crashed**, line 63: ` err(projectHasOpenTasksError(openTaskCount)) ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-change-status.ts#decideChangeProjectStatus:return-undefined:return err ( projectHasOpenTasksError ( openTaskCount ) ) ; `; rerun: `--only modules/task-management/domain/decisions/decide-change-status.ts:M35`
+  - Production threw `TypeError: Cannot read properties of undefined (reading 'isOk')` in `project-proposal-lifecycle > fixed seed 1: done-blocked-by-open-tasks`; record the error as an observation in the driver, and state the law that decides this input's outcome.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+  - Detail: TypeError: Cannot read properties of undefined (reading 'isOk')
+- **crashed**, line 63: ` err(projectHasOpenTasksError(openTaskCount)) ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-change-status.ts#decideChangeProjectStatus:value-undefined:return err ( projectHasOpenTasksError ( openTaskCount ) ) ; `; rerun: `--only modules/task-management/domain/decisions/decide-change-status.ts:M36`
+  - Production threw `TypeError: Cannot read properties of undefined (reading 'isOk')` in `project-proposal-lifecycle > fixed seed 1: done-blocked-by-open-tasks`; record the error as an observation in the driver, and state the law that decides this input's outcome.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+  - Detail: TypeError: Cannot read properties of undefined (reading 'isOk')
+- **branch-never-taken**, line 67: ` statusChanging && project.status === 'done' ` → ` false `
+  - Key: ` src/modules/task-management/domain/decisions/decide-change-status.ts#decideChangeProjectStatus:if-false:if ( statusChanging && project . status === 'done' ) { const person = requirePerson ( command . actor ) ; if ( person . isErr ( ) ) { return err ( projectReopenRequiresPersonError ( ) ) ; } } `; rerun: `--only modules/task-management/domain/decisions/decide-change-status.ts:M39`
+  - Add an owner history where the condition on line 67 is true, so the branch it guards runs.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+- **unreached**, line 68: ` requirePerson(command.actor) ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-change-status.ts#decideChangeProjectStatus:value-undefined:const person = requirePerson ( command . actor ) ;~2 `; rerun: `--only modules/task-management/domain/decisions/decide-change-status.ts:M42`
+  - Add an owner test that runs line 68 and asserts on its result.
+- **unreached**, line 69: ` person.isErr() ` → ` true `
+  - Key: ` src/modules/task-management/domain/decisions/decide-change-status.ts#decideChangeProjectStatus:if-true:if ( person . isErr ( ) ) { return err ( projectReopenRequiresPersonError ( ) ) ; } `; rerun: `--only modules/task-management/domain/decisions/decide-change-status.ts:M43`
+  - Add an owner test that runs line 69 and asserts on its result.
+- **unreached**, line 69: ` person.isErr() ` → ` false `
+  - Key: ` src/modules/task-management/domain/decisions/decide-change-status.ts#decideChangeProjectStatus:if-false:if ( person . isErr ( ) ) { return err ( projectReopenRequiresPersonError ( ) ) ; } `; rerun: `--only modules/task-management/domain/decisions/decide-change-status.ts:M44`
+  - Add an owner test that runs line 69 and asserts on its result.
+- **unreached**, line 69: ` person.isErr() ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-change-status.ts#decideChangeProjectStatus:value-undefined:if ( person . isErr ( ) ) { return err ( projectReopenRequiresPersonError ( ) ) ; } `; rerun: `--only modules/task-management/domain/decisions/decide-change-status.ts:M45`
+  - Add an owner test that runs line 69 and asserts on its result.
+- **unreached**, line 70: ` err(projectReopenRequiresPersonError()) ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-change-status.ts#decideChangeProjectStatus:return-undefined:return err ( projectReopenRequiresPersonError ( ) ) ; `; rerun: `--only modules/task-management/domain/decisions/decide-change-status.ts:M46`
+  - Add an owner test that runs line 70 and asserts on its result.
+- **unreached**, line 70: ` err(projectReopenRequiresPersonError()) ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-change-status.ts#decideChangeProjectStatus:value-undefined:return err ( projectReopenRequiresPersonError ( ) ) ; `; rerun: `--only modules/task-management/domain/decisions/decide-change-status.ts:M47`
+  - Add an owner test that runs line 70 and asserts on its result.
+- **unreached**, line 70: ` projectReopenRequiresPersonError() ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-change-status.ts#decideChangeProjectStatus:value-undefined:return err ( projectReopenRequiresPersonError ( ) ) ;~2 `; rerun: `--only modules/task-management/domain/decisions/decide-change-status.ts:M48`
+  - Add an owner test that runs line 70 and asserts on its result.
+- **crashed**, line 74: ` waitingFieldsFor(project, command) ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-change-status.ts#decideChangeProjectStatus:value-undefined:const waiting = waitingFieldsFor ( project , command ) ; `; rerun: `--only modules/task-management/domain/decisions/decide-change-status.ts:M49`
+  - Production threw `TypeError: Cannot read properties of undefined (reading 'isErr')` in `project-proposal-lifecycle > fixed seed 1: done-with-complete-choice`; record the error as an observation in the driver, and state the law that decides this input's outcome.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+  - Detail: TypeError: Cannot read properties of undefined (reading 'isErr')
+- **crashed**, line 75: ` waiting.isErr() ` → ` false `
+  - Key: ` src/modules/task-management/domain/decisions/decide-change-status.ts#decideChangeProjectStatus:if-false:if ( waiting . isErr ( ) ) { return err ( waiting . error ) ; } `; rerun: `--only modules/task-management/domain/decisions/decide-change-status.ts:M51`
+  - Production threw `TypeError: Cannot destructure property 'waitingOn' of 'waiting.value' as it is undefined.` in `project-proposal-lifecycle > fixed seed 1: generated`; record the error as an observation in the driver, and state the law that decides this input's outcome.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+  - Detail: TypeError: Cannot destructure property 'waitingOn' of 'waiting.value' as it is undefined.
+- **crashed**, line 75: ` waiting.isErr() ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-change-status.ts#decideChangeProjectStatus:value-undefined:if ( waiting . isErr ( ) ) { return err ( waiting . error ) ; } `; rerun: `--only modules/task-management/domain/decisions/decide-change-status.ts:M52`
+  - Production threw `TypeError: Cannot destructure property 'waitingOn' of 'waiting.value' as it is undefined.` in `project-proposal-lifecycle > fixed seed 1: generated`; record the error as an observation in the driver, and state the law that decides this input's outcome.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+  - Detail: TypeError: Cannot destructure property 'waitingOn' of 'waiting.value' as it is undefined.
+- **crashed**, line 76: ` err(waiting.error) ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-change-status.ts#decideChangeProjectStatus:return-undefined:return err ( waiting . error ) ; `; rerun: `--only modules/task-management/domain/decisions/decide-change-status.ts:M53`
+  - Production threw `TypeError: Cannot read properties of undefined (reading 'isOk')` in `project-proposal-lifecycle > fixed seed 1: generated`; record the error as an observation in the driver, and state the law that decides this input's outcome.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+  - Detail: TypeError: Cannot read properties of undefined (reading 'isOk')
+- **crashed**, line 76: ` err(waiting.error) ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-change-status.ts#decideChangeProjectStatus:value-undefined:return err ( waiting . error ) ; `; rerun: `--only modules/task-management/domain/decisions/decide-change-status.ts:M54`
+  - Production threw `TypeError: Cannot read properties of undefined (reading 'isOk')` in `project-proposal-lifecycle > fixed seed 1: generated`; record the error as an observation in the driver, and state the law that decides this input's outcome.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+  - Detail: TypeError: Cannot read properties of undefined (reading 'isOk')
+- **not-distinguished**, line 81: ` && ` → ` || `
+  - Key: ` src/modules/task-management/domain/decisions/decide-change-status.ts#decideChangeProjectStatus:binary-swap:const sameWaiting = ( project . waitingOn ?? null ) === waitingOn && ( project . waitingSince ?? null ) === waitingSince ; `; rerun: `--only modules/task-management/domain/decisions/decide-change-status.ts:M55`
+  - Add an owner history where one operand of `&&` on line 81 is falsy and the other is truthy, so `&&` and `||` give different results, and assert on the result.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+- **not-distinguished**, line 81: ` ?? ` → ` && `
+  - Key: ` src/modules/task-management/domain/decisions/decide-change-status.ts#decideChangeProjectStatus:binary-swap:const sameWaiting = ( project . waitingOn ?? null ) === waitingOn && ( project . waitingSince ?? null ) === waitingSince ;~3 `; rerun: `--only modules/task-management/domain/decisions/decide-change-status.ts:M57`
+  - Add an owner history where the left operand of `??` on line 81 is truthy, so `??` and `&&` give different results, and assert on the result.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+- **not-distinguished**, line 81: ` ?? ` → ` && `
+  - Key: ` src/modules/task-management/domain/decisions/decide-change-status.ts#decideChangeProjectStatus:binary-swap:const sameWaiting = ( project . waitingOn ?? null ) === waitingOn && ( project . waitingSince ?? null ) === waitingSince ;~5 `; rerun: `--only modules/task-management/domain/decisions/decide-change-status.ts:M59`
+  - Add an owner history where the left operand of `??` on line 81 is truthy, so `??` and `&&` give different results, and assert on the result.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+- **not-observed**, line 83: ` !statusChanging && sameWaiting ` → ` true `
+  - Key: ` src/modules/task-management/domain/decisions/decide-change-status.ts#decideChangeProjectStatus:if-true:if ( ! statusChanging && sameWaiting ) { return ok ( { type : 'unchanged' } ) ; } `; rerun: `--only modules/task-management/domain/decisions/decide-change-status.ts:M60`
+  - Observe the value this code changes in `project-proposal-lifecycle > fixed seed 1: done-with-complete-choice`, and assert on it. Where the mutated code computes the same result as the original, add a history where it computes something different.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+- **not-distinguished**, line 83: ` && ` → ` || `
+  - Key: ` src/modules/task-management/domain/decisions/decide-change-status.ts#decideChangeProjectStatus:binary-swap:if ( ! statusChanging && sameWaiting ) { return ok ( { type : 'unchanged' } ) ; } `; rerun: `--only modules/task-management/domain/decisions/decide-change-status.ts:M62`
+  - Add an owner history where one operand of `&&` on line 83 is falsy and the other is truthy, so `&&` and `||` give different results, and assert on the result.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+- **crashed**, line 84: ` ok({ type: 'unchanged' }) ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-change-status.ts#decideChangeProjectStatus:return-undefined:return ok ( { type : 'unchanged' } ) ; `; rerun: `--only modules/task-management/domain/decisions/decide-change-status.ts:M64`
+  - Production threw `TypeError: Cannot read properties of undefined (reading 'isOk')` in `project-proposal-lifecycle > fixed seed 1: generated`; record the error as an observation in the driver, and state the law that decides this input's outcome.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+  - Detail: TypeError: Cannot read properties of undefined (reading 'isOk')
+- **crashed**, line 84: ` ok({ type: 'unchanged' }) ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-change-status.ts#decideChangeProjectStatus:value-undefined:return ok ( { type : 'unchanged' } ) ; `; rerun: `--only modules/task-management/domain/decisions/decide-change-status.ts:M65`
+  - Production threw `TypeError: Cannot read properties of undefined (reading 'isOk')` in `project-proposal-lifecycle > fixed seed 1: generated`; record the error as an observation in the driver, and state the law that decides this input's outcome.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+  - Detail: TypeError: Cannot read properties of undefined (reading 'isOk')
+- **crashed**, line 84: ` type: 'unchanged' ` → `  `
+  - Key: ` src/modules/task-management/domain/decisions/decide-change-status.ts#decideChangeProjectStatus:field-drop:return ok ( { type : 'unchanged' } ) ; `; rerun: `--only modules/task-management/domain/decisions/decide-change-status.ts:M66`
+  - Production threw `TypeError: Cannot read properties of undefined (reading 'type')` in `project-proposal-lifecycle > fixed seed 1: generated`; record the error as an observation in the driver, and state the law that decides this input's outcome.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+  - Detail: TypeError: Cannot read properties of undefined (reading 'type')
+- **branch-never-taken**, line 87: ` !statusChanging ` → ` false `
+  - Key: ` src/modules/task-management/domain/decisions/decide-change-status.ts#decideChangeProjectStatus:if-false:if ( ! statusChanging ) { if ( waitingOn === null ) { return err ( projectWaitingOnRequiredError ( ) ) ; } return ok ( { type : 'changed' , event : { type : 'ProjectWaitingChanged' , id : project . id , organizationId : project . organizationId , waitingOn , waitingSince , occurredAt : now , } , } ) ; } `; rerun: `--only modules/task-management/domain/decisions/decide-change-status.ts:M68`
+  - Add an owner history where the condition on line 87 is true, so the branch it guards runs.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+- **unreached**, line 88: ` waitingOn === null ` → ` true `
+  - Key: ` src/modules/task-management/domain/decisions/decide-change-status.ts#decideChangeProjectStatus:if-true:if ( waitingOn === null ) { return err ( projectWaitingOnRequiredError ( ) ) ; } `; rerun: `--only modules/task-management/domain/decisions/decide-change-status.ts:M70`
+  - Add an owner test that runs line 88 and asserts on its result.
+- **unreached**, line 88: ` waitingOn === null ` → ` false `
+  - Key: ` src/modules/task-management/domain/decisions/decide-change-status.ts#decideChangeProjectStatus:if-false:if ( waitingOn === null ) { return err ( projectWaitingOnRequiredError ( ) ) ; } `; rerun: `--only modules/task-management/domain/decisions/decide-change-status.ts:M71`
+  - Add an owner test that runs line 88 and asserts on its result.
+- **unreached**, line 88: ` === ` → ` !== `
+  - Key: ` src/modules/task-management/domain/decisions/decide-change-status.ts#decideChangeProjectStatus:binary-swap:if ( waitingOn === null ) { return err ( projectWaitingOnRequiredError ( ) ) ; } `; rerun: `--only modules/task-management/domain/decisions/decide-change-status.ts:M72`
+  - Add an owner test that runs line 88 and asserts on its result.
+- **unreached**, line 89: ` err(projectWaitingOnRequiredError()) ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-change-status.ts#decideChangeProjectStatus:return-undefined:return err ( projectWaitingOnRequiredError ( ) ) ; `; rerun: `--only modules/task-management/domain/decisions/decide-change-status.ts:M73`
+  - Add an owner test that runs line 89 and asserts on its result.
+- **unreached**, line 89: ` err(projectWaitingOnRequiredError()) ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-change-status.ts#decideChangeProjectStatus:value-undefined:return err ( projectWaitingOnRequiredError ( ) ) ; `; rerun: `--only modules/task-management/domain/decisions/decide-change-status.ts:M74`
+  - Add an owner test that runs line 89 and asserts on its result.
+- **unreached**, line 89: ` projectWaitingOnRequiredError() ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-change-status.ts#decideChangeProjectStatus:value-undefined:return err ( projectWaitingOnRequiredError ( ) ) ;~2 `; rerun: `--only modules/task-management/domain/decisions/decide-change-status.ts:M75`
+  - Add an owner test that runs line 89 and asserts on its result.
+- **unreached**, line 91: ` ok({ type: 'changed', event: { type: 'ProjectWaitingChang... ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-change-status.ts#decideChangeProjectStatus:return-undefined:return ok ( { type : 'changed' , event : { type : 'ProjectWaitingChanged' , id : project . id , organizationId : project . organizationId , waitingOn , waitingSince , occurredAt : now , } , } ) ; `; rerun: `--only modules/task-management/domain/decisions/decide-change-status.ts:M76`
+  - Add an owner test that runs line 91 and asserts on its result.
+- **unreached**, line 91: ` ok({ type: 'changed', event: { type: 'ProjectWaitingChang... ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-change-status.ts#decideChangeProjectStatus:value-undefined:return ok ( { type : 'changed' , event : { type : 'ProjectWaitingChanged' , id : project . id , organizationId : project . organizationId , waitingOn , waitingSince , occurredAt : now , } , } ) ; `; rerun: `--only modules/task-management/domain/decisions/decide-change-status.ts:M77`
+  - Add an owner test that runs line 91 and asserts on its result.
+- **unreached**, line 92: ` type: 'changed' ` → `  `
+  - Key: ` src/modules/task-management/domain/decisions/decide-change-status.ts#decideChangeProjectStatus:field-drop:return ok ( { type : 'changed' , event : { type : 'ProjectWaitingChanged' , id : project . id , organizationId : project . organizationId , waitingOn , waitingSince , occurredAt : now , } , } ) ; `; rerun: `--only modules/task-management/domain/decisions/decide-change-status.ts:M78`
+  - Add an owner test that runs line 92 and asserts on its result.
+- **unreached**, line 93: ` event: { type: 'ProjectWaitingChanged', id: project.id, o... ` → `  `
+  - Key: ` src/modules/task-management/domain/decisions/decide-change-status.ts#decideChangeProjectStatus:field-drop:return ok ( { type : 'changed' , event : { type : 'ProjectWaitingChanged' , id : project . id , organizationId : project . organizationId , waitingOn , waitingSince , occurredAt : now , } , } ) ;~2 `; rerun: `--only modules/task-management/domain/decisions/decide-change-status.ts:M79`
+  - Add an owner test that runs line 93 and asserts on its result.
+- **unreached**, line 94: ` type: 'ProjectWaitingChanged' ` → `  `
+  - Key: ` src/modules/task-management/domain/decisions/decide-change-status.ts#decideChangeProjectStatus:field-drop:return ok ( { type : 'changed' , event : { type : 'ProjectWaitingChanged' , id : project . id , organizationId : project . organizationId , waitingOn , waitingSince , occurredAt : now , } , } ) ;~3 `; rerun: `--only modules/task-management/domain/decisions/decide-change-status.ts:M80`
+  - Add an owner test that runs line 94 and asserts on its result.
+- **unreached**, line 95: ` id: project.id ` → `  `
+  - Key: ` src/modules/task-management/domain/decisions/decide-change-status.ts#decideChangeProjectStatus:field-drop:return ok ( { type : 'changed' , event : { type : 'ProjectWaitingChanged' , id : project . id , organizationId : project . organizationId , waitingOn , waitingSince , occurredAt : now , } , } ) ;~4 `; rerun: `--only modules/task-management/domain/decisions/decide-change-status.ts:M81`
+  - Add an owner test that runs line 95 and asserts on its result.
+- **unreached**, line 96: ` organizationId: project.organizationId ` → `  `
+  - Key: ` src/modules/task-management/domain/decisions/decide-change-status.ts#decideChangeProjectStatus:field-drop:return ok ( { type : 'changed' , event : { type : 'ProjectWaitingChanged' , id : project . id , organizationId : project . organizationId , waitingOn , waitingSince , occurredAt : now , } , } ) ;~5 `; rerun: `--only modules/task-management/domain/decisions/decide-change-status.ts:M82`
+  - Add an owner test that runs line 96 and asserts on its result.
+- **unreached**, line 97: ` waitingOn ` → `  `
+  - Key: ` src/modules/task-management/domain/decisions/decide-change-status.ts#decideChangeProjectStatus:field-drop:return ok ( { type : 'changed' , event : { type : 'ProjectWaitingChanged' , id : project . id , organizationId : project . organizationId , waitingOn , waitingSince , occurredAt : now , } , } ) ;~6 `; rerun: `--only modules/task-management/domain/decisions/decide-change-status.ts:M83`
+  - Add an owner test that runs line 97 and asserts on its result.
+- **unreached**, line 98: ` waitingSince ` → `  `
+  - Key: ` src/modules/task-management/domain/decisions/decide-change-status.ts#decideChangeProjectStatus:field-drop:return ok ( { type : 'changed' , event : { type : 'ProjectWaitingChanged' , id : project . id , organizationId : project . organizationId , waitingOn , waitingSince , occurredAt : now , } , } ) ;~7 `; rerun: `--only modules/task-management/domain/decisions/decide-change-status.ts:M84`
+  - Add an owner test that runs line 98 and asserts on its result.
+- **unreached**, line 99: ` occurredAt: now ` → `  `
+  - Key: ` src/modules/task-management/domain/decisions/decide-change-status.ts#decideChangeProjectStatus:field-drop:return ok ( { type : 'changed' , event : { type : 'ProjectWaitingChanged' , id : project . id , organizationId : project . organizationId , waitingOn , waitingSince , occurredAt : now , } , } ) ;~8 `; rerun: `--only modules/task-management/domain/decisions/decide-change-status.ts:M85`
+  - Add an owner test that runs line 99 and asserts on its result.
+- **crashed**, line 104: ` ok({ type: 'changed', event: { type: 'ProjectStatusChange... ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-change-status.ts#decideChangeProjectStatus:return-undefined:return ok ( { type : 'changed' , event : { type : 'ProjectStatusChanged' , id : project . id , organizationId : project . organizationId , from : project . status , to : command . status , waitingOn , waitingSince , occurredAt : now , } , } ) ; `; rerun: `--only modules/task-management/domain/decisions/decide-change-status.ts:M86`
+  - Production threw `TypeError: Cannot read properties of undefined (reading 'isOk')` in `project-proposal-lifecycle > fixed seed 1: done-with-complete-choice`; record the error as an observation in the driver, and state the law that decides this input's outcome.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+  - Detail: TypeError: Cannot read properties of undefined (reading 'isOk')
+- **crashed**, line 104: ` ok({ type: 'changed', event: { type: 'ProjectStatusChange... ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-change-status.ts#decideChangeProjectStatus:value-undefined:return ok ( { type : 'changed' , event : { type : 'ProjectStatusChanged' , id : project . id , organizationId : project . organizationId , from : project . status , to : command . status , waitingOn , waitingSince , occurredAt : now , } , } ) ; `; rerun: `--only modules/task-management/domain/decisions/decide-change-status.ts:M87`
+  - Production threw `TypeError: Cannot read properties of undefined (reading 'isOk')` in `project-proposal-lifecycle > fixed seed 1: done-with-complete-choice`; record the error as an observation in the driver, and state the law that decides this input's outcome.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+  - Detail: TypeError: Cannot read properties of undefined (reading 'isOk')
+- **not-distinguished**, line 105: ` type: 'changed' ` → `  `
+  - Key: ` src/modules/task-management/domain/decisions/decide-change-status.ts#decideChangeProjectStatus:field-drop:return ok ( { type : 'changed' , event : { type : 'ProjectStatusChanged' , id : project . id , organizationId : project . organizationId , from : project . status , to : command . status , waitingOn , waitingSince , occurredAt : now , } , } ) ; `; rerun: `--only modules/task-management/domain/decisions/decide-change-status.ts:M88`
+  - Add an owner history that reads the property dropped on line 105, so that its absence changes an asserted result, and assert on the result.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+- **crashed**, line 106: ` event: { type: 'ProjectStatusChanged', id: project.id, or... ` → `  `
+  - Key: ` src/modules/task-management/domain/decisions/decide-change-status.ts#decideChangeProjectStatus:field-drop:return ok ( { type : 'changed' , event : { type : 'ProjectStatusChanged' , id : project . id , organizationId : project . organizationId , from : project . status , to : command . status , waitingOn , waitingSince , occurredAt : now , } , } ) ;~2 `; rerun: `--only modules/task-management/domain/decisions/decide-change-status.ts:M89`
+  - Production threw `TypeError: Cannot read properties of undefined (reading 'type')` in `project-proposal-lifecycle > fixed seed 1: done-with-complete-choice`; record the error as an observation in the driver, and state the law that decides this input's outcome.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+  - Detail: TypeError: Cannot read properties of undefined (reading 'type')
+- **not-distinguished**, line 107: ` type: 'ProjectStatusChanged' ` → `  `
+  - Key: ` src/modules/task-management/domain/decisions/decide-change-status.ts#decideChangeProjectStatus:field-drop:return ok ( { type : 'changed' , event : { type : 'ProjectStatusChanged' , id : project . id , organizationId : project . organizationId , from : project . status , to : command . status , waitingOn , waitingSince , occurredAt : now , } , } ) ;~3 `; rerun: `--only modules/task-management/domain/decisions/decide-change-status.ts:M90`
+  - Add an owner history that reads the property dropped on line 107, so that its absence changes an asserted result, and assert on the result.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+- **not-distinguished**, line 108: ` id: project.id ` → `  `
+  - Key: ` src/modules/task-management/domain/decisions/decide-change-status.ts#decideChangeProjectStatus:field-drop:return ok ( { type : 'changed' , event : { type : 'ProjectStatusChanged' , id : project . id , organizationId : project . organizationId , from : project . status , to : command . status , waitingOn , waitingSince , occurredAt : now , } , } ) ;~4 `; rerun: `--only modules/task-management/domain/decisions/decide-change-status.ts:M91`
+  - Add an owner history that reads the property dropped on line 108, so that its absence changes an asserted result, and assert on the result.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+- **not-distinguished**, line 109: ` organizationId: project.organizationId ` → `  `
+  - Key: ` src/modules/task-management/domain/decisions/decide-change-status.ts#decideChangeProjectStatus:field-drop:return ok ( { type : 'changed' , event : { type : 'ProjectStatusChanged' , id : project . id , organizationId : project . organizationId , from : project . status , to : command . status , waitingOn , waitingSince , occurredAt : now , } , } ) ;~5 `; rerun: `--only modules/task-management/domain/decisions/decide-change-status.ts:M92`
+  - Add an owner history that reads the property dropped on line 109, so that its absence changes an asserted result, and assert on the result.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+- **not-distinguished**, line 110: ` from: project.status ` → `  `
+  - Key: ` src/modules/task-management/domain/decisions/decide-change-status.ts#decideChangeProjectStatus:field-drop:return ok ( { type : 'changed' , event : { type : 'ProjectStatusChanged' , id : project . id , organizationId : project . organizationId , from : project . status , to : command . status , waitingOn , waitingSince , occurredAt : now , } , } ) ;~6 `; rerun: `--only modules/task-management/domain/decisions/decide-change-status.ts:M93`
+  - Add an owner history that reads the property dropped on line 110, so that its absence changes an asserted result, and assert on the result.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+- **not-distinguished**, line 111: ` to: command.status ` → `  `
+  - Key: ` src/modules/task-management/domain/decisions/decide-change-status.ts#decideChangeProjectStatus:field-drop:return ok ( { type : 'changed' , event : { type : 'ProjectStatusChanged' , id : project . id , organizationId : project . organizationId , from : project . status , to : command . status , waitingOn , waitingSince , occurredAt : now , } , } ) ;~7 `; rerun: `--only modules/task-management/domain/decisions/decide-change-status.ts:M94`
+  - Add an owner history that reads the property dropped on line 111, so that its absence changes an asserted result, and assert on the result.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+- **not-distinguished**, line 112: ` waitingOn ` → `  `
+  - Key: ` src/modules/task-management/domain/decisions/decide-change-status.ts#decideChangeProjectStatus:field-drop:return ok ( { type : 'changed' , event : { type : 'ProjectStatusChanged' , id : project . id , organizationId : project . organizationId , from : project . status , to : command . status , waitingOn , waitingSince , occurredAt : now , } , } ) ;~8 `; rerun: `--only modules/task-management/domain/decisions/decide-change-status.ts:M95`
+  - Add an owner history that reads the property dropped on line 112, so that its absence changes an asserted result, and assert on the result.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+- **not-distinguished**, line 113: ` waitingSince ` → `  `
+  - Key: ` src/modules/task-management/domain/decisions/decide-change-status.ts#decideChangeProjectStatus:field-drop:return ok ( { type : 'changed' , event : { type : 'ProjectStatusChanged' , id : project . id , organizationId : project . organizationId , from : project . status , to : command . status , waitingOn , waitingSince , occurredAt : now , } , } ) ;~9 `; rerun: `--only modules/task-management/domain/decisions/decide-change-status.ts:M96`
+  - Add an owner history that reads the property dropped on line 113, so that its absence changes an asserted result, and assert on the result.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+- **not-distinguished**, line 114: ` occurredAt: now ` → `  `
+  - Key: ` src/modules/task-management/domain/decisions/decide-change-status.ts#decideChangeProjectStatus:field-drop:return ok ( { type : 'changed' , event : { type : 'ProjectStatusChanged' , id : project . id , organizationId : project . organizationId , from : project . status , to : command . status , waitingOn , waitingSince , occurredAt : now , } , } ) ;~10 `; rerun: `--only modules/task-management/domain/decisions/decide-change-status.ts:M97`
+  - Add an owner history that reads the property dropped on line 114, so that its absence changes an asserted result, and assert on the result.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+
+### fn waitingFieldsFor (src/modules/task-management/domain/decisions/decide-change-status.ts)
+
+- **crashed**, line 127: ` ok({ waitingOn: null, waitingSince: null }) ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-change-status.ts#waitingFieldsFor:return-undefined:return ok ( { waitingOn : null , waitingSince : null } ) ; `; rerun: `--only modules/task-management/domain/decisions/decide-change-status.ts:M101`
+  - Production threw `TypeError: Cannot read properties of undefined (reading 'isErr')` in `project-proposal-lifecycle > fixed seed 1: done-with-complete-choice`; record the error as an observation in the driver, and state the law that decides this input's outcome.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+  - Detail: TypeError: Cannot read properties of undefined (reading 'isErr')
+- **crashed**, line 127: ` ok({ waitingOn: null, waitingSince: null }) ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-change-status.ts#waitingFieldsFor:value-undefined:return ok ( { waitingOn : null , waitingSince : null } ) ; `; rerun: `--only modules/task-management/domain/decisions/decide-change-status.ts:M102`
+  - Production threw `TypeError: Cannot read properties of undefined (reading 'isErr')` in `project-proposal-lifecycle > fixed seed 1: done-with-complete-choice`; record the error as an observation in the driver, and state the law that decides this input's outcome.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+  - Detail: TypeError: Cannot read properties of undefined (reading 'isErr')
+- **extra-work**, line 127: ` waitingOn: null ` → `  `
+  - Key: ` src/modules/task-management/domain/decisions/decide-change-status.ts#waitingFieldsFor:field-drop:return ok ( { waitingOn : null , waitingSince : null } ) ; `; rerun: `--only modules/task-management/domain/decisions/decide-change-status.ts:M103`
+  - Declare `work: { ratio: 1.00 }` on the `oracleProperty` that registers `project-proposal-lifecycle > fixed seed 1: generated`, so that its work bound rejects this mutant: there it changed no observation, and its work rose from 2573 to 2582 site evaluations (1.003× the unmodified run's).
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+- **crashed**, line 130: ` command.waitingOn === undefined ` → ` false `
+  - Key: ` src/modules/task-management/domain/decisions/decide-change-status.ts#waitingFieldsFor:if-false:if ( command . waitingOn === undefined ) { if ( project . status === 'waiting' && project . waitingOn ) { return waitingSinceFor ( project , command , project . waitingOn ) ; } return err ( projectWaitingOnRequiredError ( ) ) ; } `; rerun: `--only modules/task-management/domain/decisions/decide-change-status.ts:M106`
+  - Production threw `TypeError: Cannot read properties of undefined (reading 'trim')` in `project-proposal-lifecycle > fixed seed 1: generated`; record the error as an observation in the driver, and state the law that decides this input's outcome.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+  - Detail: TypeError: Cannot read properties of undefined (reading 'trim')
+- **branch-never-taken**, line 131: ` project.status === 'waiting' && project.waitingOn ` → ` false `
+  - Key: ` src/modules/task-management/domain/decisions/decide-change-status.ts#waitingFieldsFor:if-false:if ( project . status === 'waiting' && project . waitingOn ) { return waitingSinceFor ( project , command , project . waitingOn ) ; } `; rerun: `--only modules/task-management/domain/decisions/decide-change-status.ts:M109`
+  - Add an owner history where the condition on line 131 is true, so the branch it guards runs.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+- **not-distinguished**, line 131: ` && ` → ` || `
+  - Key: ` src/modules/task-management/domain/decisions/decide-change-status.ts#waitingFieldsFor:binary-swap:if ( project . status === 'waiting' && project . waitingOn ) { return waitingSinceFor ( project , command , project . waitingOn ) ; } `; rerun: `--only modules/task-management/domain/decisions/decide-change-status.ts:M110`
+  - Add an owner history where one operand of `&&` on line 131 is falsy and the other is truthy, so `&&` and `||` give different results, and assert on the result.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+- **not-observed**, line 131: ` === ` → ` !== `
+  - Key: ` src/modules/task-management/domain/decisions/decide-change-status.ts#waitingFieldsFor:binary-swap:if ( project . status === 'waiting' && project . waitingOn ) { return waitingSinceFor ( project , command , project . waitingOn ) ; }~2 `; rerun: `--only modules/task-management/domain/decisions/decide-change-status.ts:M111`
+  - Observe the value this code changes in `project-proposal-lifecycle > fixed seed 1: generated`, and assert on it. Where the mutated code computes the same result as the original, add a history where it computes something different.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+- **unreached**, line 132: ` waitingSinceFor(project, command, project.waitingOn) ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-change-status.ts#waitingFieldsFor:return-undefined:return waitingSinceFor ( project , command , project . waitingOn ) ; `; rerun: `--only modules/task-management/domain/decisions/decide-change-status.ts:M112`
+  - Add an owner test that runs line 132 and asserts on its result.
+- **unreached**, line 132: ` waitingSinceFor(project, command, project.waitingOn) ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-change-status.ts#waitingFieldsFor:value-undefined:return waitingSinceFor ( project , command , project . waitingOn ) ; `; rerun: `--only modules/task-management/domain/decisions/decide-change-status.ts:M113`
+  - Add an owner test that runs line 132 and asserts on its result.
+- **crashed**, line 134: ` err(projectWaitingOnRequiredError()) ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-change-status.ts#waitingFieldsFor:return-undefined:return err ( projectWaitingOnRequiredError ( ) ) ; `; rerun: `--only modules/task-management/domain/decisions/decide-change-status.ts:M114`
+  - Production threw `TypeError: Cannot read properties of undefined (reading 'isErr')` in `project-proposal-lifecycle > fixed seed 1: generated`; record the error as an observation in the driver, and state the law that decides this input's outcome.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+  - Detail: TypeError: Cannot read properties of undefined (reading 'isErr')
+- **crashed**, line 134: ` err(projectWaitingOnRequiredError()) ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-change-status.ts#waitingFieldsFor:value-undefined:return err ( projectWaitingOnRequiredError ( ) ) ; `; rerun: `--only modules/task-management/domain/decisions/decide-change-status.ts:M115`
+  - Production threw `TypeError: Cannot read properties of undefined (reading 'isErr')` in `project-proposal-lifecycle > fixed seed 1: generated`; record the error as an observation in the driver, and state the law that decides this input's outcome.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+  - Detail: TypeError: Cannot read properties of undefined (reading 'isErr')
+- **branch-never-taken**, line 137: ` command.waitingOn === null ` → ` false `
+  - Key: ` src/modules/task-management/domain/decisions/decide-change-status.ts#waitingFieldsFor:if-false:if ( command . waitingOn === null ) { return err ( projectWaitingOnRequiredError ( ) ) ; } `; rerun: `--only modules/task-management/domain/decisions/decide-change-status.ts:M118`
+  - Add an owner history where the condition on line 137 is true, so the branch it guards runs.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+- **unreached**, line 138: ` err(projectWaitingOnRequiredError()) ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-change-status.ts#waitingFieldsFor:return-undefined:return err ( projectWaitingOnRequiredError ( ) ) ;~2 `; rerun: `--only modules/task-management/domain/decisions/decide-change-status.ts:M120`
+  - Add an owner test that runs line 138 and asserts on its result.
+- **unreached**, line 138: ` err(projectWaitingOnRequiredError()) ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-change-status.ts#waitingFieldsFor:value-undefined:return err ( projectWaitingOnRequiredError ( ) ) ;~3 `; rerun: `--only modules/task-management/domain/decisions/decide-change-status.ts:M121`
+  - Add an owner test that runs line 138 and asserts on its result.
+- **unreached**, line 138: ` projectWaitingOnRequiredError() ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-change-status.ts#waitingFieldsFor:value-undefined:return err ( projectWaitingOnRequiredError ( ) ) ;~4 `; rerun: `--only modules/task-management/domain/decisions/decide-change-status.ts:M122`
+  - Add an owner test that runs line 138 and asserts on its result.
+- **crashed**, line 141: ` parseWaitingOn(command.waitingOn) ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-change-status.ts#waitingFieldsFor:value-undefined:const parsed = parseWaitingOn ( command . waitingOn ) ; `; rerun: `--only modules/task-management/domain/decisions/decide-change-status.ts:M123`
+  - Production threw `TypeError: Cannot read properties of undefined (reading 'isErr')` in `project-proposal-lifecycle > fixed seed 1: generated`; record the error as an observation in the driver, and state the law that decides this input's outcome.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+  - Detail: TypeError: Cannot read properties of undefined (reading 'isErr')
+- **branch-never-taken**, line 142: ` parsed.isErr() ` → ` false `
+  - Key: ` src/modules/task-management/domain/decisions/decide-change-status.ts#waitingFieldsFor:if-false:if ( parsed . isErr ( ) ) { return err ( parsed . error ) ; } `; rerun: `--only modules/task-management/domain/decisions/decide-change-status.ts:M125`
+  - Add an owner history where the condition on line 142 is true, so the branch it guards runs.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+- **not-distinguished**, line 142: ` parsed.isErr() ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-change-status.ts#waitingFieldsFor:value-undefined:if ( parsed . isErr ( ) ) { return err ( parsed . error ) ; } `; rerun: `--only modules/task-management/domain/decisions/decide-change-status.ts:M126`
+  - Add an owner history where the call on line 142 returns a value that changes an asserted result when it is `undefined`, and assert on the result.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+- **unreached**, line 143: ` err(parsed.error) ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-change-status.ts#waitingFieldsFor:return-undefined:return err ( parsed . error ) ; `; rerun: `--only modules/task-management/domain/decisions/decide-change-status.ts:M127`
+  - Add an owner test that runs line 143 and asserts on its result.
+- **unreached**, line 143: ` err(parsed.error) ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-change-status.ts#waitingFieldsFor:value-undefined:return err ( parsed . error ) ; `; rerun: `--only modules/task-management/domain/decisions/decide-change-status.ts:M128`
+  - Add an owner test that runs line 143 and asserts on its result.
+- **crashed**, line 146: ` waitingSinceFor(project, command, parsed.value) ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-change-status.ts#waitingFieldsFor:return-undefined:return waitingSinceFor ( project , command , parsed . value ) ; `; rerun: `--only modules/task-management/domain/decisions/decide-change-status.ts:M129`
+  - Production threw `TypeError: Cannot read properties of undefined (reading 'isErr')` in `project-proposal-lifecycle > fixed seed 1: generated`; record the error as an observation in the driver, and state the law that decides this input's outcome.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+  - Detail: TypeError: Cannot read properties of undefined (reading 'isErr')
+- **crashed**, line 146: ` waitingSinceFor(project, command, parsed.value) ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-change-status.ts#waitingFieldsFor:value-undefined:return waitingSinceFor ( project , command , parsed . value ) ; `; rerun: `--only modules/task-management/domain/decisions/decide-change-status.ts:M130`
+  - Production threw `TypeError: Cannot read properties of undefined (reading 'isErr')` in `project-proposal-lifecycle > fixed seed 1: generated`; record the error as an observation in the driver, and state the law that decides this input's outcome.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+  - Detail: TypeError: Cannot read properties of undefined (reading 'isErr')
+
+### fn waitingSinceFor (src/modules/task-management/domain/decisions/decide-change-status.ts)
+
+- **branch-never-taken**, line 157: ` command.waitingSince === undefined ` → ` true `
+  - Key: ` src/modules/task-management/domain/decisions/decide-change-status.ts#waitingSinceFor:if-true:if ( command . waitingSince === undefined ) { return ok ( { waitingOn , waitingSince : project . status === 'waiting' ? ( project . waitingSince ?? null ) : null , } ) ; } `; rerun: `--only modules/task-management/domain/decisions/decide-change-status.ts:M131`
+  - Add an owner history where the condition on line 157 is false, so the branch it guards runs.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+- **crashed**, line 158: ` ok({ waitingOn, waitingSince: project.status === 'waiting... ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-change-status.ts#waitingSinceFor:return-undefined:return ok ( { waitingOn , waitingSince : project . status === 'waiting' ? ( project . waitingSince ?? null ) : null , } ) ; `; rerun: `--only modules/task-management/domain/decisions/decide-change-status.ts:M134`
+  - Production threw `TypeError: Cannot read properties of undefined (reading 'isErr')` in `project-proposal-lifecycle > fixed seed 1: generated`; record the error as an observation in the driver, and state the law that decides this input's outcome.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+  - Detail: TypeError: Cannot read properties of undefined (reading 'isErr')
+- **crashed**, line 158: ` ok({ waitingOn, waitingSince: project.status === 'waiting... ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-change-status.ts#waitingSinceFor:value-undefined:return ok ( { waitingOn , waitingSince : project . status === 'waiting' ? ( project . waitingSince ?? null ) : null , } ) ; `; rerun: `--only modules/task-management/domain/decisions/decide-change-status.ts:M135`
+  - Production threw `TypeError: Cannot read properties of undefined (reading 'isErr')` in `project-proposal-lifecycle > fixed seed 1: generated`; record the error as an observation in the driver, and state the law that decides this input's outcome.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+  - Detail: TypeError: Cannot read properties of undefined (reading 'isErr')
+- **not-distinguished**, line 159: ` waitingOn ` → `  `
+  - Key: ` src/modules/task-management/domain/decisions/decide-change-status.ts#waitingSinceFor:field-drop:return ok ( { waitingOn , waitingSince : project . status === 'waiting' ? ( project . waitingSince ?? null ) : null , } ) ; `; rerun: `--only modules/task-management/domain/decisions/decide-change-status.ts:M136`
+  - Add an owner history that reads the property dropped on line 159, so that its absence changes an asserted result, and assert on the result.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+- **not-distinguished**, line 160: ` waitingSince: project.status === 'waiting' ? (project.wai... ` → `  `
+  - Key: ` src/modules/task-management/domain/decisions/decide-change-status.ts#waitingSinceFor:field-drop:return ok ( { waitingOn , waitingSince : project . status === 'waiting' ? ( project . waitingSince ?? null ) : null , } ) ;~2 `; rerun: `--only modules/task-management/domain/decisions/decide-change-status.ts:M137`
+  - Add an owner history that reads the property dropped on line 160, so that its absence changes an asserted result, and assert on the result.
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+- **extra-work**, line 160: ` === ` → ` !== `
+  - Key: ` src/modules/task-management/domain/decisions/decide-change-status.ts#waitingSinceFor:binary-swap:return ok ( { waitingOn , waitingSince : project . status === 'waiting' ? ( project . waitingSince ?? null ) : null , } ) ; `; rerun: `--only modules/task-management/domain/decisions/decide-change-status.ts:M138`
+  - Declare `work: { ratio: 1.00 }` on the `oracleProperty` that registers `project-proposal-lifecycle > fixed seed 1: generated`, so that its work bound rejects this mutant: there it changed no observation, and its work rose from 2573 to 2575 site evaluations (1.001× the unmodified run's).
+  - Owners: /agent/repos/yoink/apps/api/src/modules/task-management/domain/decisions/project-proposal-lifecycle.oracle.ts
+- **unreached**, line 160: ` ?? ` → ` && `
+  - Key: ` src/modules/task-management/domain/decisions/decide-change-status.ts#waitingSinceFor:binary-swap:return ok ( { waitingOn , waitingSince : project . status === 'waiting' ? ( project . waitingSince ?? null ) : null , } ) ;~2 `; rerun: `--only modules/task-management/domain/decisions/decide-change-status.ts:M139`
+  - Add an owner test that runs line 160 and asserts on its result.
+- **unreached**, line 164: ` command.waitingSince === null ` → ` true `
+  - Key: ` src/modules/task-management/domain/decisions/decide-change-status.ts#waitingSinceFor:if-true:if ( command . waitingSince === null ) { return ok ( { waitingOn , waitingSince : null } ) ; } `; rerun: `--only modules/task-management/domain/decisions/decide-change-status.ts:M140`
+  - Add an owner test that runs line 164 and asserts on its result.
+- **unreached**, line 164: ` command.waitingSince === null ` → ` false `
+  - Key: ` src/modules/task-management/domain/decisions/decide-change-status.ts#waitingSinceFor:if-false:if ( command . waitingSince === null ) { return ok ( { waitingOn , waitingSince : null } ) ; } `; rerun: `--only modules/task-management/domain/decisions/decide-change-status.ts:M141`
+  - Add an owner test that runs line 164 and asserts on its result.
+- **unreached**, line 164: ` === ` → ` !== `
+  - Key: ` src/modules/task-management/domain/decisions/decide-change-status.ts#waitingSinceFor:binary-swap:if ( command . waitingSince === null ) { return ok ( { waitingOn , waitingSince : null } ) ; } `; rerun: `--only modules/task-management/domain/decisions/decide-change-status.ts:M142`
+  - Add an owner test that runs line 164 and asserts on its result.
+- **unreached**, line 165: ` ok({ waitingOn, waitingSince: null }) ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-change-status.ts#waitingSinceFor:return-undefined:return ok ( { waitingOn , waitingSince : null } ) ; `; rerun: `--only modules/task-management/domain/decisions/decide-change-status.ts:M143`
+  - Add an owner test that runs line 165 and asserts on its result.
+- **unreached**, line 165: ` ok({ waitingOn, waitingSince: null }) ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-change-status.ts#waitingSinceFor:value-undefined:return ok ( { waitingOn , waitingSince : null } ) ; `; rerun: `--only modules/task-management/domain/decisions/decide-change-status.ts:M144`
+  - Add an owner test that runs line 165 and asserts on its result.
+- **unreached**, line 165: ` waitingOn ` → `  `
+  - Key: ` src/modules/task-management/domain/decisions/decide-change-status.ts#waitingSinceFor:field-drop:return ok ( { waitingOn , waitingSince : null } ) ; `; rerun: `--only modules/task-management/domain/decisions/decide-change-status.ts:M145`
+  - Add an owner test that runs line 165 and asserts on its result.
+- **unreached**, line 165: ` waitingSince: null ` → `  `
+  - Key: ` src/modules/task-management/domain/decisions/decide-change-status.ts#waitingSinceFor:field-drop:return ok ( { waitingOn , waitingSince : null } ) ;~2 `; rerun: `--only modules/task-management/domain/decisions/decide-change-status.ts:M146`
+  - Add an owner test that runs line 165 and asserts on its result.
+- **unreached**, line 168: ` parseWaitingSince(command.waitingSince) ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-change-status.ts#waitingSinceFor:value-undefined:const parsed = parseWaitingSince ( command . waitingSince ) ; `; rerun: `--only modules/task-management/domain/decisions/decide-change-status.ts:M147`
+  - Add an owner test that runs line 168 and asserts on its result.
+- **unreached**, line 169: ` parsed.isErr() ` → ` true `
+  - Key: ` src/modules/task-management/domain/decisions/decide-change-status.ts#waitingSinceFor:if-true:if ( parsed . isErr ( ) ) { return err ( parsed . error ) ; } `; rerun: `--only modules/task-management/domain/decisions/decide-change-status.ts:M148`
+  - Add an owner test that runs line 169 and asserts on its result.
+- **unreached**, line 169: ` parsed.isErr() ` → ` false `
+  - Key: ` src/modules/task-management/domain/decisions/decide-change-status.ts#waitingSinceFor:if-false:if ( parsed . isErr ( ) ) { return err ( parsed . error ) ; } `; rerun: `--only modules/task-management/domain/decisions/decide-change-status.ts:M149`
+  - Add an owner test that runs line 169 and asserts on its result.
+- **unreached**, line 169: ` parsed.isErr() ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-change-status.ts#waitingSinceFor:value-undefined:if ( parsed . isErr ( ) ) { return err ( parsed . error ) ; } `; rerun: `--only modules/task-management/domain/decisions/decide-change-status.ts:M150`
+  - Add an owner test that runs line 169 and asserts on its result.
+- **unreached**, line 170: ` err(parsed.error) ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-change-status.ts#waitingSinceFor:return-undefined:return err ( parsed . error ) ; `; rerun: `--only modules/task-management/domain/decisions/decide-change-status.ts:M151`
+  - Add an owner test that runs line 170 and asserts on its result.
+- **unreached**, line 170: ` err(parsed.error) ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-change-status.ts#waitingSinceFor:value-undefined:return err ( parsed . error ) ; `; rerun: `--only modules/task-management/domain/decisions/decide-change-status.ts:M152`
+  - Add an owner test that runs line 170 and asserts on its result.
+- **unreached**, line 173: ` ok({ waitingOn, waitingSince: parsed.value }) ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-change-status.ts#waitingSinceFor:return-undefined:return ok ( { waitingOn , waitingSince : parsed . value } ) ; `; rerun: `--only modules/task-management/domain/decisions/decide-change-status.ts:M153`
+  - Add an owner test that runs line 173 and asserts on its result.
+- **unreached**, line 173: ` ok({ waitingOn, waitingSince: parsed.value }) ` → ` undefined `
+  - Key: ` src/modules/task-management/domain/decisions/decide-change-status.ts#waitingSinceFor:value-undefined:return ok ( { waitingOn , waitingSince : parsed . value } ) ; `; rerun: `--only modules/task-management/domain/decisions/decide-change-status.ts:M154`
+  - Add an owner test that runs line 173 and asserts on its result.
+- **unreached**, line 173: ` waitingOn ` → `  `
+  - Key: ` src/modules/task-management/domain/decisions/decide-change-status.ts#waitingSinceFor:field-drop:return ok ( { waitingOn , waitingSince : parsed . value } ) ; `; rerun: `--only modules/task-management/domain/decisions/decide-change-status.ts:M155`
+  - Add an owner test that runs line 173 and asserts on its result.
+- **unreached**, line 173: ` waitingSince: parsed.value ` → `  `
+  - Key: ` src/modules/task-management/domain/decisions/decide-change-status.ts#waitingSinceFor:field-drop:return ok ( { waitingOn , waitingSince : parsed . value } ) ;~2 `; rerun: `--only modules/task-management/domain/decisions/decide-change-status.ts:M156`
+  - Add an owner test that runs line 173 and asserts on its result.
+
+## First law to reject, by law
+
+Each count credits only the first law that rejected a history: a later law on the same history is not checked. To test a law with no count, add a history that varies the input the law judges, and run the check again.
+
+| Law | Mutants it rejected first |
+|---|---|
+| project-proposal-lifecycle.decides | 104 |

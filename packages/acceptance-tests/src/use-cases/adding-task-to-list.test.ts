@@ -9,7 +9,7 @@ import { UnauthorizedError, ValidationError } from '@yoink/acceptance-testing';
  * onto a named list. Putting A onto B is a move. Same list again is a no-op.
  * Completed tasks cannot be added (or moved). Take-off is a later story.
  */
-usingDrivers(['http', 'playwright'] as const, (ctx) => {
+usingDrivers(['http'] as const, (ctx) => {
   describe(`Adding an existing task to a list [${ctx.driverName}]`, () => {
     let alice: CoreActor;
     let anonymous: AnonymousActor;

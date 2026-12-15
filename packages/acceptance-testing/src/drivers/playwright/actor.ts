@@ -104,6 +104,7 @@ import { proposedGroupExpectation } from './proposed-rail-check.js';
 import {
   OPEN_DIALOG_CONTENT,
   OPEN_SHEET_CONTENT,
+  saveAccessibilityYaml,
   saveWalkthroughPng,
   waitForFinishedPageAnimations,
   waitForSettledOpenDialog,
@@ -4604,6 +4605,22 @@ export const createPlaywrightActor = (
         viewport: walkthroughViewport,
         step: input.step,
         includeToasts: input.includeToasts,
+      });
+    },
+
+    async saveAccessibilitySnapshot(input: {
+      story: string;
+      step: string;
+      root?: string;
+    }): Promise<void> {
+      await waitForFinishedPageAnimations({ page });
+      await saveAccessibilityYaml({
+        page,
+        fromDir: fileURLToPath(new URL('.', import.meta.url)),
+        story: input.story,
+        viewport: walkthroughViewport,
+        step: input.step,
+        root: input.root,
       });
     },
 

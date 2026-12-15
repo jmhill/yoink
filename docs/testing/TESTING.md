@@ -46,8 +46,14 @@ pnpm test:watch
 # Run tests with coverage
 pnpm test:coverage
 
-# Acceptance tests against Docker container
+# Acceptance tests against Docker container (full HTTP + Playwright)
 pnpm e2e:test
+
+# PR-shaped acceptance (HTTP all + Playwright smoke)
+pnpm e2e:test:pr
+
+# Affected unit quality gate (set TURBO_SCM_BASE to a git SHA, e.g. merge-base with main)
+pnpm quality:affected
 
 # Run specific unit test file
 pnpm --filter @yoink/api test src/modules/captures/domain/decisions/decide-create.test.ts
@@ -58,9 +64,143 @@ pnpm --filter @yoink/api test src/modules/captures/domain/decisions/decide-creat
 # turbo drops the flag)
 pnpm --filter @yoink/api test -- -t "pattern"
 
+# Property-based decide tests (fast-check via vitest)
+pnpm --filter @yoink/api exec vitest run \
+  src/modules/task-management/domain/decisions/decide-reorder.property.test.ts \
+  src/access/domain/decide-passkey.property.test.ts \
+  src/access/domain/membership-roles.property.test.ts \
+  src/modules/task-management/domain/decisions/decide-change-status.property.test.ts \
+  src/modules/captures/domain/decisions/decide-snooze.property.test.ts
+
+# Model-based project proposal lifecycle (pure level 1; no Docker)
+pnpm --filter @yoink/api exec vitest run \
+  src/modules/task-management/domain/decisions/project-proposal-lifecycle.model.test.ts
+
 # Run acceptance tests with verbose output
 pnpm --filter @yoink/acceptance-tests test
 ```
+
+---
+
+## Property-based tests on pure decide functions
+
+`apps/api` pins `fast-check` as a dev dependency. Colocated `*.property.test.ts` files check invariants on pure decide helpers (no I/O, no Docker). They run with the normal vitest unit suite.
+
+**What they check**
+
+| File | Properties |
+| --- | --- |
+| `decide-reorder.property.test.ts` | `decideReorderOpenTasks` succeeds only for a permutation of open task ids; success orders are `0..n-1`; dropped, duplicated, or unknown ids are rejected |
+| `decide-passkey.property.test.ts` | `decideDeletePasskeyLast` refuses when there are 0 or 1 credentials; delete sequences never take a user who had passkeys down to zero |
+| `membership-roles.property.test.ts` | `roleAtLeast` is a total order; removing or demoting an unblocked non-owner admin leaves ≥1 admin |
+| `decide-change-status.property.test.ts` | `proposed` / `declined` always reject status changes; a bot never moves a project to `done` or reopens one |
+| `decide-snooze.property.test.ts` | `decideSnoozeCapture` succeeds exactly when the capture is not trashed and `until` is after `now` |
+
+**Checked, not written:** `projectNameIsTaken` compares names with `normalizeEntityName` (`trim().toLowerCase()` via `apps/api/src/kernel/name.ts`). A name-uniqueness property should generate collisions under that normalization (e.g. `" Garden "` vs `"garden"`), not raw string equality. No name property in this slice.
+
+**Show a failure (throwaway only — do not merge)**
+
+On a branch you will discard, remove the duplicate-id check in `decide-reorder.ts` (the `new Set(requested).size !== requested.length` clause). Then run:
+
+```bash
+pnpm --filter @yoink/api exec vitest run \
+  src/modules/task-management/domain/decisions/decide-reorder.property.test.ts
+```
+
+The “rejects a dropped, duplicated, or unknown id” property fails. fast-check shrinks to a tiny counterexample such as open ids `["a","aa"]` with requested `["aa","aa"]` (same length, one open id dropped and another duplicated). Length alone cannot catch that case — only the set-size check does. Restore the check before opening a PR; product behavior must not change.
+
+---
+
+## Model-based test: project proposal lifecycle
+
+Level 1 uses fast-check `fc.commands` + `modelRun` against a plain TypeScript table model (no XState, no Docker). Commands drive `decideCreateProject`, `decideConfirmProposal`, `decideDeclineProposal`, `decideRestoreProposal`, and `decideChangeProjectStatus`. The model tracks statuses `proposed | active | waiting | someday | done | declined` and actors person / bot. Assertions compare accepted vs rejected plus error `type`, not messages.
+
+**What it checks:** bot creates only `proposed`; person creates `active` / `someday` (never `proposed`); confirm / decline / restore are person-only with the status gates in the factory brief; restore fails when the name is held; change-status among working statuses enforces person for done/reopen and `openTasks` when open tasks remain; everything else is rejected.
+
+**Run**
+
+```bash
+pnpm --filter @yoink/api exec vitest run \
+  src/modules/task-management/domain/decisions/project-proposal-lifecycle.model.test.ts
+```
+
+**Show a failure (throwaway only — do not merge)**
+
+On a branch you will discard, let a bot confirm a proposal in `decide-confirm-proposal.ts` by skipping the person check when `project.status === 'proposed'`:
+
+```ts
+const person = requirePerson(command.actor);
+if (person.isErr()) {
+  // DELIBERATE BUG — do not merge
+  if (project.status !== 'proposed') {
+    return err(projectConfirmRequiresPersonError());
+  }
+}
+```
+
+Then run the model test above. It fails and shrinks to a short history such as:
+
+`[Create(bot,Harbor,proposed,open=0),Confirm(bot,#0,active,-)]`
+
+The model rejects the confirm (`PROJECT_CONFIRM_REQUIRES_PERSON`); the buggy decide accepts it. Restore the person check before opening a PR; product behavior must not change. Level 2 (`asyncModelRun` through `usingDrivers(['http'])`) is a stretch and is not in this slice.
+
+---
+
+## Feature map / verify-yoink
+
+Project-local verification skill for agents: `.cursor/skills/verify-yoink/SKILL.md` (Launch, Doctor, Drive, Evidence, Cleanup, Helpers). Behavior map: `.cursor/skills/verify-yoink/features/` (capture, process, lists-and-tasks, projects, review).
+
+**What it checks:** agents can launch the Docker SUT, drive real UI recipes through the Playwright acceptance driver, and record accessibility snapshot + screenshot evidence. The generated index groups DSL methods, use-case files/drivers, PLAN Goal lines, and `docs/pr-artifacts/` folders; it flags Playwright `page.request` shortcuts vs UI paths and lists known gaps.
+
+**Commands**
+
+```bash
+./.cursor/skills/verify-yoink/helpers/launch.sh
+./.cursor/skills/verify-yoink/helpers/doctor.sh
+./.cursor/skills/verify-yoink/helpers/prove-capture.sh   # capture UI proof
+./.cursor/skills/verify-yoink/helpers/cleanup.sh         # evidence under docs/pr-artifacts/ survives
+node tools/feature-map/generate-index.mjs               # regenerate features/_generated-index.json + README index
+```
+
+**Show a failure:** skip the UI path and call only an API shortcut (for example `createCapture` with `sourceUrl` set) while claiming web UI proof — the feature map marks that path unverified; the prove-capture helper requires `pressQuickCaptureShortcut` + `submitFocusedQuickCapture` and both `desktop_inbox_with_note.png` and `desktop_inbox_with_note.aria.yml`.
+
+---
+
+## Acceptance test email uniqueness (feedback-loop lever 5)
+
+Emails are globally unique in the database. Prefer a per-run stamp (`Date.now()` or the HTTP driver's `local+suffix@domain` pattern) whenever a test creates users or owner invites by email. Fixed addresses such as `justin@example.com` make the second run fail on a reused database even when product behavior is fine.
+
+**What `owner-invites.test.ts` checks:** owner assign vs invite, replace/expire/wrong-email/already-used refusals, and matching-email accept — with stamped emails so the suite can rerun without wiping the DB.
+
+**Run (Docker SUT up):**
+
+```bash
+pnpm --filter @yoink/acceptance-tests exec vitest run src/use-cases/owner-invites.test.ts
+```
+
+**Show a failure:** restore `justinEmail = 'justin@example.com'` in the Playwright walkthrough, run the file twice against the same database; the second `createUser` hits the uniqueness constraint. Keep stamped emails on the PR branch.
+
+---
+
+## Acceptance driver selection (feedback-loop lever 1)
+
+Property-style and API acceptance cases default to the HTTP driver. Playwright is for behavior that only shows in the browser, plus a small set of core journeys (PR smoke: health, session, create a capture, invitations).
+
+**First HTTP batch (this slice):** 62 dual-driver cases in 13 use-case files now run on `usingDrivers(['http'])` only. Domain behavior (captures trash/restore/delete/snooze, named lists, list membership/order, project membership) no longer re-runs under Playwright. Separate Playwright blocks in those files stay for UI-only checks. `capturing-notes.test.ts` and `system-health.test.ts` stay dual so PR smoke still exercises create-an-item and health in the browser.
+
+**Dec 14 baseline (factory brief §4):** CI median ~932s; Playwright acceptance ~770s (~457 cases); HTTP ~69s (306). One Dec 14 trunk sample ([run 49400564936](https://github.com/jmhill/yoink/actions/runs/49400564936)): “Run E2E tests” ≈800s. After this batch, static counts are still ~306 HTTP and ~392 Playwright cases (~65 fewer Playwright runs). This environment has no Docker daemon, so full acceptance was not remeasured here — compare the next trunk / full E2E “Run E2E tests” step to those numbers.
+
+**Commands**
+
+```bash
+# Full acceptance (HTTP + remaining Playwright)
+pnpm e2e:test
+
+# Count how many use-case blocks still request both drivers
+rg -n "usingDrivers\(\['http', 'playwright'\]" packages/acceptance-tests/src/use-cases
+```
+
+**Show a failure:** change one of the moved files back to `usingDrivers(['http', 'playwright'])` and run that file with `YOINK_ACCEPTANCE_DRIVERS=playwright`; the case runs in the browser again (and slows the suite) without changing product behavior.
 
 ---
 
@@ -208,45 +348,38 @@ type Health = {
 
 ### Driver Capabilities
 
-Tests declare which drivers they support:
+Tests declare which drivers they support via `usingDrivers`. Default to HTTP; add Playwright only for browser-only behavior or a few core journeys.
 
 ```typescript
-// Runs on both HTTP and Playwright
-describeFeature('Capturing notes', ['http', 'playwright'], ({ it, createActor }) => {
+// Default: domain / API behavior on HTTP
+usingDrivers(['http'] as const, (ctx) => {
   it('can create a new capture', async () => {
-    const alice = await createActor('alice@example.com');
+    const alice = await ctx.createActor('alice@example.com');
     const capture = await alice.createCapture({ content: 'Buy milk' });
     expect(capture.content).toBe('Buy milk');
   });
 });
 
-// HTTP only (API-specific features)
-describeFeature('Capturing notes - API features', ['http'], ({ it, createActor }) => {
-  it('includes user and org info in response', async () => {
-    // Only makes sense for API, not UI
-  });
+// Core journey kept on both (e.g. PR smoke create-an-item / health)
+usingDrivers(['http', 'playwright'] as const, (ctx) => {
+  it('reports healthy', async () => { ... });
 });
 
-// Playwright only (UI-specific tests)
-describeFeature('Session management', ['playwright'], ({ it, createActor }) => {
-  it('can logout via settings page', async () => {
-    // Only available in browser
-  });
+// Browser-only behavior
+usingDrivers(['playwright'] as const, (ctx) => {
+  it('can logout via settings page', async () => { ... });
 });
 ```
 
 ### Multi-Driver Execution
 
-A single vitest run executes each test against all applicable drivers:
+A single vitest run executes each test against all applicable drivers (filtered by `YOINK_ACCEPTANCE_DRIVERS` when set):
 
 - Test names include driver suffix: `can create capture [http]`, `can create capture [playwright]`
 - Custom reporter outputs unified markdown table showing pass/fail/N/A per driver
 - CI displays report in GitHub Actions step summary
-
-**Current test counts:**
-- HTTP driver: ~150 tests
-- Playwright driver: ~50 tests
-- Total: 199 tests (as of Phase 8.11)
+- PR CI: all HTTP acceptance, then Playwright smoke (`vitest.smoke.config.ts`)
+- Trunk CI: full HTTP + Playwright suite
 
 ### Writing Acceptance Tests
 

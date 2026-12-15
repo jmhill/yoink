@@ -10,10 +10,13 @@
     "typecheck": "turbo run typecheck",
     "lint": "turbo run lint",
     "quality": "turbo run lint && turbo run build typecheck test --filter=!@yoink/acceptance-tests",
+    "quality:affected": "turbo run lint --affected && turbo run build typecheck test --affected --filter=!@yoink/acceptance-tests",
     "e2e:test": "./scripts/e2e-test.sh",
+    "e2e:test:pr": "E2E_MODE=pr ./scripts/e2e-test.sh",
     "dev": "turbo run dev",
     "prepare": "husky"
   },
+
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@typescript-eslint/eslint-plugin": "^8.56.0",

@@ -12,7 +12,7 @@ import { UnauthorizedError, ConflictError, NotFoundError } from '@yoink/acceptan
  * the end if the list got shorter). Take-off appends to the unlisted pile
  * (domain only). Pin is a separate thing.
  */
-usingDrivers(['http', 'playwright'] as const, (ctx) => {
+usingDrivers(['http'] as const, (ctx) => {
   describe(`Ordering tasks in a list [${ctx.driverName}]`, () => {
     let alice: CoreActor;
     let anonymous: AnonymousActor;

@@ -2185,6 +2185,17 @@ export type BrowserActorOperations = {
     keepPointer?: boolean;
   }): Promise<void>;
 
+  /**
+   * Save a Playwright accessibility-tree snapshot (YAML) next to walkthrough
+   * PNGs under `docs/pr-artifacts/<story>/`. Used by the verify-yoink skill.
+   */
+  saveAccessibilitySnapshot(input: {
+    story: string;
+    step: string;
+    /** CSS selector for the root; defaults to the document body. */
+    root?: string;
+  }): Promise<void>;
+
   openJoin(code: string): Promise<void>;
   clickJoin(): Promise<void>;
   shouldSeeInvitationError(message: string): Promise<void>;

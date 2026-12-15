@@ -13,6 +13,10 @@ log_pid=""
 TEST_BASE_URL="http://localhost:3333"
 TEST_ADMIN_PASSWORD="test-admin-password"
 
+# E2E_MODE=full (default, trunk/local) → every HTTP + Playwright acceptance test.
+# E2E_MODE=pr → all HTTP acceptance tests + the small Playwright smoke set.
+E2E_MODE="${E2E_MODE:-full}"
+
 cleanup() {
     if [ -n "$log_pid" ]; then
         kill "$log_pid" 2>/dev/null || true
@@ -80,10 +84,26 @@ for i in $(seq 1 $MAX_RETRIES); do
     sleep $RETRY_INTERVAL
 done
 
-echo "==> Running acceptance tests (HTTP + Playwright drivers)..."
-TEST_BASE_URL="$TEST_BASE_URL" \
-TEST_ADMIN_PASSWORD="$TEST_ADMIN_PASSWORD" \
-YOINK_API_LOG="$API_LOG" \
-pnpm turbo run test --filter=@yoink/acceptance-tests
+export TEST_BASE_URL TEST_ADMIN_PASSWORD
+export YOINK_API_LOG="$API_LOG"
+
+case "$E2E_MODE" in
+  pr)
+    echo "==> PR mode: HTTP acceptance (all) + Playwright smoke"
+    YOINK_ACCEPTANCE_DRIVERS=http \
+      pnpm turbo run test --filter=@yoink/acceptance-tests
+    YOINK_ACCEPTANCE_DRIVERS=playwright \
+      pnpm --filter @yoink/acceptance-tests test:smoke
+    ;;
+  full)
+    echo "==> Full mode: HTTP + Playwright acceptance (all)"
+    unset YOINK_ACCEPTANCE_DRIVERS
+    pnpm turbo run test --filter=@yoink/acceptance-tests
+    ;;
+  *)
+    echo "Unknown E2E_MODE='$E2E_MODE' (expected pr or full)" >&2
+    exit 1
+    ;;
+esac
 
 echo "==> E2E tests complete!"

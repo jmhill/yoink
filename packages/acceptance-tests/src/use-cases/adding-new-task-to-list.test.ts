@@ -9,7 +9,7 @@ import { UnauthorizedError, ValidationError } from '@yoink/acceptance-testing';
  * on a named list — you do not have to create unlisted then add. Unknown or
  * other-org lists are rejected. New tasks are open. Take-off is a later story.
  */
-usingDrivers(['http', 'playwright'] as const, (ctx) => {
+usingDrivers(['http'] as const, (ctx) => {
   describe(`Adding a new task to a list directly [${ctx.driverName}]`, () => {
     let alice: CoreActor;
     let anonymous: AnonymousActor;

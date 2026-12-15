@@ -1,0 +1,2494 @@
+{
+  "generatedAt": "2026-12-15T08:36:55.926Z",
+  "counts": {
+    "dslActions": 315,
+    "dslChecks": 292,
+    "useCases": 103,
+    "apiShortcuts": 45,
+    "mixedUiAndApi": 5,
+    "planGoals": 39,
+    "prArtifactDirs": 28
+  },
+  "actionFlags": {
+    "acceptInvitation": "ui-or-shared",
+    "action": "ui-or-shared",
+    "addNoteOnProject": "ui-or-shared",
+    "addNotebookPageWithEnter": "ui-or-shared",
+    "addTaskOnCurrentView": "ui-or-shared",
+    "applyImportOnPreview": "ui-or-shared",
+    "applyProjectImport": "api-shortcut-in-playwright",
+    "authorization": "ui-or-shared",
+    "awaitLiveInboxCaptures": "ui-or-shared",
+    "awaitLiveNamedLists": "ui-or-shared",
+    "awaitLiveNowNextActions": "ui-or-shared",
+    "awaitLiveOpenListTasks": "ui-or-shared",
+    "backdateReviewProject": "api-shortcut-in-playwright",
+    "beginNamedListRenameFromRail": "ui-or-shared",
+    "body": "ui-or-shared",
+    "callTokenRoute": "ui-or-shared",
+    "cancelNamedListRenameFromRail": "ui-or-shared",
+    "cancelOpenNote": "ui-or-shared",
+    "cancelProcessProjectSheet": "ui-or-shared",
+    "cancelPromoteSheet": "ui-or-shared",
+    "changeMemberRole": "api-shortcut-in-playwright",
+    "changeProjectStatus": "api-shortcut-in-playwright",
+    "changeReviewStatusToWaiting": "ui-or-shared",
+    "chooseOpenRoleAction": "ui-or-shared",
+    "clearTaskProjectFromEdit": "ui-or-shared",
+    "clickJoin": "ui-or-shared",
+    "clickLoadMore": "ui-or-shared",
+    "clickProjectHistoryMore": "ui-or-shared",
+    "closeMobileTasksRail": "ui-or-shared",
+    "closeTaskEdit": "ui-or-shared",
+    "completeNextActionFromPage": "ui-or-shared",
+    "completeOpenTaskBySwipe": "ui-or-shared",
+    "completeOpenTaskFromRow": "ui-or-shared",
+    "completeOpenTaskFromRowAgainstStalePilePoll": "ui-or-shared",
+    "completeTask": "api-shortcut-in-playwright",
+    "confirmDoneComplete": "ui-or-shared",
+    "confirmDoneRemove": "ui-or-shared",
+    "confirmHandover": "ui-or-shared",
+    "confirmIssueNewToken": "ui-or-shared",
+    "confirmMakeMember": "ui-or-shared",
+    "confirmProcessProject": "ui-or-shared",
+    "confirmProcessProposal": "ui-or-shared",
+    "confirmProjectProposal": "api-shortcut-in-playwright",
+    "confirmPromoteOnList": "ui-or-shared",
+    "confirmPromoteOnListAndProject": "ui-or-shared",
+    "confirmPromoteOnProject": "ui-or-shared",
+    "confirmPromoteUnlisted": "ui-or-shared",
+    "confirmRemoveMember": "ui-or-shared",
+    "continue": "ui-or-shared",
+    "countLiveDataGetsDuring": "ui-or-shared",
+    "createCapture": "mixed-ui-and-api-shortcut",
+    "createInvitation": "api-shortcut-in-playwright",
+    "createNamedList": "mixed-ui-and-api-shortcut",
+    "createNamedListFromAll": "ui-or-shared",
+    "createNamedListFromRail": "ui-or-shared",
+    "createNextActionFromPicker": "ui-or-shared",
+    "createNote": "api-shortcut-in-playwright",
+    "createProject": "api-shortcut-in-playwright",
+    "createProjectFromRail": "ui-or-shared",
+    "createProjectFromReview": "ui-or-shared",
+    "createTask": "ui-or-shared",
+    "createToken": "api-shortcut-in-playwright",
+    "declineProjectProposal": "api-shortcut-in-playwright",
+    "deleteCapture": "ui-or-shared",
+    "deleteNamedList": "ui-or-shared",
+    "deleteNamedListFromAll": "ui-or-shared",
+    "deleteNamedListFromRail": "ui-or-shared",
+    "deleteNote": "api-shortcut-in-playwright",
+    "deleteOpenNote": "ui-or-shared",
+    "deleteOpenTaskFromRow": "ui-or-shared",
+    "deletePasskey": "unsupported-in-playwright",
+    "deleteTask": "api-shortcut-in-playwright",
+    "deleteTaskFromEdit": "ui-or-shared",
+    "discardImportOnPreview": "ui-or-shared",
+    "discardNoteChanges": "ui-or-shared",
+    "discardProjectImport": "api-shortcut-in-playwright",
+    "dismissNextActionPicker": "ui-or-shared",
+    "dismissOpenSelect": "ui-or-shared",
+    "dismissProjectEditDialog": "ui-or-shared",
+    "dragOpenTaskOnto": "ui-or-shared",
+    "dragOpenTaskOntoByTouch": "ui-or-shared",
+    "editOpenNote": "ui-or-shared",
+    "editProjectName": "ui-or-shared",
+    "editProjectObjective": "ui-or-shared",
+    "emptyTrash": "ui-or-shared",
+    "emulateCpuThrottle": "ui-or-shared",
+    "enterReorderMode": "ui-or-shared",
+    "exitReorderMode": "ui-or-shared",
+    "expandAllProjects": "ui-or-shared",
+    "expandImportPreviewProject": "ui-or-shared",
+    "expandProjectFinished": "ui-or-shared",
+    "expandProjectHistory": "ui-or-shared",
+    "fail": "ui-or-shared",
+    "failBackgroundLiveQueries": "ui-or-shared",
+    "fillConfirmProposal": "ui-or-shared",
+    "fillProcessProject": "ui-or-shared",
+    "finishTaskAt": "api-shortcut-in-playwright",
+    "focusAddTaskField": "ui-or-shared",
+    "focusCreateTaskTitle": "ui-or-shared",
+    "focusTaskEditTitle": "ui-or-shared",
+    "followHandoverLink": "ui-or-shared",
+    "frameInvitationsCard": "ui-or-shared",
+    "frameMemberRow": "ui-or-shared",
+    "frameOpenOverlay": "ui-or-shared",
+    "frameOwnerCannotBeRemoved": "ui-or-shared",
+    "frameOwnershipCard": "ui-or-shared",
+    "getCapture": "ui-or-shared",
+    "getNote": "api-shortcut-in-playwright",
+    "getProject": "api-shortcut-in-playwright",
+    "getProjectImport": "api-shortcut-in-playwright",
+    "getSessionInfo": "api-shortcut-in-playwright",
+    "getTask": "api-shortcut-in-playwright",
+    "goOffline": "ui-or-shared",
+    "goOnline": "ui-or-shared",
+    "goToAllProjects": "ui-or-shared",
+    "goToImportPreview": "ui-or-shared",
+    "goToLists": "ui-or-shared",
+    "goToNextDoneWeek": "ui-or-shared",
+    "goToPreviousDoneWeek": "ui-or-shared",
+    "goToProject": "ui-or-shared",
+    "goToSettings": "ui-or-shared",
+    "hideApp": "ui-or-shared",
+    "highlightImportDiscard": "ui-or-shared",
+    "holdWorkListReads": "ui-or-shared",
+    "importNoteFromObsidian": "api-shortcut-in-playwright",
+    "issueNewTokenForAgentFromMembers": "ui-or-shared",
+    "keepEditingNote": "ui-or-shared",
+    "leaveOrganization": "api-shortcut-in-playwright",
+    "leaveOrganizationFromSettings": "ui-or-shared",
+    "listCaptures": "ui-or-shared",
+    "listDone": "ui-or-shared",
+    "listFinishedTasksOnProject": "api-shortcut-in-playwright",
+    "listMembers": "api-shortcut-in-playwright",
+    "listNamedLists": "ui-or-shared",
+    "listNotes": "api-shortcut-in-playwright",
+    "listNotesChanged": "api-shortcut-in-playwright",
+    "listNowDue": "ui-or-shared",
+    "listNowNextActions": "ui-or-shared",
+    "listOpenTasksOnList": "ui-or-shared",
+    "listOpenTasksOnProject": "api-shortcut-in-playwright",
+    "listPasskeys": "unsupported-in-playwright",
+    "listPendingInvitations": "api-shortcut-in-playwright",
+    "listPendingProjectImports": "api-shortcut-in-playwright",
+    "listProjectHistory": "api-shortcut-in-playwright",
+    "listProjects": "ui-or-shared",
+    "listReview": "ui-or-shared",
+    "listSnoozedCaptures": "ui-or-shared",
+    "listTaskHistory": "api-shortcut-in-playwright",
+    "listTasks": "unsupported-in-playwright",
+    "listTokens": "api-shortcut-in-playwright",
+    "listTrashedCaptures": "ui-or-shared",
+    "listUnlistedOpenTasks": "ui-or-shared",
+    "listWorkLists": "api-shortcut-in-playwright",
+    "loadAllProjectHistory": "ui-or-shared",
+    "logout": "ui-or-shared",
+    "makeAdmin": "ui-or-shared",
+    "mintAgent": "api-shortcut-in-playwright",
+    "moveOpenTask": "ui-or-shared",
+    "openAllNamedPile": "ui-or-shared",
+    "openAllOverview": "ui-or-shared",
+    "openAllProjectsBackLink": "ui-or-shared",
+    "openAllUnlistedPile": "ui-or-shared",
+    "openBackToWork": "ui-or-shared",
+    "openCaptureContentLink": "ui-or-shared",
+    "openCreateTaskProjectPicker": "ui-or-shared",
+    "openDone": "ui-or-shared",
+    "openDoneSetNextAction": "ui-or-shared",
+    "openEditTaskProjectPicker": "ui-or-shared",
+    "openHandOverOwnership": "ui-or-shared",
+    "openInboxPaneTab": "ui-or-shared",
+    "openIssueNewToken": "ui-or-shared",
+    "openJoin": "ui-or-shared",
+    "openListsUrl": "ui-or-shared",
+    "openMakeMember": "ui-or-shared",
+    "openMineOverview": "ui-or-shared",
+    "openMobileBottomTab": "ui-or-shared",
+    "openMobileTasksRail": "ui-or-shared",
+    "openNamedList": "ui-or-shared",
+    "openNamedListUrl": "ui-or-shared",
+    "openNextActionPicker": "ui-or-shared",
+    "openNoteOnProject": "ui-or-shared",
+    "openNowListsSheet": "ui-or-shared",
+    "openOldAllUrl": "ui-or-shared",
+    "openOldMinePileUrl": "ui-or-shared",
+    "openOrganizationSettings": "ui-or-shared",
+    "openProcess": "ui-or-shared",
+    "openProcessMakeTask": "ui-or-shared",
+    "openProcessProjectSheet": "ui-or-shared",
+    "openProcessProposalConfirm": "ui-or-shared",
+    "openProcessProposalEdit": "ui-or-shared",
+    "openProcessSnoozeMenu": "ui-or-shared",
+    "openProjectEditDialog": "ui-or-shared",
+    "openProjectFromIndex": "ui-or-shared",
+    "openProjectStatusSelect": "ui-or-shared",
+    "openPromoteProjectPicker": "ui-or-shared",
+    "openPromoteSheet": "ui-or-shared",
+    "openProposedGroup": "ui-or-shared",
+    "openRailCapture": "ui-or-shared",
+    "openRailNamedList": "ui-or-shared",
+    "openRailProcess": "ui-or-shared",
+    "openRailProject": "ui-or-shared",
+    "openRailReview": "ui-or-shared",
+    "openRailSmartView": "ui-or-shared",
+    "openRailUnlisted": "ui-or-shared",
+    "openRailWork": "ui-or-shared",
+    "openRemoveMember": "ui-or-shared",
+    "openReview": "ui-or-shared",
+    "openReviewChangeStatus": "ui-or-shared",
+    "openReviewProposal": "ui-or-shared",
+    "openReviewProposalConfirm": "ui-or-shared",
+    "openReviewSetNextAction": "ui-or-shared",
+    "openRoleAction": "ui-or-shared",
+    "openSomedayGroup": "ui-or-shared",
+    "openTaskEditFromRow": "ui-or-shared",
+    "openToday": "ui-or-shared",
+    "openUnlistedListUrl": "ui-or-shared",
+    "openUnlistedPile": "ui-or-shared",
+    "openUpcoming": "ui-or-shared",
+    "openWork": "ui-or-shared",
+    "pageClickDoneOption": "ui-or-shared",
+    "pageClickWaitingOption": "ui-or-shared",
+    "pickHandoverCandidate": "ui-or-shared",
+    "pickNextActionFromPicker": "ui-or-shared",
+    "pickNowList": "ui-or-shared",
+    "pickOrganizationFromHeader": "ui-or-shared",
+    "pickProcessSnooze": "ui-or-shared",
+    "pickWhatsNextTask": "ui-or-shared",
+    "pinTask": "unsupported-in-playwright",
+    "pressEnterOnCreateTaskTitle": "ui-or-shared",
+    "pressImportDiscardAndHold": "ui-or-shared",
+    "pressProcessDeleteAfterTrashError": "ui-or-shared",
+    "pressProcessDeleteTwiceInOneTurn": "ui-or-shared",
+    "pressProcessDeleteWhileTrashHeld": "ui-or-shared",
+    "pressProcessKey": "ui-or-shared",
+    "pressQuickCaptureShortcut": "ui-or-shared",
+    "processCaptureToProject": "unsupported-in-playwright",
+    "processCaptureToTask": "unsupported-in-playwright",
+    "refreshOpenList": "ui-or-shared",
+    "registerPasskey": "unsupported-in-playwright",
+    "reissueAgentToken": "api-shortcut-in-playwright",
+    "releaseHeldImportDiscard": "ui-or-shared",
+    "removeMember": "ui-or-shared",
+    "renameNamedList": "mixed-ui-and-api-shortcut",
+    "renameNamedListFromRail": "ui-or-shared",
+    "reopenFinishedTask": "ui-or-shared",
+    "reorderOpenTasksOnList": "ui-or-shared",
+    "reorderUnlistedOpenTasks": "ui-or-shared",
+    "replaceCreateTaskTitle": "ui-or-shared",
+    "requiresConfiguration": "ui-or-shared",
+    "restoreBackgroundLiveQueries": "ui-or-shared",
+    "restoreCapture": "ui-or-shared",
+    "restoreProjectProposal": "api-shortcut-in-playwright",
+    "revealMembersSection": "ui-or-shared",
+    "reviewPendingImport": "ui-or-shared",
+    "revokeInvitation": "api-shortcut-in-playwright",
+    "revokeToken": "api-shortcut-in-playwright",
+    "routeTaskCreates": "ui-or-shared",
+    "saveAccessibilitySnapshot": "ui-or-shared",
+    "saveOpenNote": "ui-or-shared",
+    "saveOpenNoteAsCopy": "ui-or-shared",
+    "saveOpenTaskEdit": "ui-or-shared",
+    "saveWalkthroughScreenshot": "ui-or-shared",
+    "scrollDesktopRailSoLabelIsVisible": "ui-or-shared",
+    "scrollDoneIntoView": "ui-or-shared",
+    "scrollImportActionsIntoView": "ui-or-shared",
+    "scrollImportPreviewProject": "ui-or-shared",
+    "scrollNowDueClearOfTabBar": "ui-or-shared",
+    "scrollProjectHeadingIntoView": "ui-or-shared",
+    "scrollProjectHistoryIntoView": "ui-or-shared",
+    "scrollReviewWaitingIntoView": "ui-or-shared",
+    "scrollTaskListWithoutCompleting": "ui-or-shared",
+    "seeNewerNoteVersion": "ui-or-shared",
+    "setDoneNextAction": "ui-or-shared",
+    "setNextAction": "api-shortcut-in-playwright",
+    "setProjectStatusFromPage": "ui-or-shared",
+    "setProjectWaitingFromPage": "ui-or-shared",
+    "setReviewNextAction": "ui-or-shared",
+    "shareContent": "ui-or-shared",
+    "showApp": "ui-or-shared",
+    "skipWhatsNext": "ui-or-shared",
+    "snoozeCapture": "ui-or-shared",
+    "snoozeCaptureOnCurrentPane": "ui-or-shared",
+    "stageProjectImport": "api-shortcut-in-playwright",
+    "startEditingOpenNote": "ui-or-shared",
+    "statusCode": "ui-or-shared",
+    "submitFocusedQuickCapture": "ui-or-shared",
+    "surface": "ui-or-shared",
+    "switchOrganization": "api-shortcut-in-playwright",
+    "title": "ui-or-shared",
+    "toggleNotePreview": "ui-or-shared",
+    "toggleNowMine": "ui-or-shared",
+    "trashCapture": "ui-or-shared",
+    "trashCaptureBySwipe": "ui-or-shared",
+    "trashCaptureOnCurrentPane": "ui-or-shared",
+    "trashProcessCurrent": "ui-or-shared",
+    "tryLeaveOrganizationFromSettings": "ui-or-shared",
+    "turnDownProcessProposal": "ui-or-shared",
+    "turnDownReviewProposal": "ui-or-shared",
+    "typeCreateTaskTitle": "ui-or-shared",
+    "typeIntoFocusedField": "ui-or-shared",
+    "typeNotebookPageAndKeepFocus": "ui-or-shared",
+    "uncompleteTask": "api-shortcut-in-playwright",
+    "uncompleteTaskFromRow": "ui-or-shared",
+    "undoFromToast": "ui-or-shared",
+    "undoReviewNextActionFromToast": "ui-or-shared",
+    "unpinTask": "unsupported-in-playwright",
+    "unsnoozeCapture": "ui-or-shared",
+    "updateCapture": "ui-or-shared",
+    "updateNote": "api-shortcut-in-playwright",
+    "updateProject": "api-shortcut-in-playwright",
+    "updateTask": "mixed-ui-and-api-shortcut",
+    "useAppearance": "ui-or-shared",
+    "useDesktopViewport": "ui-or-shared",
+    "useMobileViewport": "ui-or-shared",
+    "useShortLiveQueryInterval": "ui-or-shared"
+  },
+  "apiShortcuts": [
+    "applyProjectImport",
+    "backdateReviewProject",
+    "changeMemberRole",
+    "changeProjectStatus",
+    "completeTask",
+    "confirmProjectProposal",
+    "createInvitation",
+    "createNote",
+    "createProject",
+    "createToken",
+    "declineProjectProposal",
+    "deleteNote",
+    "deleteTask",
+    "discardProjectImport",
+    "expectInvalidProjectHistoryCursor",
+    "finishTaskAt",
+    "getNote",
+    "getProject",
+    "getProjectImport",
+    "getSessionInfo",
+    "getTask",
+    "importNoteFromObsidian",
+    "leaveOrganization",
+    "listFinishedTasksOnProject",
+    "listMembers",
+    "listNotes",
+    "listNotesChanged",
+    "listOpenTasksOnProject",
+    "listPendingInvitations",
+    "listPendingProjectImports",
+    "listProjectHistory",
+    "listTaskHistory",
+    "listTokens",
+    "listWorkLists",
+    "mintAgent",
+    "reissueAgentToken",
+    "restoreProjectProposal",
+    "revokeInvitation",
+    "revokeToken",
+    "setNextAction",
+    "stageProjectImport",
+    "switchOrganization",
+    "uncompleteTask",
+    "updateNote",
+    "updateProject"
+  ],
+  "mixedUiAndApi": [
+    "createCapture",
+    "createNamedList",
+    "renameNamedList",
+    "shouldKeepTasksListsOnWebEdge",
+    "updateTask"
+  ],
+  "unsupportedInPlaywright": [
+    "deletePasskey",
+    "listPasskeys",
+    "listTasks",
+    "pinTask",
+    "processCaptureToProject",
+    "processCaptureToTask",
+    "registerPasskey",
+    "unpinTask"
+  ],
+  "useCasesByFeature": {
+    "lists-and-tasks": [
+      {
+        "file": "adding-new-task-to-list.test.ts",
+        "slug": "adding-new-task-to-list",
+        "drivers": [
+          "http",
+          "playwright"
+        ],
+        "describes": [
+          "Adding a new task to a list directly [${ctx.driverName}]",
+          "Adding a new task to a list directly — API [${ctx.driverName}]",
+          "Adding a new task to a list directly on the board [${ctx.driverName}]"
+        ]
+      },
+      {
+        "file": "adding-task-to-list.test.ts",
+        "slug": "adding-task-to-list",
+        "drivers": [
+          "http",
+          "playwright"
+        ],
+        "describes": [
+          "Adding an existing task to a list [${ctx.driverName}]",
+          "Adding an existing task to a list — API [${ctx.driverName}]",
+          "Adding an existing task to a list on the board [${ctx.driverName}]"
+        ]
+      },
+      {
+        "file": "all-has-two-modes.test.ts",
+        "slug": "all-has-two-modes",
+        "drivers": [
+          "playwright"
+        ],
+        "describes": [
+          "All has two modes [${ctx.driverName}]"
+        ]
+      },
+      {
+        "file": "creating-named-list-from-all.test.ts",
+        "slug": "creating-named-list-from-all",
+        "drivers": [
+          "playwright"
+        ],
+        "describes": [
+          "Creating a named list from All [${ctx.driverName}]"
+        ]
+      },
+      {
+        "file": "creating-named-lists.test.ts",
+        "slug": "creating-named-lists",
+        "drivers": [
+          "http",
+          "playwright"
+        ],
+        "describes": [
+          "Creating named lists [${ctx.driverName}]",
+          "Creating named lists — API [${ctx.driverName}]",
+          "Creating named lists on the board [${ctx.driverName}]"
+        ]
+      },
+      {
+        "file": "deleting-named-list-from-all.test.ts",
+        "slug": "deleting-named-list-from-all",
+        "drivers": [
+          "playwright"
+        ],
+        "describes": [
+          "Deleting a named list from All [${ctx.driverName}]"
+        ]
+      },
+      {
+        "file": "deleting-named-list-from-rail.test.ts",
+        "slug": "deleting-named-list-from-rail",
+        "drivers": [
+          "playwright",
+          "http"
+        ],
+        "describes": [
+          "Deleting a named list from the rail [${ctx.driverName}]",
+          "Deleting a named list from the rail — HTTP stubs [${ctx.driverName}]"
+        ]
+      },
+      {
+        "file": "deleting-named-lists.test.ts",
+        "slug": "deleting-named-lists",
+        "drivers": [
+          "http",
+          "playwright"
+        ],
+        "describes": [
+          "Deleting named lists [${ctx.driverName}]",
+          "Deleting named lists — API [${ctx.driverName}]",
+          "Deleting named lists on the board [${ctx.driverName}]"
+        ]
+      },
+      {
+        "file": "desktop-sidebar-alignment.test.ts",
+        "slug": "desktop-sidebar-alignment",
+        "drivers": [
+          "playwright",
+          "http"
+        ],
+        "describes": [
+          "Desktop sidebar alignment [${ctx.driverName}]",
+          "Desktop sidebar alignment — HTTP stubs [${ctx.driverName}]"
+        ]
+      },
+      {
+        "file": "desktop-sidebar-sections.test.ts",
+        "slug": "desktop-sidebar-sections",
+        "drivers": [
+          "playwright",
+          "http"
+        ],
+        "describes": [
+          "Desktop sidebar sections [${ctx.driverName}]",
+          "Desktop sidebar sections — HTTP stubs [${ctx.driverName}]"
+        ]
+      },
+      {
+        "file": "drag-to-reorder-one-pile.test.ts",
+        "slug": "drag-to-reorder-one-pile",
+        "drivers": [
+          "playwright",
+          "http"
+        ],
+        "describes": [
+          "One-pile drag to reorder [${ctx.driverName}]",
+          "One-pile drag to reorder — HTTP stubs [${ctx.driverName}]"
+        ]
+      },
+      {
+        "file": "four-tabs-on-phone.test.ts",
+        "slug": "four-tabs-on-phone",
+        "drivers": [
+          "playwright",
+          "http"
+        ],
+        "describes": [
+          "Four tabs on phone [${ctx.driverName}]",
+          "Four tabs on phone — HTTP stubs [${ctx.driverName}]"
+        ]
+      },
+      {
+        "file": "inbox-mode-rail-separation.test.ts",
+        "slug": "inbox-mode-rail-separation",
+        "drivers": [
+          "playwright",
+          "http"
+        ],
+        "describes": [
+          "Inbox mode rail separation [${ctx.driverName}]",
+          "Inbox mode rail separation — HTTP stubs [${ctx.driverName}]"
+        ]
+      },
+      {
+        "file": "list-add-keeps-focus.test.ts",
+        "slug": "list-add-keeps-focus",
+        "drivers": [
+          "playwright"
+        ],
+        "describes": [
+          "List add field keeps focus on ${viewport} [${ctx.driverName}]"
+        ]
+      },
+      {
+        "file": "list-is-the-pile-on-add-task.test.ts",
+        "slug": "list-is-the-pile-on-add-task",
+        "drivers": [
+          "playwright",
+          "http"
+        ],
+        "describes": [
+          "List is the pile on add-task [${ctx.driverName}]",
+          "List is the pile on add-task — HTTP stubs [${ctx.driverName}]"
+        ]
+      },
+      {
+        "file": "listing-complete-piles.test.ts",
+        "slug": "listing-complete-piles",
+        "drivers": [
+          "http",
+          "playwright"
+        ],
+        "describes": [
+          "Listing complete piles [${ctx.driverName}]",
+          "Listing complete piles [${ctx.driverName}]"
+        ]
+      },
+      {
+        "file": "lists-nav-dies.test.ts",
+        "slug": "lists-nav-dies",
+        "drivers": [
+          "playwright"
+        ],
+        "describes": [
+          "Lists nav dies [${ctx.driverName}]"
+        ]
+      },
+      {
+        "file": "live-out-of-band-updates.test.ts",
+        "slug": "live-out-of-band-updates",
+        "drivers": [
+          "playwright"
+        ],
+        "describes": [
+          "Live out-of-band updates [${ctx.driverName}]"
+        ]
+      },
+      {
+        "file": "managing-tasks.test.ts",
+        "slug": "managing-tasks",
+        "drivers": [
+          "http"
+        ],
+        "describes": [
+          "Managing tasks [${ctx.driverName}]",
+          "creating tasks",
+          "listing tasks",
+          "completing tasks",
+          "pinning tasks",
+          "updating tasks",
+          "deleting tasks",
+          "error handling"
+        ]
+      },
+      {
+        "file": "mine-leftovers.test.ts",
+        "slug": "mine-leftovers",
+        "drivers": [
+          "playwright"
+        ],
+        "describes": [
+          "Mine leftovers [${ctx.driverName}]"
+        ]
+      },
+      {
+        "file": "mine-uses-all-two-mode-picker.test.ts",
+        "slug": "mine-uses-all-two-mode-picker",
+        "drivers": [
+          "playwright"
+        ],
+        "describes": [
+          "Mine is the assigned-to-me smart view [${ctx.driverName}]"
+        ]
+      },
+      {
+        "file": "mobile-rail-inside-tasks.test.ts",
+        "slug": "mobile-rail-inside-tasks",
+        "drivers": [
+          "playwright",
+          "http"
+        ],
+        "describes": [
+          "Mobile Tasks rail drawer [${ctx.driverName}]",
+          "Desktop rail is unchanged [${ctx.driverName}]",
+          "Mobile Tasks rail drawer — HTTP stubs [${ctx.driverName}]"
+        ]
+      },
+      {
+        "file": "multi-slot-drag-one-pile.test.ts",
+        "slug": "multi-slot-drag-one-pile",
+        "drivers": [
+          "playwright",
+          "http"
+        ],
+        "describes": [
+          "One-pile multi-slot drag [${ctx.driverName}]",
+          "One-pile multi-slot drag — HTTP stubs [${ctx.driverName}]"
+        ]
+      },
+      {
+        "file": "named-list-overflow-above-drawer.test.ts",
+        "slug": "named-list-overflow-above-drawer",
+        "drivers": [
+          "playwright",
+          "http"
+        ],
+        "describes": [
+          "Named-list overflow above the mobile drawer [${ctx.driverName}]",
+          "Named-list overflow on the desktop sidebar [${ctx.driverName}]",
+          "Named-list overflow above the drawer — HTTP stubs [${ctx.driverName}]"
+        ]
+      },
+      {
+        "file": "named-list-overflow-desktop-sidebar.test.ts",
+        "slug": "named-list-overflow-desktop-sidebar",
+        "drivers": [
+          "playwright",
+          "http"
+        ],
+        "describes": [
+          "Named-list overflow on the desktop sidebar [${ctx.driverName}]",
+          "Named-list overflow on the desktop sidebar — HTTP stubs [${ctx.driverName}]"
+        ]
+      },
+      {
+        "file": "named-list-rail-label-wrap.test.ts",
+        "slug": "named-list-rail-label-wrap",
+        "drivers": [
+          "playwright",
+          "http"
+        ],
+        "describes": [
+          "Named-list rail labels wrap [${ctx.driverName}]",
+          "Named-list rail labels wrap — HTTP stubs [${ctx.driverName}]"
+        ]
+      },
+      {
+        "file": "ordering-tasks-in-a-list.test.ts",
+        "slug": "ordering-tasks-in-a-list",
+        "drivers": [
+          "http",
+          "playwright"
+        ],
+        "describes": [
+          "Ordering tasks in a list [${ctx.driverName}]",
+          "Ordering tasks in a list — API [${ctx.driverName}]",
+          "Ordering tasks in a list on the board [${ctx.driverName}]"
+        ]
+      },
+      {
+        "file": "ordering-unlisted-tasks.test.ts",
+        "slug": "ordering-unlisted-tasks",
+        "drivers": [
+          "http",
+          "playwright"
+        ],
+        "describes": [
+          "Ordering unlisted tasks [${ctx.driverName}]",
+          "Ordering unlisted tasks — API [${ctx.driverName}]",
+          "Ordering unlisted tasks on the board [${ctx.driverName}]"
+        ]
+      },
+      {
+        "file": "renaming-named-lists.test.ts",
+        "slug": "renaming-named-lists",
+        "drivers": [
+          "http",
+          "playwright"
+        ],
+        "describes": [
+          "Renaming named lists [${ctx.driverName}]",
+          "Renaming named lists — API [${ctx.driverName}]",
+          "Renaming named lists on the board [${ctx.driverName}]",
+          "Renaming named lists on the board — HTTP stubs [${ctx.driverName}]"
+        ]
+      },
+      {
+        "file": "reorder-mode-drop-feedback.test.ts",
+        "slug": "reorder-mode-drop-feedback",
+        "drivers": [
+          "playwright",
+          "http"
+        ],
+        "describes": [
+          "Reorder mode and drop-slot feedback [${ctx.driverName}]",
+          "Reorder mode and drop-slot feedback — HTTP stubs [${ctx.driverName}]"
+        ]
+      },
+      {
+        "file": "retire-all-destination.test.ts",
+        "slug": "retire-all-destination",
+        "drivers": [
+          "playwright",
+          "http"
+        ],
+        "describes": [
+          "Retire All [${ctx.driverName}]",
+          "Retire All — HTTP stubs [${ctx.driverName}]"
+        ]
+      },
+      {
+        "file": "sidebar-count-while-saving.test.ts",
+        "slug": "sidebar-count-while-saving",
+        "drivers": [
+          "playwright"
+        ],
+        "describes": [
+          "Sidebar count matches the list while saves run on ${viewport} [${ctx.driverName}]"
+        ]
+      },
+      {
+        "file": "single-rail-and-direct-list-screens.test.ts",
+        "slug": "single-rail-and-direct-list-screens",
+        "drivers": [
+          "playwright"
+        ],
+        "describes": [
+          "Single rail and direct list screens [${ctx.driverName}]"
+        ]
+      },
+      {
+        "file": "swipe-to-complete-task.test.ts",
+        "slug": "swipe-to-complete-task",
+        "drivers": [
+          "playwright",
+          "http"
+        ],
+        "describes": [
+          "Mobile swipe to complete [${ctx.driverName}]",
+          "Desktop complete stays tap-only [${ctx.driverName}]",
+          "Swipe to complete — HTTP stubs [${ctx.driverName}]"
+        ]
+      },
+      {
+        "file": "taking-task-off-list.test.ts",
+        "slug": "taking-task-off-list",
+        "drivers": [
+          "http",
+          "playwright"
+        ],
+        "describes": [
+          "Taking a task off a list [${ctx.driverName}]",
+          "Taking a task off a list — API [${ctx.driverName}]",
+          "Taking a task off a list on the board [${ctx.driverName}]"
+        ]
+      },
+      {
+        "file": "task-change-history.test.ts",
+        "slug": "task-change-history",
+        "drivers": [
+          "http",
+          "playwright"
+        ],
+        "describes": [
+          "Task change history API [${ctx.driverName}]",
+          "Task change history UI [${ctx.driverName}]"
+        ]
+      },
+      {
+        "file": "task-place-headings.test.ts",
+        "slug": "task-place-headings",
+        "drivers": [
+          "playwright",
+          "http"
+        ],
+        "describes": [
+          "You-are-here headings [${ctx.driverName}]",
+          "You-are-here headings — HTTP stubs [${ctx.driverName}]"
+        ]
+      },
+      {
+        "file": "task-row-complete-control.test.ts",
+        "slug": "task-row-complete-control",
+        "drivers": [
+          "playwright",
+          "http"
+        ],
+        "describes": [
+          "Task row complete control [${ctx.driverName}]",
+          "Task row complete control — HTTP stubs [${ctx.driverName}]"
+        ]
+      },
+      {
+        "file": "task-row-explicit-edit.test.ts",
+        "slug": "task-row-explicit-edit",
+        "drivers": [
+          "playwright",
+          "http"
+        ],
+        "describes": [
+          "Task row tap-to-edit [${ctx.driverName}]",
+          "Task row tap-to-edit — HTTP stubs [${ctx.driverName}]"
+        ]
+      },
+      {
+        "file": "task-row-hybrid-chrome.test.ts",
+        "slug": "task-row-hybrid-chrome",
+        "drivers": [
+          "playwright",
+          "http"
+        ],
+        "describes": [
+          "Task row tap-to-edit chrome [${ctx.driverName}]",
+          "Task row tap-to-edit chrome — HTTP stubs [${ctx.driverName}]"
+        ]
+      },
+      {
+        "file": "task-row-no-pin.test.ts",
+        "slug": "task-row-no-pin",
+        "drivers": [
+          "playwright",
+          "http"
+        ],
+        "describes": [
+          "Task row without pin chrome [${ctx.driverName}]",
+          "Task row without pin chrome — HTTP [${ctx.driverName}]"
+        ]
+      },
+      {
+        "file": "task-row-title-alignment.test.ts",
+        "slug": "task-row-title-alignment",
+        "drivers": [
+          "playwright",
+          "http"
+        ],
+        "describes": [
+          "Task row title-line alignment [${ctx.driverName}]",
+          "Task row title-line alignment — HTTP stubs [${ctx.driverName}]"
+        ]
+      },
+      {
+        "file": "today-and-upcoming-group-by-list.test.ts",
+        "slug": "today-and-upcoming-group-by-list",
+        "drivers": [
+          "playwright"
+        ],
+        "describes": [
+          "Today and Upcoming group by list [${ctx.driverName}]"
+        ]
+      },
+      {
+        "file": "viewing-named-lists.test.ts",
+        "slug": "viewing-named-lists",
+        "drivers": [
+          "http",
+          "playwright"
+        ],
+        "describes": [
+          "Viewing named lists [${ctx.driverName}]",
+          "Viewing named lists — API [${ctx.driverName}]",
+          "Viewing named lists on the board [${ctx.driverName}]"
+        ]
+      },
+      {
+        "file": "web-tasks-lists-edge.test.ts",
+        "slug": "web-tasks-lists-edge",
+        "drivers": [
+          "playwright"
+        ],
+        "describes": [
+          "Web tasks and lists edge [${ctx.driverName}]"
+        ]
+      },
+      {
+        "file": "web-work-edge.test.ts",
+        "slug": "web-work-edge",
+        "drivers": [
+          "playwright"
+        ],
+        "describes": [
+          "Web work edge [${ctx.driverName}]"
+        ]
+      },
+      {
+        "file": "work-due-first.test.ts",
+        "slug": "work-due-first",
+        "drivers": [
+          "playwright"
+        ],
+        "describes": [
+          "Work due group is first [${ctx.driverName}]"
+        ]
+      },
+      {
+        "file": "work-screen-now.test.ts",
+        "slug": "work-screen-now",
+        "drivers": [
+          "http",
+          "playwright"
+        ],
+        "describes": [
+          "Work Now API [${ctx.driverName}]",
+          "Work Now screen [${ctx.driverName}]",
+          "Work Now screen — HTTP stubs [${ctx.driverName}]"
+        ]
+      }
+    ],
+    "out-of-scope": [
+      {
+        "file": "agent-identity.test.ts",
+        "slug": "agent-identity",
+        "drivers": [
+          "http",
+          "playwright"
+        ],
+        "describes": [
+          "Agent identity [${ctx.driverName}]",
+          "Agent identity on the task board [${ctx.driverName}]"
+        ]
+      },
+      {
+        "file": "authenticating-with-passkeys.test.ts",
+        "slug": "authenticating-with-passkeys",
+        "drivers": [
+          "http"
+        ],
+        "describes": [
+          "Passkey authentication [${ctx.driverName}]",
+          "session info endpoint",
+          "login options endpoint",
+          "login verify endpoint",
+          "logout endpoint"
+        ]
+      },
+      {
+        "file": "authenticating.test.ts",
+        "slug": "authenticating",
+        "drivers": [
+          "http"
+        ],
+        "describes": [
+          "Authenticating [${ctx.driverName}]"
+        ]
+      },
+      {
+        "file": "changing-roles.test.ts",
+        "slug": "changing-roles",
+        "drivers": [
+          "playwright",
+          "http"
+        ],
+        "describes": [
+          "Changing member roles [${ctx.driverName}]",
+          "Changing member roles - HTTP [${ctx.driverName}]"
+        ]
+      },
+      {
+        "file": "invite-lock.test.ts",
+        "slug": "invite-lock",
+        "drivers": [
+          "playwright"
+        ],
+        "describes": [
+          "Invite email lock [${ctx.driverName}]"
+        ]
+      },
+      {
+        "file": "leaving-organizations.test.ts",
+        "slug": "leaving-organizations",
+        "drivers": [
+          "playwright",
+          "http"
+        ],
+        "describes": [
+          "Leaving organizations [${ctx.driverName}]",
+          "Leaving organizations - HTTP limitations [${ctx.driverName}]"
+        ]
+      },
+      {
+        "file": "managing-invitations.test.ts",
+        "slug": "managing-invitations",
+        "drivers": [
+          "playwright",
+          "http"
+        ],
+        "describes": [
+          "Managing organization invitations [${ctx.driverName}]",
+          "Managing invitations - HTTP limitations [${ctx.driverName}]"
+        ]
+      },
+      {
+        "file": "managing-members.test.ts",
+        "slug": "managing-members",
+        "drivers": [
+          "playwright",
+          "http"
+        ],
+        "describes": [
+          "Managing organization members [${ctx.driverName}]",
+          "Managing members - HTTP [${ctx.driverName}]"
+        ]
+      },
+      {
+        "file": "managing-sessions.test.ts",
+        "slug": "managing-sessions",
+        "drivers": [
+          "playwright"
+        ],
+        "describes": [
+          "Managing web app sessions [${ctx.driverName}]"
+        ]
+      },
+      {
+        "file": "managing-tenants.test.ts",
+        "slug": "managing-tenants",
+        "drivers": [
+          "http"
+        ],
+        "describes": [
+          "Managing tenants [${ctx.driverName}]"
+        ]
+      },
+      {
+        "file": "managing-tokens.test.ts",
+        "slug": "managing-tokens",
+        "drivers": [
+          "http"
+        ],
+        "describes": [
+          "Managing API tokens [${ctx.driverName}]"
+        ]
+      },
+      {
+        "file": "no-owner-badge.test.ts",
+        "slug": "no-owner-badge",
+        "drivers": [
+          "http",
+          "playwright"
+        ],
+        "describes": [
+          "No owner badge API [${ctx.driverName}]",
+          "No owner badge admin panel [${ctx.driverName}]"
+        ]
+      },
+      {
+        "file": "org-switcher-header.test.ts",
+        "slug": "org-switcher-header",
+        "drivers": [
+          "playwright",
+          "http"
+        ],
+        "describes": [
+          "Header org switcher [${ctx.driverName}]",
+          "Header org switcher — HTTP stubs [${ctx.driverName}]"
+        ]
+      },
+      {
+        "file": "owner-handover.test.ts",
+        "slug": "owner-handover",
+        "drivers": [
+          "playwright"
+        ],
+        "describes": [
+          "Owner handover [${ctx.driverName}]"
+        ]
+      },
+      {
+        "file": "owner-invites.test.ts",
+        "slug": "owner-invites",
+        "drivers": [
+          "http",
+          "playwright"
+        ],
+        "describes": [
+          "Owner invites API [${ctx.driverName}]",
+          "Owner invites panel [${ctx.driverName}]"
+        ]
+      },
+      {
+        "file": "passkey-management.test.ts",
+        "slug": "passkey-management",
+        "drivers": [
+          "http"
+        ],
+        "describes": [
+          "Passkey management [${ctx.driverName}]",
+          "listing passkeys",
+          "deleting passkeys",
+          "registering passkeys"
+        ]
+      },
+      {
+        "file": "pwa-update-cache-headers.test.ts",
+        "slug": "pwa-update-cache-headers",
+        "drivers": [
+          "http"
+        ],
+        "describes": [
+          "PWA update cache headers [${ctx.driverName}]"
+        ]
+      },
+      {
+        "file": "reissue-agent-token.test.ts",
+        "slug": "reissue-agent-token",
+        "drivers": [
+          "http",
+          "playwright"
+        ],
+        "describes": [
+          "Reissue agent token [${ctx.driverName}]",
+          "Reissue agent token ${label} [${ctx.driverName}]"
+        ]
+      },
+      {
+        "file": "switching-organizations.test.ts",
+        "slug": "switching-organizations",
+        "drivers": [
+          "playwright",
+          "http"
+        ],
+        "describes": [
+          "Switching organizations [${ctx.driverName}]",
+          "Switching organizations - HTTP limitations [${ctx.driverName}]"
+        ]
+      },
+      {
+        "file": "system-health.test.ts",
+        "slug": "system-health",
+        "drivers": [
+          "http",
+          "playwright"
+        ],
+        "describes": [
+          "System health [${ctx.driverName}]"
+        ]
+      },
+      {
+        "file": "tenant-isolation.test.ts",
+        "slug": "tenant-isolation",
+        "drivers": [
+          "http"
+        ],
+        "describes": [
+          "Tenant isolation [${ctx.driverName}]"
+        ]
+      },
+      {
+        "file": "token-list-policy.test.ts",
+        "slug": "token-list-policy",
+        "drivers": [
+          "http",
+          "playwright"
+        ],
+        "describes": [
+          "Integration token list on bearer [${ctx.driverName}]",
+          "Integration token list on a browser session [${ctx.driverName}]"
+        ]
+      },
+      {
+        "file": "token-security.test.ts",
+        "slug": "token-security",
+        "drivers": [
+          "http"
+        ],
+        "describes": [
+          "Token security [${ctx.driverName}]"
+        ]
+      },
+      {
+        "file": "web-auth-edge.test.ts",
+        "slug": "web-auth-edge",
+        "drivers": [
+          "playwright"
+        ],
+        "describes": [
+          "Web auth edge [${ctx.driverName}]"
+        ]
+      },
+      {
+        "file": "web-settings-edge.test.ts",
+        "slug": "web-settings-edge",
+        "drivers": [
+          "playwright"
+        ],
+        "describes": [
+          "Web settings edge [${ctx.driverName}]"
+        ]
+      },
+      {
+        "file": "workspace-owner.test.ts",
+        "slug": "workspace-owner",
+        "drivers": [
+          "playwright"
+        ],
+        "describes": [
+          "Workspace owner [${ctx.driverName}]"
+        ]
+      }
+    ],
+    "capture": [
+      {
+        "file": "capture-content-linkify.test.ts",
+        "slug": "capture-content-linkify",
+        "drivers": [
+          "playwright",
+          "http"
+        ],
+        "describes": [
+          "Capture content linkify [${ctx.driverName}]",
+          "Capture content linkify — HTTP stubs [${ctx.driverName}]"
+        ]
+      },
+      {
+        "file": "capture-snippet-density.test.ts",
+        "slug": "capture-snippet-density",
+        "drivers": [
+          "playwright",
+          "http"
+        ],
+        "describes": [
+          "Dense capture snippets [${ctx.driverName}]",
+          "Dense capture snippets — HTTP stubs [${ctx.driverName}]"
+        ]
+      },
+      {
+        "file": "capturing-notes.test.ts",
+        "slug": "capturing-notes",
+        "drivers": [
+          "http",
+          "playwright"
+        ],
+        "describes": [
+          "Capturing notes [${ctx.driverName}]",
+          "Capturing notes - API features [${ctx.driverName}]"
+        ]
+      },
+      {
+        "file": "deleting-captures.test.ts",
+        "slug": "deleting-captures",
+        "drivers": [
+          "http"
+        ],
+        "describes": [
+          "Deleting captures [${ctx.driverName}]",
+          "empty trash",
+          "Deleting captures - API validation [${ctx.driverName}]"
+        ]
+      },
+      {
+        "file": "desktop-quick-capture-shortcut.test.ts",
+        "slug": "desktop-quick-capture-shortcut",
+        "drivers": [
+          "playwright",
+          "http"
+        ],
+        "describes": [
+          "Desktop quick-capture shortcut [${ctx.driverName}]",
+          "Desktop quick-capture shortcut — HTTP stubs [${ctx.driverName}]"
+        ]
+      },
+      {
+        "file": "inbox-pane-tabs.test.ts",
+        "slug": "inbox-pane-tabs",
+        "drivers": [
+          "playwright",
+          "http"
+        ],
+        "describes": [
+          "Inbox pane tabs [${ctx.driverName}]",
+          "Inbox pane tabs — HTTP stubs [${ctx.driverName}]"
+        ]
+      },
+      {
+        "file": "inbox-triage-surface.test.ts",
+        "slug": "inbox-triage-surface",
+        "drivers": [
+          "playwright",
+          "http"
+        ],
+        "describes": [
+          "Inbox triage surface [${ctx.driverName}]",
+          "Inbox triage surface — HTTP stubs [${ctx.driverName}]"
+        ]
+      },
+      {
+        "file": "offline-handling.test.ts",
+        "slug": "offline-handling",
+        "drivers": [
+          "playwright"
+        ],
+        "describes": [
+          "Offline handling [${ctx.driverName}]"
+        ]
+      },
+      {
+        "file": "sharing.test.ts",
+        "slug": "sharing",
+        "drivers": [
+          "playwright"
+        ],
+        "describes": [
+          "Sharing content [${ctx.driverName}]"
+        ]
+      },
+      {
+        "file": "snoozing-captures.test.ts",
+        "slug": "snoozing-captures",
+        "drivers": [
+          "http"
+        ],
+        "describes": [
+          "Snoozing captures [${ctx.driverName}]",
+          "Snoozing captures - API validation [${ctx.driverName}]"
+        ]
+      },
+      {
+        "file": "verify-capture-proof.test.ts",
+        "slug": "verify-capture-proof",
+        "drivers": [
+          "playwright"
+        ],
+        "describes": [
+          "verify-yoink capture proof [${ctx.driverName}]"
+        ]
+      },
+      {
+        "file": "web-inbox-edge.test.ts",
+        "slug": "web-inbox-edge",
+        "drivers": [
+          "playwright"
+        ],
+        "describes": [
+          "Web Inbox edge [${ctx.driverName}]"
+        ]
+      }
+    ],
+    "projects": [
+      {
+        "file": "creating-and-viewing-projects.test.ts",
+        "slug": "creating-and-viewing-projects",
+        "drivers": [
+          "http",
+          "playwright"
+        ],
+        "describes": [
+          "Creating and viewing projects [${ctx.driverName}]",
+          "Creating and viewing projects [${ctx.driverName}]"
+        ]
+      },
+      {
+        "file": "obsidian-notes-mirror.test.ts",
+        "slug": "obsidian-notes-mirror",
+        "drivers": [
+          "http",
+          "playwright"
+        ],
+        "describes": [
+          "Obsidian notes mirror [${ctx.driverName}]",
+          "Obsidian notes mirror [${ctx.driverName}]"
+        ]
+      },
+      {
+        "file": "organizing-work.test.ts",
+        "slug": "organizing-work",
+        "drivers": [
+          "http"
+        ],
+        "describes": [
+          "Organizing work [${ctx.driverName}]",
+          "Organizing work - API validation [${ctx.driverName}]"
+        ]
+      },
+      {
+        "file": "project-history.test.ts",
+        "slug": "project-history",
+        "drivers": [
+          "http",
+          "playwright"
+        ],
+        "describes": [
+          "Project history [${ctx.driverName}]",
+          "Project history [${ctx.driverName}]"
+        ]
+      },
+      {
+        "file": "project-import.test.ts",
+        "slug": "project-import",
+        "drivers": [
+          "http",
+          "playwright"
+        ],
+        "describes": [
+          "Project import [${ctx.driverName}]",
+          "Project import walkthrough [${ctx.driverName}]"
+        ]
+      },
+      {
+        "file": "project-next-action.test.ts",
+        "slug": "project-next-action",
+        "drivers": [
+          "http",
+          "playwright"
+        ],
+        "describes": [
+          "Project next action [${ctx.driverName}]",
+          "Project next action [${ctx.driverName}]",
+          "#137 walkthrough screenshots [${ctx.driverName}]"
+        ]
+      },
+      {
+        "file": "project-notes.test.ts",
+        "slug": "project-notes",
+        "drivers": [
+          "http",
+          "playwright"
+        ],
+        "describes": [
+          "Project notes [${ctx.driverName}]",
+          "Project notes [${ctx.driverName}]"
+        ]
+      },
+      {
+        "file": "project-proposals.test.ts",
+        "slug": "project-proposals",
+        "drivers": [
+          "http",
+          "playwright"
+        ],
+        "describes": [
+          "Bots propose projects API [${ctx.driverName}]",
+          "Bots propose projects [${ctx.driverName}]"
+        ]
+      },
+      {
+        "file": "project-status.test.ts",
+        "slug": "project-status",
+        "drivers": [
+          "http",
+          "playwright"
+        ],
+        "describes": [
+          "Project status [${ctx.driverName}]",
+          "Project status [${ctx.driverName}]",
+          "#136 walkthrough screenshots [${ctx.driverName}]"
+        ]
+      },
+      {
+        "file": "putting-tasks-in-projects.test.ts",
+        "slug": "putting-tasks-in-projects",
+        "drivers": [
+          "http",
+          "playwright"
+        ],
+        "describes": [
+          "Putting tasks in a project [${ctx.driverName}]",
+          "Putting tasks in a project — API [${ctx.driverName}]",
+          "Putting tasks in a project on the board [${ctx.driverName}]",
+          "#135 walkthrough screenshots [${ctx.driverName}]"
+        ]
+      },
+      {
+        "file": "web-project-page-edge.test.ts",
+        "slug": "web-project-page-edge",
+        "drivers": [
+          "playwright"
+        ],
+        "describes": [
+          "Web project page edge [${ctx.driverName}]"
+        ]
+      }
+    ],
+    "process": [
+      {
+        "file": "process-one-at-a-time.test.ts",
+        "slug": "process-one-at-a-time",
+        "drivers": [
+          "playwright",
+          "http"
+        ],
+        "describes": [
+          "Process, one capture at a time [${ctx.driverName}]",
+          "Process to project — HTTP [${ctx.driverName}]"
+        ]
+      },
+      {
+        "file": "processing-captures.test.ts",
+        "slug": "processing-captures",
+        "drivers": [
+          "http"
+        ],
+        "describes": [
+          "Processing captures to tasks [${ctx.driverName}]",
+          "processing captures",
+          "cascade delete",
+          "error handling"
+        ]
+      },
+      {
+        "file": "promote-sheet.test.ts",
+        "slug": "promote-sheet",
+        "drivers": [
+          "playwright",
+          "http"
+        ],
+        "describes": [
+          "Promote sheet [${ctx.driverName}]",
+          "Promote sheet — process listId [${ctx.driverName}]",
+          "Promote sheet — HTTP stubs [${ctx.driverName}]"
+        ]
+      }
+    ],
+    "review": [
+      {
+        "file": "proposed-projects-on-review.test.ts",
+        "slug": "proposed-projects-on-review",
+        "drivers": [
+          "playwright",
+          "http"
+        ],
+        "describes": [
+          "Proposed projects on Review [${ctx.driverName}]",
+          "Proposed projects on Review — HTTP stubs [${ctx.driverName}]"
+        ]
+      },
+      {
+        "file": "review-attention.test.ts",
+        "slug": "review-attention",
+        "drivers": [
+          "http",
+          "playwright"
+        ],
+        "describes": [
+          "Review API [${ctx.driverName}]",
+          "Review screen [${ctx.driverName}]"
+        ]
+      },
+      {
+        "file": "review-done-list.test.ts",
+        "slug": "review-done-list",
+        "drivers": [
+          "http",
+          "playwright"
+        ],
+        "describes": [
+          "Done list API [${ctx.driverName}]",
+          "Done this week [${ctx.driverName}]"
+        ]
+      }
+    ]
+  },
+  "dslByFeature": {
+    "other": {
+      "actions": [
+        "acceptInvitation",
+        "action",
+        "authorization",
+        "body",
+        "callTokenRoute",
+        "changeMemberRole",
+        "chooseOpenRoleAction",
+        "clickJoin",
+        "clickLoadMore",
+        "confirmDoneRemove",
+        "confirmHandover",
+        "confirmIssueNewToken",
+        "confirmMakeMember",
+        "confirmRemoveMember",
+        "continue",
+        "countLiveDataGetsDuring",
+        "createInvitation",
+        "createToken",
+        "deletePasskey",
+        "dismissOpenSelect",
+        "emulateCpuThrottle",
+        "fail",
+        "failBackgroundLiveQueries",
+        "followHandoverLink",
+        "frameInvitationsCard",
+        "frameMemberRow",
+        "frameOpenOverlay",
+        "frameOwnerCannotBeRemoved",
+        "frameOwnershipCard",
+        "getSessionInfo",
+        "goOffline",
+        "goOnline",
+        "goToLists",
+        "goToNextDoneWeek",
+        "goToPreviousDoneWeek",
+        "goToSettings",
+        "hideApp",
+        "highlightImportDiscard",
+        "issueNewTokenForAgentFromMembers",
+        "leaveOrganization",
+        "leaveOrganizationFromSettings",
+        "listMembers",
+        "listPasskeys",
+        "listPendingInvitations",
+        "listTokens",
+        "logout",
+        "makeAdmin",
+        "mintAgent",
+        "openAllNamedPile",
+        "openAllOverview",
+        "openDone",
+        "openHandOverOwnership",
+        "openIssueNewToken",
+        "openJoin",
+        "openListsUrl",
+        "openMakeMember",
+        "openMobileBottomTab",
+        "openNowListsSheet",
+        "openOldAllUrl",
+        "openOldMinePileUrl",
+        "openOrganizationSettings",
+        "openProcess",
+        "openProcessSnoozeMenu",
+        "openProposedGroup",
+        "openRemoveMember",
+        "openRoleAction",
+        "openSomedayGroup",
+        "pageClickDoneOption",
+        "pageClickWaitingOption",
+        "pickHandoverCandidate",
+        "pickNowList",
+        "pickOrganizationFromHeader",
+        "pickProcessSnooze",
+        "pressImportDiscardAndHold",
+        "pressProcessDeleteAfterTrashError",
+        "pressProcessDeleteTwiceInOneTurn",
+        "pressProcessDeleteWhileTrashHeld",
+        "pressProcessKey",
+        "refreshOpenList",
+        "registerPasskey",
+        "reissueAgentToken",
+        "releaseHeldImportDiscard",
+        "removeMember",
+        "requiresConfiguration",
+        "restoreBackgroundLiveQueries",
+        "revealMembersSection",
+        "revokeInvitation",
+        "revokeToken",
+        "saveAccessibilitySnapshot",
+        "saveWalkthroughScreenshot",
+        "scrollDesktopRailSoLabelIsVisible",
+        "scrollDoneIntoView",
+        "scrollImportActionsIntoView",
+        "scrollNowDueClearOfTabBar",
+        "showApp",
+        "skipWhatsNext",
+        "statusCode",
+        "surface",
+        "switchOrganization",
+        "title",
+        "toggleNowMine",
+        "trashProcessCurrent",
+        "tryLeaveOrganizationFromSettings",
+        "typeIntoFocusedField",
+        "undoFromToast",
+        "useAppearance",
+        "useDesktopViewport",
+        "useMobileViewport",
+        "useShortLiveQueryInterval"
+      ],
+      "checks": [
+        "shouldBeOnAllNamedPile",
+        "shouldBeOnAllOverview",
+        "shouldBeOnMineOverview",
+        "shouldBeOnToday",
+        "shouldHaveKeptCreateTitleFocus",
+        "shouldKeepAuthOnWebEdge",
+        "shouldKeepRailListCountMatchedDuring",
+        "shouldKeepSettingsOnWebEdge",
+        "shouldNotSeeAllDestination",
+        "shouldNotSeeAlreadyProcessedNotice",
+        "shouldNotSeeAnyReissueButtons",
+        "shouldNotSeeAnyRemoveButtons",
+        "shouldNotSeeAnyRoleActions",
+        "shouldNotSeeCreateListOnMine",
+        "shouldNotSeeDeleteListOnAll",
+        "shouldNotSeeDeleteListOnMine",
+        "shouldNotSeeHandoverCandidate",
+        "shouldNotSeeHistoryStart",
+        "shouldNotSeeJoinButton",
+        "shouldNotSeeListsNav",
+        "shouldNotSeeLoadMore",
+        "shouldNotSeeLoadingPlaceholder",
+        "shouldNotSeeMinePileDropdown",
+        "shouldNotSeeMobileBottomNav",
+        "shouldNotSeeMobileBottomTab",
+        "shouldNotSeeNamedPileOnAll",
+        "shouldNotSeeOfflineWarning",
+        "shouldNotSeeOwnershipCard",
+        "shouldNotSeePendingImportBanner",
+        "shouldNotSeePinControls",
+        "shouldNotSeeProcessCountOnRail",
+        "shouldNotSeeProposedGroupOnRail",
+        "shouldNotSeeQueryError",
+        "shouldNotSeeRemoveOnMember",
+        "shouldNotSeeRoleActionOnMember",
+        "shouldNotSeeToast",
+        "shouldNotSeeTodayDueSplit",
+        "shouldNotSeeWhatsNext",
+        "shouldOpenOrgSwitcherPicker",
+        "shouldSeeAllPileDropdown",
+        "shouldSeeAllPileGroups",
+        "shouldSeeAlreadyProcessedNotice",
+        "shouldSeeClearOfMobileTabBar",
+        "shouldSeeCurrentOrganizationInHeader",
+        "shouldSeeCutOffDesktopListNameOnHover",
+        "shouldSeeDemoteConfirm",
+        "shouldSeeDesktopAppRail",
+        "shouldSeeDesktopRailColumnsAligned",
+        "shouldSeeDesktopRailSections",
+        "shouldSeeDiscardChangesPrompt",
+        "shouldSeeDoneEmpty",
+        "shouldSeeDoneGroup",
+        "shouldSeeDoneNext",
+        "shouldSeeDoneOther",
+        "shouldSeeDoneSetNext",
+        "shouldSeeDoneWeek",
+        "shouldSeeDropSlotWhileDragging",
+        "shouldSeeEmptyNamedPile",
+        "shouldSeeFocusedFieldValue",
+        "shouldSeeHandoverCandidate",
+        "shouldSeeHistoryEntry",
+        "shouldSeeHistoryEntryCount",
+        "shouldSeeHistoryLinesInOrder",
+        "shouldSeeHistoryMore",
+        "shouldSeeHistorySection",
+        "shouldSeeHistoryStart",
+        "shouldSeeImportError",
+        "shouldSeeImportFooter",
+        "shouldSeeImportWarning",
+        "shouldSeeInvitationError",
+        "shouldSeeInvitationErrorHint",
+        "shouldSeeJoinRole",
+        "shouldSeeJoinTitle",
+        "shouldSeeLitMobileTab",
+        "shouldSeeLoadMore",
+        "shouldSeeMemberRole",
+        "shouldSeeMemberRow",
+        "shouldSeeMobileBottomTabs",
+        "shouldSeeNamedPileOnAll",
+        "shouldSeeNoHorizontalPageScrollFromRail",
+        "shouldSeeNoRailItemHighlighted",
+        "shouldSeeNowDueRows",
+        "shouldSeeNowEmpty",
+        "shouldSeeNowListRows",
+        "shouldSeeNowMinePressed",
+        "shouldSeeNowReady",
+        "shouldSeeNowSections",
+        "shouldSeeNowSubcopy",
+        "shouldSeeOfflineWarning",
+        "shouldSeeOrgSwitchFailureToast",
+        "shouldSeeOwnerCannotBeRemoved",
+        "shouldSeeOwnerHandoverLink",
+        "shouldSeeOwnershipCard",
+        "shouldSeePendingImportBanner",
+        "shouldSeePendingInvitation",
+        "shouldSeePickerCreateInViewport",
+        "shouldSeePileGroups",
+        "shouldSeePileGroupsInTodaySection",
+        "shouldSeeProcessActionsFitCard",
+        "shouldSeeProcessBadge",
+        "shouldSeeProcessCountOnRail",
+        "shouldSeeProcessCurrent",
+        "shouldSeeProcessEmpty",
+        "shouldSeeProcessKeyHints",
+        "shouldSeeProcessLeft",
+        "shouldSeeProcessReady",
+        "shouldSeeProcessSnoozedComingBack",
+        "shouldSeeProcessSourceUrl",
+        "shouldSeeProposedGroupNames",
+        "shouldSeeRailItems",
+        "shouldSeeRailLabelOnOneLine",
+        "shouldSeeRailListCount",
+        "shouldSeeRailMineHighlighted",
+        "shouldSeeRailRowHighlighted",
+        "shouldSeeRailSectionHighlighted",
+        "shouldSeeRemoveConfirm",
+        "shouldSeeRemoveOnMember",
+        "shouldSeeRoleActionOnMember",
+        "shouldSeeSingleStatusControl",
+        "shouldSeeToast",
+        "shouldSeeTodayOuterSections",
+        "shouldSeeUndoToast",
+        "shouldSeeWaitingSummary",
+        "shouldSeeWhatsNext",
+        "shouldSeeWhatsNextFooterInViewport"
+      ]
+    },
+    "projects": {
+      "actions": [
+        "addNoteOnProject",
+        "addNotebookPageWithEnter",
+        "applyProjectImport",
+        "awaitLiveNowNextActions",
+        "cancelOpenNote",
+        "cancelProcessProjectSheet",
+        "changeProjectStatus",
+        "clearTaskProjectFromEdit",
+        "clickProjectHistoryMore",
+        "completeNextActionFromPage",
+        "confirmProcessProject",
+        "confirmProcessProposal",
+        "confirmProjectProposal",
+        "createNextActionFromPicker",
+        "createNote",
+        "createProject",
+        "createProjectFromRail",
+        "declineProjectProposal",
+        "deleteNote",
+        "deleteOpenNote",
+        "discardNoteChanges",
+        "discardProjectImport",
+        "dismissNextActionPicker",
+        "dismissProjectEditDialog",
+        "editOpenNote",
+        "editProjectName",
+        "editProjectObjective",
+        "expandAllProjects",
+        "expandProjectFinished",
+        "expandProjectHistory",
+        "fillConfirmProposal",
+        "fillProcessProject",
+        "getNote",
+        "getProject",
+        "getProjectImport",
+        "goToAllProjects",
+        "goToProject",
+        "importNoteFromObsidian",
+        "keepEditingNote",
+        "listFinishedTasksOnProject",
+        "listNotes",
+        "listNotesChanged",
+        "listNowNextActions",
+        "listOpenTasksOnProject",
+        "listPendingProjectImports",
+        "listProjectHistory",
+        "listProjects",
+        "loadAllProjectHistory",
+        "openAllProjectsBackLink",
+        "openCreateTaskProjectPicker",
+        "openDoneSetNextAction",
+        "openEditTaskProjectPicker",
+        "openNextActionPicker",
+        "openNoteOnProject",
+        "openProcessProjectSheet",
+        "openProcessProposalConfirm",
+        "openProcessProposalEdit",
+        "openProjectEditDialog",
+        "openProjectFromIndex",
+        "openProjectStatusSelect",
+        "openRailProject",
+        "pickNextActionFromPicker",
+        "restoreProjectProposal",
+        "saveOpenNote",
+        "saveOpenNoteAsCopy",
+        "scrollProjectHeadingIntoView",
+        "scrollProjectHistoryIntoView",
+        "seeNewerNoteVersion",
+        "setDoneNextAction",
+        "setNextAction",
+        "setProjectStatusFromPage",
+        "setProjectWaitingFromPage",
+        "stageProjectImport",
+        "startEditingOpenNote",
+        "turnDownProcessProposal",
+        "typeNotebookPageAndKeepFocus",
+        "updateNote",
+        "updateProject"
+      ],
+      "checks": [
+        "expectInvalidProjectHistoryCursor",
+        "shouldKeepProjectNotesOnWebEdge",
+        "shouldKeepProjectPageOnWebEdge",
+        "shouldNotSeeAllProjectsProposedGroup",
+        "shouldNotSeeNoteOnProject",
+        "shouldNotSeeOpenProjectOption",
+        "shouldNotSeeOpenTaskOnProject",
+        "shouldNotSeeProjectInAllProjectsProposed",
+        "shouldNotSeeProjectOnRail",
+        "shouldNotSeeRawHtmlInNote",
+        "shouldSeeBlankProjectNameError",
+        "shouldSeeNextAction",
+        "shouldSeeNoNextActionCard",
+        "shouldSeeNoNextActionDotOnRail",
+        "shouldSeeNoNextActionOnAllProjects",
+        "shouldSeeNoteEditor",
+        "shouldSeeNoteOnProject",
+        "shouldSeeNoteStale",
+        "shouldSeeNotebookHref",
+        "shouldSeeNotebookPage",
+        "shouldSeeNotebookPageInputs",
+        "shouldSeeNotesBetweenNextActionAndNotebook",
+        "shouldSeeNotesEmpty",
+        "shouldSeeNotesReady",
+        "shouldSeeNowNextActionRows",
+        "shouldSeeOpenNote",
+        "shouldSeeOpenTaskOnProject",
+        "shouldSeeOpenTasksOnProjectInOrder",
+        "shouldSeeProcessProjectError",
+        "shouldSeeProcessProjectPrefill",
+        "shouldSeeProcessProposal",
+        "shouldSeeProjectCreatedToast",
+        "shouldSeeProjectInAllProjectsProposed",
+        "shouldSeeProjectInProposedGroup",
+        "shouldSeeProjectInSomedayGroup",
+        "shouldSeeProjectOnAllProjects",
+        "shouldSeeProjectOnRail",
+        "shouldSeeProjectPage",
+        "shouldSeeProposalBanner",
+        "shouldSeeSomedaySetNextActionLink"
+      ]
+    },
+    "lists-and-tasks": {
+      "actions": [
+        "addTaskOnCurrentView",
+        "awaitLiveNamedLists",
+        "awaitLiveOpenListTasks",
+        "beginNamedListRenameFromRail",
+        "cancelNamedListRenameFromRail",
+        "closeMobileTasksRail",
+        "closeTaskEdit",
+        "completeOpenTaskBySwipe",
+        "completeOpenTaskFromRow",
+        "completeOpenTaskFromRowAgainstStalePilePoll",
+        "completeTask",
+        "confirmDoneComplete",
+        "createNamedList",
+        "createNamedListFromAll",
+        "createNamedListFromRail",
+        "createTask",
+        "deleteNamedList",
+        "deleteNamedListFromAll",
+        "deleteNamedListFromRail",
+        "deleteOpenTaskFromRow",
+        "deleteTask",
+        "deleteTaskFromEdit",
+        "dragOpenTaskOnto",
+        "dragOpenTaskOntoByTouch",
+        "enterReorderMode",
+        "exitReorderMode",
+        "finishTaskAt",
+        "focusAddTaskField",
+        "focusCreateTaskTitle",
+        "focusTaskEditTitle",
+        "getTask",
+        "holdWorkListReads",
+        "listNamedLists",
+        "listNowDue",
+        "listOpenTasksOnList",
+        "listTaskHistory",
+        "listTasks",
+        "listUnlistedOpenTasks",
+        "listWorkLists",
+        "moveOpenTask",
+        "openAllUnlistedPile",
+        "openBackToWork",
+        "openMineOverview",
+        "openMobileTasksRail",
+        "openNamedList",
+        "openNamedListUrl",
+        "openProcessMakeTask",
+        "openRailNamedList",
+        "openRailProcess",
+        "openRailSmartView",
+        "openRailUnlisted",
+        "openRailWork",
+        "openTaskEditFromRow",
+        "openToday",
+        "openUnlistedListUrl",
+        "openUnlistedPile",
+        "openUpcoming",
+        "openWork",
+        "pickWhatsNextTask",
+        "pinTask",
+        "pressEnterOnCreateTaskTitle",
+        "renameNamedList",
+        "renameNamedListFromRail",
+        "reopenFinishedTask",
+        "reorderOpenTasksOnList",
+        "reorderUnlistedOpenTasks",
+        "replaceCreateTaskTitle",
+        "routeTaskCreates",
+        "saveOpenTaskEdit",
+        "scrollTaskListWithoutCompleting",
+        "typeCreateTaskTitle",
+        "uncompleteTask",
+        "uncompleteTaskFromRow",
+        "unpinTask",
+        "updateTask"
+      ],
+      "checks": [
+        "shouldBeOnAllUnlistedPile",
+        "shouldBeOnTaskFilter",
+        "shouldKeepTaskAfterDesktopRowDrag",
+        "shouldKeepTaskAfterVerticalRowDrag",
+        "shouldKeepTasksListsOnWebEdge",
+        "shouldKeepWorkOnWebEdge",
+        "shouldNotNavigateWhenOpeningNamedListOverflow",
+        "shouldNotOpenTaskEditFromComplete",
+        "shouldNotOpenTaskEditFromTitle",
+        "shouldNotOpenTaskEditInReorderMode",
+        "shouldNotSeeAddTaskField",
+        "shouldNotSeeAssigneeOnTask",
+        "shouldNotSeeBackToWork",
+        "shouldNotSeeCreateTaskListPicker",
+        "shouldNotSeeFinishedTask",
+        "shouldNotSeeListOnTask",
+        "shouldNotSeeListOnVisibleTask",
+        "shouldNotSeeMobileTasksRail",
+        "shouldNotSeeNamedList",
+        "shouldNotSeeNamedListOverflowOnRail",
+        "shouldNotSeeReorderControls",
+        "shouldNotSeeTask",
+        "shouldNotSeeTaskOnMine",
+        "shouldSeeAddTaskField",
+        "shouldSeeAssigneeOnTask",
+        "shouldSeeBackToWork",
+        "shouldSeeBackToWorkAbovePlaceHeading",
+        "shouldSeeCreateTaskError",
+        "shouldSeeCreateTaskListPicker",
+        "shouldSeeCreateTaskTitle",
+        "shouldSeeDoneTaskWhen",
+        "shouldSeeEditTaskDialogSubtitle",
+        "shouldSeeEmptyNamedLists",
+        "shouldSeeEveryTaskTitle",
+        "shouldSeeExistingTaskEditUi",
+        "shouldSeeFinishedBy",
+        "shouldSeeFinishedTask",
+        "shouldSeeLargeCompleteControlOnTask",
+        "shouldSeeListOnTask",
+        "shouldSeeListsHeadingAboveNamedList",
+        "shouldSeeMobileTasksRail",
+        "shouldSeeNamedList",
+        "shouldSeeNamedListInCreateTaskPicker",
+        "shouldSeeNamedListLabelsClearOfCountAndOverflow",
+        "shouldSeeNamedListOverflowAboveMobileDrawer",
+        "shouldSeeNamedListOverflowOnDesktopSidebar",
+        "shouldSeeNamedListOverflowOnRail",
+        "shouldSeeNamedListRenameDraft",
+        "shouldSeeOnePileTaskRowChrome",
+        "shouldSeeOpenTasksInOrder",
+        "shouldSeeRailNamedListHighlighted",
+        "shouldSeeReorderControls",
+        "shouldSeeReorderMode",
+        "shouldSeeSavedOpenTasksInOrder",
+        "shouldSeeSmartViewTaskRowChrome",
+        "shouldSeeTaskCreatedToast",
+        "shouldSeeTaskEditChangeHistory",
+        "shouldSeeTaskEditControl",
+        "shouldSeeTaskFilterWithoutAllPile",
+        "shouldSeeTaskOnMine",
+        "shouldSeeTaskPlace",
+        "shouldSeeTaskPlaceReadable",
+        "shouldSeeTaskRowAlignedWithTitle",
+        "shouldSeeTaskRowChromeReadable",
+        "shouldSeeTaskRowMetadataBelowTitle",
+        "shouldSeeTaskRowOverflowActions",
+        "shouldSeeTaskSurface",
+        "shouldSeeTaskTitles",
+        "shouldSeeTasksContentWithoutMobileRail",
+        "shouldSeeTasksInAllPileGroup",
+        "shouldSeeTasksInPileGroup",
+        "shouldSeeTasksInTodaySectionPileGroup",
+        "shouldSeeWrappedRailNamedList",
+        "shouldSeeWrappedTaskTitle"
+      ]
+    },
+    "review": {
+      "actions": [
+        "applyImportOnPreview",
+        "backdateReviewProject",
+        "changeReviewStatusToWaiting",
+        "createProjectFromReview",
+        "discardImportOnPreview",
+        "expandImportPreviewProject",
+        "goToImportPreview",
+        "listDone",
+        "listReview",
+        "openRailReview",
+        "openReview",
+        "openReviewChangeStatus",
+        "openReviewProposal",
+        "openReviewProposalConfirm",
+        "openReviewSetNextAction",
+        "reviewPendingImport",
+        "scrollImportPreviewProject",
+        "scrollReviewWaitingIntoView",
+        "setReviewNextAction",
+        "toggleNotePreview",
+        "turnDownReviewProposal",
+        "undoReviewNextActionFromToast"
+      ],
+      "checks": [
+        "shouldNotSeeReviewBadge",
+        "shouldNotSeeReviewItem",
+        "shouldNotSeeReviewProposal",
+        "shouldNotSeeReviewProposedSection",
+        "shouldSeeImportFooterWhilePreviewScrolledTo",
+        "shouldSeeImportPreviewCollapsed",
+        "shouldSeeImportPreviewExpanded",
+        "shouldSeeImportPreviewProject",
+        "shouldSeeImportPreviewSummary",
+        "shouldSeeNotePreview",
+        "shouldSeeReviewBadge",
+        "shouldSeeReviewEmpty",
+        "shouldSeeReviewItem",
+        "shouldSeeReviewNewProject",
+        "shouldSeeReviewProposal",
+        "shouldSeeReviewProposalNames",
+        "shouldSeeReviewReady",
+        "shouldSeeReviewRowCopy",
+        "shouldSeeReviewSection",
+        "shouldSeeReviewSubcopy",
+        "shouldSeeReviewWaitingGroup"
+      ]
+    },
+    "capture": {
+      "actions": [
+        "awaitLiveInboxCaptures",
+        "createCapture",
+        "deleteCapture",
+        "emptyTrash",
+        "getCapture",
+        "listCaptures",
+        "listSnoozedCaptures",
+        "listTrashedCaptures",
+        "openCaptureContentLink",
+        "openInboxPaneTab",
+        "openRailCapture",
+        "pressQuickCaptureShortcut",
+        "restoreCapture",
+        "shareContent",
+        "snoozeCapture",
+        "snoozeCaptureOnCurrentPane",
+        "submitFocusedQuickCapture",
+        "trashCapture",
+        "trashCaptureBySwipe",
+        "trashCaptureOnCurrentPane",
+        "unsnoozeCapture",
+        "updateCapture"
+      ],
+      "checks": [
+        "shouldBeAbleToAddCaptures",
+        "shouldBeOnInboxPane",
+        "shouldBeOnInboxPaneTab",
+        "shouldHaveQuickCaptureFocused",
+        "shouldKeepInboxOnWebEdgeAndTasksOnWebEdge",
+        "shouldNotBeAbleToAddCaptures",
+        "shouldNotSeeCaptureOnCurrentPane",
+        "shouldNotSeeQuickAddCapture",
+        "shouldNotSeeQuickCaptureField",
+        "shouldNotSeeQuickCaptureShortcutHint",
+        "shouldNotSeeSnoozedOrTrashOnRail",
+        "shouldSeeCaptureContentLink",
+        "shouldSeeCaptureContentWithoutLinks",
+        "shouldSeeCaptureOnCurrentPane",
+        "shouldSeeCaptureSnippetReadable",
+        "shouldSeeCaptureSourceUrl",
+        "shouldSeeDenseCaptureSnippet",
+        "shouldSeeEveryCaptureContent",
+        "shouldSeeInboxCaptureActions",
+        "shouldSeeInboxModeSeparatedFromTaskFamily",
+        "shouldSeeInboxPaneTabs",
+        "shouldSeeInboxSurfaceDistinctFromTaskSurface",
+        "shouldSeeInboxTriageSurface",
+        "shouldSeeNoCountOnCaptureSection",
+        "shouldSeeQuickAddCapture",
+        "shouldSeeQuickCaptureShortcutHint",
+        "shouldSeeQuickCaptureShortcutHintReadable",
+        "shouldSeeRailCaptureHighlighted",
+        "shouldSeeUsableCaptureActionTargets"
+      ]
+    },
+    "process": {
+      "actions": [
+        "cancelPromoteSheet",
+        "confirmPromoteOnList",
+        "confirmPromoteOnListAndProject",
+        "confirmPromoteOnProject",
+        "confirmPromoteUnlisted",
+        "openPromoteProjectPicker",
+        "openPromoteSheet",
+        "processCaptureToProject",
+        "processCaptureToTask"
+      ],
+      "checks": [
+        "shouldSeePromoteListUnlisted",
+        "shouldSeePromoteSheet",
+        "shouldSeePromoteTitlePrefill"
+      ]
+    }
+  },
+  "goalsByFeature": {
+    "out-of-scope": [
+      {
+        "title": "Phase 7: Authentication Overhaul",
+        "goal": "Replace API token UX with passkeys for proper user authentication before public release"
+      },
+      {
+        "title": "Identity slice: Agent principals - Complete ✓",
+        "goal": "Let the bot team sit on the task board as first-class org members, without punching the human passkey invariant."
+      }
+    ],
+    "other": [
+      {
+        "title": "Phase 8.5: Architecture Cleanup",
+        "goal": "Establish proper modular monolith architecture before adding new entities"
+      },
+      {
+        "title": "Phase 10: Polish + AI (Post-Launch)",
+        "goal": "Vision Phase C - refine based on usage, add intelligent features"
+      }
+    ],
+    "lists-and-tasks": [
+      {
+        "title": "ADR-001 Migration: Modules, Workflows, and Edges",
+        "goal": "Move the API to the architecture in [ADR-001](./architecture/adr/001-modules-workflows-edges.md): lifecycle-shaped modules with no storage dependencies between them, workflows and policies for cross-module rules, a unit of work for atomic changes, history as the event sink, and one HTTP edge per client plus a versioned public API."
+      },
+      {
+        "title": "Named lists: View my named lists - Complete ✓",
+        "goal": "A member can open the board and see this organization’s named lists — or the empty lists view if there are none."
+      },
+      {
+        "title": "Named lists: Create a new named list - Complete ✓",
+        "goal": "A member (including an agent) can create a named list. After create, it appears in the existing Lists view."
+      },
+      {
+        "title": "Named lists: Add an existing task to a list - Complete ✓",
+        "goal": "A member can put an existing open task onto a named list. Afterward it shows as on that list."
+      },
+      {
+        "title": "Named lists: Add a new task to a list directly - Complete ✓",
+        "goal": "A member can create a new task already on a named list. After create it shows on that list."
+      },
+      {
+        "title": "Named lists: Take a task off a list - Complete ✓",
+        "goal": "A member can take an open task off a named list. Afterward it is unlisted."
+      },
+      {
+        "title": "Named lists: Delete an empty named list - Complete ✓",
+        "goal": "A member can delete a named list that has no open tasks. Afterward it is gone from the Lists view, and its name can be reused."
+      },
+      {
+        "title": "Named lists: Order tasks in a list - Complete ✓",
+        "goal": "A member can see the open tasks on a named list in an order, and change that order."
+      },
+      {
+        "title": "Named lists: Order unlisted tasks - Complete ✓",
+        "goal": "A member can see the open tasks that are not on a named list, in an order, and change that order."
+      },
+      {
+        "title": "All has two modes - Complete ✓",
+        "goal": "On the Tasks All view, a member can switch between (1) every pile at once, grouped by list, no reorder, and (2) one pile (a named list, or unlisted), where they can change that pile’s open order."
+      },
+      {
+        "title": "Create a named list from All - Complete ✓",
+        "goal": "On Tasks All, a member can create a new named list from the pile dropdown. They don’t have to go to the Lists page."
+      },
+      {
+        "title": "Delete a named list from All - Complete ✓",
+        "goal": "On Tasks All, when a member is looking at one named list, they can delete that list. They cannot delete from the grouped overview or from Unlisted."
+      },
+      {
+        "title": "Today and Upcoming group by list - Complete ✓",
+        "goal": "On Today and Upcoming, open tasks are grouped by named list (plus unlisted). You cannot change pile order there."
+      },
+      {
+        "title": "Mine uses All’s two-mode picker - Complete ✓",
+        "goal": "On Tasks Mine, a member can pick All lists / a named list / Unlisted, sees only their assigned tasks, and cannot reorder."
+      },
+      {
+        "title": "Lists nav dies - Complete ✓",
+        "goal": "A member cannot open a Lists app. Piles live on Tasks All (and Mine as a filter). Old Lists URLs do not 404."
+      },
+      {
+        "title": "Yoink UI story 2: delete a named list from the rail - Complete ✓",
+        "goal": "A member can delete a named list from its rail-row overflow. Same domain rules already shipped. All’s named-pile delete stays as fallback."
+      },
+      {
+        "title": "Yoink UI story 3: the list is the pile on add-task - Complete ✓",
+        "goal": "On a named-list or Unlisted screen, add-task has no list picker. New tasks land on that pile. Smart views and All overview keep the picker."
+      },
+      {
+        "title": "Yoink UI story 6: Mine leftovers - Complete ✓",
+        "goal": "Mine is only the smart view of my assigned open tasks, grouped by list. The leftover All two-mode pile picker is gone."
+      },
+      {
+        "title": "Yoink UI story 7: retire All - Complete ✓",
+        "goal": "All is gone as a destination. Old All URLs and delete-while-viewing land on Today. Create and delete keep the homes they already have."
+      },
+      {
+        "title": "Yoink UI story 9: mobile Tasks rail is a swipe drawer - Complete ✓",
+        "goal": "On a phone, Tasks content owns the screen. The approved flat rail is a swipe drawer, not always-open. Desktop sidebar stays."
+      },
+      {
+        "title": "Yoink UI story 10: larger complete control - Complete ✓",
+        "goal": "Completing a task is an obvious tap on a large “done” control, not a tiny multi-select checkbox."
+      },
+      {
+        "title": "Yoink UI story 11: swipe to complete - Complete ✓",
+        "goal": "On a phone, swiping a task row completes it — the same outcome as the large complete control."
+      },
+      {
+        "title": "Yoink UI story 12: one-pile drag to reorder - Complete ✓",
+        "goal": "On a named-list or Unlisted screen, a member reorders open tasks by dragging — not kit-only up/down."
+      },
+      {
+        "title": "Yoink UI story 13: align complete circle and icons with the title - Complete ✓",
+        "goal": "The complete circle and trailing icons sit on the same visual line as the task title."
+      },
+      {
+        "title": "Yoink UI story 15: named-list overflow above the mobile drawer - Complete ✓",
+        "goal": "In the mobile Tasks drawer, named-list ⋯ opens the Delete menu on top of the drawer so Delete is reachable. Desktop sidebar overflow stays working."
+      },
+      {
+        "title": "Yoink UI story 16: explicit Edit control on task rows - Complete ✓",
+        "goal": "Task rows open edit from an explicit Edit control — not by tapping the title."
+      },
+      {
+        "title": "Yoink UI story 17: desktop sidebar named-list overflow - Complete ✓",
+        "goal": "On the desktop always-visible sidebar, named-list ⋯ opens a usable Delete menu above other chrome. Mobile drawer ⋯ from #87 does not regress."
+      },
+      {
+        "title": "Yoink UI story 18: wrap named-list names in the rail - Complete ✓",
+        "goal": "Named-list labels in the rail wrap to additional lines instead of truncating to one ellipsis line."
+      },
+      {
+        "title": "Yoink UI story 19: one-pile drag across many slots - Complete ✓",
+        "goal": "On a named-list or Unlisted screen, one continuous drag can move an open task across any number of open slots (for example last → first) before release."
+      }
+    ],
+    "capture": [
+      {
+        "title": "Yoink UI story 1: single rail + direct list screens - Complete ✓",
+        "goal": "A member can move among Inbox, smart views, named lists, and Unlisted from one rail. Named list and Unlisted are direct screens. All remains the working fallback for create/delete."
+      },
+      {
+        "title": "Yoink UI story 4: Inbox pane with Snoozed and Trash tabs - Complete ✓",
+        "goal": "The Inbox rail destination is a capture pane. Inbox is the home tab; Snoozed and Trash sit beside it. Not a list of tasks."
+      },
+      {
+        "title": "Yoink UI story 5: Promote sheet with optional list - Complete ✓",
+        "goal": "From Inbox, Promote opens a thin sheet: title plus optional list, default Unlisted. The capture leaves Inbox after confirm; the new task is created as today."
+      },
+      {
+        "title": "Yoink UI story 8: mobile rail inside Tasks - Complete ✓",
+        "goal": "On a phone, the approved flat rail lives inside the Tasks tab. Bottom tabs stay Inbox | Tasks. Desktop rail does not change."
+      },
+      {
+        "title": "Yoink UI story 14: linkify http(s) URLs in capture content - Complete ✓",
+        "goal": "A capture that contains an `http://` or `https://` URL — as the whole body, or inside a note — is clickable on Inbox, Snoozed, and Trash."
+      }
+    ],
+    "projects": [
+      {
+        "title": "Phase 9: Folders + Notes (Post-Launch)",
+        "goal": "Vision Phase B - add organizational structure and reference material"
+      }
+    ]
+  },
+  "artifactsByFeature": {
+    "projects": [
+      "135-tasks-in-projects",
+      "136-project-status",
+      "137-project-page",
+      "138-project-history",
+      "139-project-import",
+      "147-project-notes",
+      "148-bot-proposals",
+      "149-obsidian-notes",
+      "projections",
+      "proposed-projects"
+    ],
+    "lists-and-tasks": [
+      "141-four-tabs-phone",
+      "144-work-screen",
+      "adr-001-work",
+      "list-add-focus",
+      "sidebar-count-while-saving",
+      "sidebar-desktop",
+      "work-due-first"
+    ],
+    "other": [
+      "142-desktop-sections",
+      "185-one-owner",
+      "186-owner-invite",
+      "187-no-owner-badge",
+      "188-invite-lock",
+      "190-owner-handover",
+      "191-member-roles"
+    ],
+    "process": [
+      "143-process-one-at-a-time"
+    ],
+    "review": [
+      "145-review-attention",
+      "146-review-done-list"
+    ],
+    "capture": [
+      "verify-capture"
+    ]
+  },
+  "gaps": {
+    "starterOutOfScope": [
+      "Browser extension capture (extension edge / sourceApp metadata) — not driven as a verified UI entry point in the starter map.",
+      "Passkey management and passkey login — Playwright throws UnsupportedOperationError for listPasskeys / registerPasskey / deletePasskey.",
+      "Most admin surfaces (owner invites, handover, member roles) — listed under out-of-scope use-cases; not in the five starter features."
+    ],
+    "playwrightUnsupported": [
+      "deletePasskey",
+      "listPasskeys",
+      "listTasks",
+      "pinTask",
+      "processCaptureToProject",
+      "processCaptureToTask",
+      "registerPasskey",
+      "unpinTask"
+    ],
+    "apiShortcutsPreferUiRecipe": [
+      "changeProjectStatus",
+      "completeTask",
+      "createProject"
+    ],
+    "processCaptureDsl": [
+      "processCaptureToTask / processCaptureToProject are UnsupportedOperationError on Playwright — use Promote sheet / Process screen UI DSL instead."
+    ],
+    "createCaptureMixed": [
+      "createCapture uses UI quick-add for plain content; page.request POST when sourceUrl, sourceApp, or multiline content is set. Recipes that need the real web path must use pressQuickCaptureShortcut + submitFocusedQuickCapture (or pane quick-add), not the metadata API branch."
+    ],
+    "entryPointsUnverified": [
+      "Phone share target (shareContent) — covered by sharing.test.ts but not by the starter capture proof.",
+      "Android / iOS share sheet and Chrome extension — no Playwright driver; report as unverified.",
+      "API / bot createCapture — HTTP driver only; do not claim UI verification from HTTP."
+    ]
+  }
+}

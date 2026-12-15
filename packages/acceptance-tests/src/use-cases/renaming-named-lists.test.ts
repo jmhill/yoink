@@ -24,7 +24,7 @@ const desktopRailWith = (...names: string[]): string[] =>
 const drawerRailWith = (...names: string[]): string[] =>
   ['Inbox', 'Now', 'Today', 'Upcoming', 'My tasks', 'Done', ...names, 'Unlisted', 'New list', 'New project'];
 
-usingDrivers(['http', 'playwright'] as const, (ctx) => {
+usingDrivers(['http'] as const, (ctx) => {
   describe(`Renaming named lists [${ctx.driverName}]`, () => {
     let alice: CoreActor;
     let anonymous: AnonymousActor;

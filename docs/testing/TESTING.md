@@ -146,6 +146,26 @@ The model rejects the confirm (`PROJECT_CONFIRM_REQUIRES_PERSON`); the buggy dec
 
 ---
 
+## Feature map / verify-yoink
+
+Project-local verification skill for agents: `.cursor/skills/verify-yoink/SKILL.md` (Launch, Doctor, Drive, Evidence, Cleanup, Helpers). Behavior map: `.cursor/skills/verify-yoink/features/` (capture, process, lists-and-tasks, projects, review).
+
+**What it checks:** agents can launch the Docker SUT, drive real UI recipes through the Playwright acceptance driver, and record accessibility snapshot + screenshot evidence. The generated index groups DSL methods, use-case files/drivers, PLAN Goal lines, and `docs/pr-artifacts/` folders; it flags Playwright `page.request` shortcuts vs UI paths and lists known gaps.
+
+**Commands**
+
+```bash
+./.cursor/skills/verify-yoink/helpers/launch.sh
+./.cursor/skills/verify-yoink/helpers/doctor.sh
+./.cursor/skills/verify-yoink/helpers/prove-capture.sh   # capture UI proof
+./.cursor/skills/verify-yoink/helpers/cleanup.sh         # evidence under docs/pr-artifacts/ survives
+node tools/feature-map/generate-index.mjs               # regenerate features/_generated-index.json + README index
+```
+
+**Show a failure:** skip the UI path and call only an API shortcut (for example `createCapture` with `sourceUrl` set) while claiming web UI proof — the feature map marks that path unverified; the prove-capture helper requires `pressQuickCaptureShortcut` + `submitFocusedQuickCapture` and both `desktop_inbox_with_note.png` and `desktop_inbox_with_note.aria.yml`.
+
+---
+
 ## Acceptance Tests
 
 Located in `packages/acceptance-tests/`, these tests verify end-to-end behavior against the actual Docker container. They use Dave Farley's 4-layer architecture.

@@ -38,6 +38,10 @@ Designs for a UI story live in `docs/design/<issue>-<slug>/` (e.g. `docs/design/
 
 Every commit should be potentially releasable. Use branch by abstraction, expand/migrate/contract, backwards-compatible API design, evolutionary database design, and feature toggles to maintain a releasable state.
 
+## Verification skill
+
+For driving the real web UI and the feature map, see `.cursor/skills/verify-yoink/SKILL.md` and `.cursor/skills/verify-yoink/features/`. Regenerate the map index with `node tools/feature-map/generate-index.mjs`.
+
 ## Current Status
 
 See `docs/PLAN.md` for implementation progress. Always update `docs/PLAN.md` when completing tasks.

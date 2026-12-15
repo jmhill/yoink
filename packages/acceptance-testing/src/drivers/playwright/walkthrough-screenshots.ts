@@ -1,5 +1,5 @@
 import { existsSync } from 'node:fs';
-import { mkdir } from 'node:fs/promises';
+import { mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 
 /**
@@ -30,6 +30,27 @@ export const walkthroughScreenshotPath = (input: {
     'pr-artifacts',
     input.story,
     `${input.viewport}_${input.step}.png`
+  );
+};
+
+export const accessibilitySnapshotPath = (input: {
+  repoRoot: string;
+  story: string;
+  viewport: WalkthroughViewport;
+  step: string;
+}): string => {
+  if (!STORY_PATTERN.test(input.story)) {
+    throw new Error(`Walkthrough story folder must be a kebab-case slug: ${input.story}`);
+  }
+  if (!STEP_PATTERN.test(input.step)) {
+    throw new Error(`Accessibility snapshot step must be snake_case: ${input.step}`);
+  }
+  return path.join(
+    input.repoRoot,
+    'docs',
+    'pr-artifacts',
+    input.story,
+    `${input.viewport}_${input.step}.aria.yml`
   );
 };
 
@@ -311,5 +332,29 @@ export const saveWalkthroughPng = async (input: {
     path: dest,
     style: input.includeToasts ? SHOW_TOASTS_STYLE : HIDE_TOASTS_STYLE,
   });
+  return dest;
+};
+
+export const saveAccessibilityYaml = async (input: {
+  page: {
+    locator: (selector: string) => {
+      ariaSnapshot: () => Promise<string>;
+    };
+  };
+  fromDir: string;
+  story: string;
+  viewport: WalkthroughViewport;
+  step: string;
+  root?: string;
+}): Promise<string> => {
+  const dest = accessibilitySnapshotPath({
+    repoRoot: findRepoRoot(input.fromDir),
+    story: input.story,
+    viewport: input.viewport,
+    step: input.step,
+  });
+  await mkdir(path.dirname(dest), { recursive: true });
+  const yaml = await input.page.locator(input.root ?? 'body').ariaSnapshot();
+  await writeFile(dest, `${yaml}\n`, 'utf8');
   return dest;
 };

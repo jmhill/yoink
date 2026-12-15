@@ -72,6 +72,10 @@ pnpm --filter @yoink/api exec vitest run \
   src/modules/task-management/domain/decisions/decide-change-status.property.test.ts \
   src/modules/captures/domain/decisions/decide-snooze.property.test.ts
 
+# Model-based project proposal lifecycle (pure level 1; no Docker)
+pnpm --filter @yoink/api exec vitest run \
+  src/modules/task-management/domain/decisions/project-proposal-lifecycle.model.test.ts
+
 # Run acceptance tests with verbose output
 pnpm --filter @yoink/acceptance-tests test
 ```
@@ -104,6 +108,41 @@ pnpm --filter @yoink/api exec vitest run \
 ```
 
 The “rejects a dropped, duplicated, or unknown id” property fails. fast-check shrinks to a tiny counterexample such as open ids `["a","aa"]` with requested `["aa","aa"]` (same length, one open id dropped and another duplicated). Length alone cannot catch that case — only the set-size check does. Restore the check before opening a PR; product behavior must not change.
+
+---
+
+## Model-based test: project proposal lifecycle
+
+Level 1 uses fast-check `fc.commands` + `modelRun` against a plain TypeScript table model (no XState, no Docker). Commands drive `decideCreateProject`, `decideConfirmProposal`, `decideDeclineProposal`, `decideRestoreProposal`, and `decideChangeProjectStatus`. The model tracks statuses `proposed | active | waiting | someday | done | declined` and actors person / bot. Assertions compare accepted vs rejected plus error `type`, not messages.
+
+**What it checks:** bot creates only `proposed`; person creates `active` / `someday` (never `proposed`); confirm / decline / restore are person-only with the status gates in the factory brief; restore fails when the name is held; change-status among working statuses enforces person for done/reopen and `openTasks` when open tasks remain; everything else is rejected.
+
+**Run**
+
+```bash
+pnpm --filter @yoink/api exec vitest run \
+  src/modules/task-management/domain/decisions/project-proposal-lifecycle.model.test.ts
+```
+
+**Show a failure (throwaway only — do not merge)**
+
+On a branch you will discard, let a bot confirm a proposal in `decide-confirm-proposal.ts` by skipping the person check when `project.status === 'proposed'`:
+
+```ts
+const person = requirePerson(command.actor);
+if (person.isErr()) {
+  // DELIBERATE BUG — do not merge
+  if (project.status !== 'proposed') {
+    return err(projectConfirmRequiresPersonError());
+  }
+}
+```
+
+Then run the model test above. It fails and shrinks to a short history such as:
+
+`[Create(bot,Harbor,proposed,open=0),Confirm(bot,#0,active,-)]`
+
+The model rejects the confirm (`PROJECT_CONFIRM_REQUIRES_PERSON`); the buggy decide accepts it. Restore the person check before opening a PR; product behavior must not change. Level 2 (`asyncModelRun` through `usingDrivers(['http'])`) is a stretch and is not in this slice.
 
 ---
 

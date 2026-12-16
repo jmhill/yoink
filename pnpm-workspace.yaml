@@ -20,7 +20,10 @@ overrides:
   cross-spawn: '>=7.1.1 <8'
   picomatch: '>=4.0.4'
   browserslist: '>=4.28.7'
-  vite: '^6.4.4'
+  # GHSA-p4f5-76q4-ffq7: 6.4.5 is vulnerable (<6.4.6). Vitest 3.2.7 (latest 3.x)
+  # and vite-node still accept ^5 || ^6 || ^7.0.0-0, so a parent upgrade cannot
+  # force the patch. Stay on the 6.4 line the apps already build with.
+  vite: '^6.4.6'
   launch-editor: '>=2.14.2'
   # Fastify 5 resolves find-my-way 9.x; 9.7.0 fixes GHSA-c96f-x56v-gq3h.
   find-my-way: '>=9.7.0'

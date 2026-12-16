@@ -1,0 +1,312 @@
+# Reasons the overview gives for a pull request that needs Justin.
+# `projections check -p overview` runs them. A route whose body only changes
+# has no reason. The sunset warning stays on the HTTP routes comparator.
+format: projections.comparator-tests
+version: 0
+
+cases:
+  - name: adding a column names the table and the column
+    before:
+      extraction:
+        protocolVersion: 0
+        schema: graph/v0
+        entities:
+          - id: table:organizations
+            kind: table
+            label: organizations
+            data: {area: database, group: organizations}
+        relationships: []
+    after:
+      extraction:
+        protocolVersion: 0
+        schema: graph/v0
+        entities:
+          - id: table:organizations
+            kind: table
+            label: organizations
+            data: {area: database, group: organizations}
+          - id: column:organizations/time_zone
+            kind: column
+            label: time_zone
+            data: {area: database, group: organizations, table: "table:organizations", type: TEXT}
+        relationships: []
+    expect:
+      changes:
+        - item: column:organizations/time_zone
+          status: added
+          summary: "Needs Justin: column `time_zone` was added on table `organizations`. Open the Data model view."
+
+  - name: removing an index names the table and the index
+    before:
+      extraction:
+        protocolVersion: 0
+        schema: graph/v0
+        entities:
+          - id: "constraint:tasks/index/tasks_list"
+            kind: constraint
+            label: tasks_list
+            data: {area: database, group: tasks, type: index, table: tasks}
+        relationships: []
+    after:
+      extraction:
+        protocolVersion: 0
+        schema: graph/v0
+        entities: []
+        relationships: []
+    expect:
+      changes:
+        - item: "constraint:tasks/index/tasks_list"
+          status: removed
+          summary: "Needs Justin: index `tasks_list` was removed on table `tasks`. Open the Data model view."
+
+  - name: changing a foreign key names the relation and the table
+    before:
+      extraction:
+        protocolVersion: 0
+        schema: graph/v0
+        entities:
+          - id: "constraint:invitations/foreign-key/invited_by_user_id"
+            kind: constraint
+            label: "foreign-key (invited_by_user_id)"
+            data:
+              area: database
+              group: invitations
+              type: foreign-key
+              table: invitations
+              onDelete: RESTRICT
+        relationships: []
+    after:
+      extraction:
+        protocolVersion: 0
+        schema: graph/v0
+        entities:
+          - id: "constraint:invitations/foreign-key/invited_by_user_id"
+            kind: constraint
+            label: "foreign-key (invited_by_user_id)"
+            data:
+              area: database
+              group: invitations
+              type: foreign-key
+              table: invitations
+              onDelete: SET NULL
+        relationships: []
+    expect:
+      changes:
+        - item: "constraint:invitations/foreign-key/invited_by_user_id"
+          status: modified
+          summary: "Needs Justin: relation `foreign-key (invited_by_user_id)` was changed on table `invitations`. Open the Data model view."
+
+  - name: removing a route names the route
+    before:
+      extraction:
+        protocolVersion: 0
+        schema: graph/v0
+        volatile:
+          - {collection: entities, kinds: [route], path: /data/retirementStillOpen}
+        entities:
+          - id: "route:GET /api/captures"
+            kind: route
+            label: "GET /api/captures"
+            data:
+              area: api
+              group: public-alias
+              retiresOn: "2027-03-01"
+              retirementStillOpen: true
+        relationships: []
+    after:
+      extraction:
+        protocolVersion: 0
+        schema: graph/v0
+        volatile:
+          - {collection: entities, kinds: [route], path: /data/retirementStillOpen}
+        entities: []
+        relationships: []
+    expect:
+      changes:
+        - item: "route:GET /api/captures"
+          status: removed
+          summary: "Needs Justin: route `GET /api/captures` was removed. Open the HTTP routes view."
+
+  - name: removing a current route with no retirement date still needs Justin
+    before:
+      extraction:
+        protocolVersion: 0
+        schema: graph/v0
+        entities:
+          - id: "route:GET /api/v1/captures"
+            kind: route
+            label: "GET /api/v1/captures"
+            data:
+              area: api
+              group: public-v1
+              signature: "none apps/api/src/edges/public-api/v1/captures.ts"
+        relationships: []
+    after:
+      extraction:
+        protocolVersion: 0
+        schema: graph/v0
+        entities: []
+        relationships: []
+    expect:
+      changes:
+        - item: "route:GET /api/v1/captures"
+          status: removed
+          summary: "Needs Justin: route `GET /api/v1/captures` was removed. Open the HTTP routes view."
+
+  - name: adding a route names the route
+    before:
+      extraction:
+        protocolVersion: 0
+        schema: graph/v0
+        entities: []
+        relationships: []
+    after:
+      extraction:
+        protocolVersion: 0
+        schema: graph/v0
+        entities:
+          - id: "route:POST /api/v1/captures"
+            kind: route
+            label: "POST /api/v1/captures"
+            data: {area: api, group: public-v1}
+        relationships: []
+    expect:
+      changes:
+        - item: "route:POST /api/v1/captures"
+          status: added
+          summary: "Needs Justin: route `POST /api/v1/captures` was added. Open the HTTP routes view."
+
+  - name: changing a route signature is not a reason
+    before:
+      extraction:
+        protocolVersion: 0
+        schema: graph/v0
+        entities:
+          - id: "route:GET /api/captures"
+            kind: route
+            label: "GET /api/captures"
+            data: {area: api, group: public-alias, signature: "combined edges/public-api/v1/captures.ts"}
+        relationships: []
+    after:
+      extraction:
+        protocolVersion: 0
+        schema: graph/v0
+        entities:
+          - id: "route:GET /api/captures"
+            kind: route
+            label: "GET /api/captures"
+            data: {area: api, group: public-alias, signature: "combined edges/public-api/v1/captures.ts retires 2027-03-01"}
+        relationships: []
+    expect:
+      changes:
+        - item: "route:GET /api/captures"
+          status: modified
+          summary: null
+
+  - name: a domain file importing an adapter names the file and the import
+    before:
+      extraction:
+        protocolVersion: 0
+        schema: graph/v0
+        entities: []
+        relationships: []
+    after:
+      extraction:
+        protocolVersion: 0
+        schema: graph/v0
+        entities:
+          - id: "crossing:apps/api/src/access/domain/email.ts ../infrastructure/sqlite-user-store.js"
+            kind: crossing
+            label: apps/api/src/access/domain/email.ts
+            data:
+              area: module
+              group: domain
+              file: apps/api/src/access/domain/email.ts
+              specifier: ../infrastructure/sqlite-user-store.js
+              fromLayer: domain
+              toLayer: infrastructure
+        relationships: []
+    expect:
+      changes:
+        - item: "crossing:apps/api/src/access/domain/email.ts ../infrastructure/sqlite-user-store.js"
+          status: added
+          summary: "Needs Justin: `apps/api/src/access/domain/email.ts` imports `../infrastructure/sqlite-user-store.js`. Open the Module boundaries view."
+
+  - name: removing a boundary crossing is not a reason
+    before:
+      extraction:
+        protocolVersion: 0
+        schema: graph/v0
+        entities:
+          - id: "crossing:apps/api/src/access/domain/email.ts ../infrastructure/sqlite-user-store.js"
+            kind: crossing
+            label: apps/api/src/access/domain/email.ts
+            data:
+              area: module
+              group: domain
+              file: apps/api/src/access/domain/email.ts
+              specifier: ../infrastructure/sqlite-user-store.js
+        relationships: []
+    after:
+      extraction:
+        protocolVersion: 0
+        schema: graph/v0
+        entities: []
+        relationships: []
+    expect:
+      changes:
+        - item: "crossing:apps/api/src/access/domain/email.ts ../infrastructure/sqlite-user-store.js"
+          status: removed
+          summary: null
+
+  - name: a module change that is not a boundary crossing is not a reason
+    before:
+      extraction:
+        protocolVersion: 0
+        schema: graph/v0
+        entities:
+          - id: module:captures/domain
+            kind: module
+            label: captures/domain
+            data: {area: module, group: domain, layer: domain, name: captures/domain}
+        relationships: []
+    after:
+      extraction:
+        protocolVersion: 0
+        schema: graph/v0
+        entities:
+          - id: module:captures/domain
+            kind: module
+            label: captures/domain
+            data: {area: module, group: domain, layer: domain, name: captures}
+        relationships: []
+    expect:
+      changes:
+        - item: module:captures/domain
+          status: modified
+          summary: null
+
+  - name: an unchanged picture has no reason
+    before:
+      extraction:
+        protocolVersion: 0
+        schema: graph/v0
+        entities:
+          - id: table:organizations
+            kind: table
+            label: organizations
+            data: {area: database, group: organizations}
+        relationships: []
+    after:
+      extraction:
+        protocolVersion: 0
+        schema: graph/v0
+        entities:
+          - id: table:organizations
+            kind: table
+            label: organizations
+            data: {area: database, group: organizations}
+        relationships: []
+    expect:
+      count:
+        changes: 0

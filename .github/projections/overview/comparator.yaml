@@ -1,0 +1,50 @@
+# A pull request needs Justin when its overview shows a database change, a route
+# added or removed, or a domain file importing an adapter.
+#
+# The HTTP routes comparator still says when a legacy /api alias is removed
+# before its sunset. This rule does not repeat that warning. A route whose
+# signature only changes is not a reason. The module-boundaries rule still
+# judges the layer graph; this names the file and the import.
+format: projections.comparator
+version: 0
+description: >-
+  Needs Justin when a table, column, index, or relation changes, a route is added
+  or removed, or a domain file imports an adapter.
+
+functions:
+  verb:
+    description: The change word in a reason line.
+    params:
+      - {name: status, type: string}
+    returns: string
+    body: "status == 'added' ? 'added' : status == 'removed' ? 'removed' : 'changed'"
+  schemaWord:
+    description: Whether a database item is a table, column, index, or relation.
+    params:
+      - {name: item, type: Item}
+    returns: string
+    body: |-
+      item.kind == 'table' ? 'table'
+        : item.kind == 'column' ? 'column'
+        : item.data.?type.orValue('') == 'index' || item.data.?type.orValue('') == 'unique' ? 'index'
+        : 'relation'
+  tableName:
+    description: The table a column, index, or relation belongs to.
+    params:
+      - {name: item, type: Item}
+    returns: string
+    body: "has(item.data.group) ? string(item.data.group) : item.label"
+
+classify:
+  where: >
+    change.collection == 'entities' && (
+      (item.data.?area.orValue('') == 'database' && (item.kind == 'table' || item.kind == 'column' || item.kind == 'constraint'))
+      || (item.kind == 'route' && (change.status == 'added' || change.status == 'removed'))
+      || (item.kind == 'crossing' && change.status == 'added')
+    )
+  summary: >
+    cond({
+      item.kind == 'crossing': 'Needs Justin: `%s` imports `%s`. Open the Module boundaries view.'.format([string(item.data.file), string(item.data.specifier)]),
+      item.kind == 'route': 'Needs Justin: route `%s` was %s. Open the HTTP routes view.'.format([item.label, verb(change.status)]),
+      item.kind == 'table': 'Needs Justin: table `%s` was %s. Open the Data model view.'.format([item.label, verb(change.status)])
+    }, 'Needs Justin: %s `%s` was %s on table `%s`. Open the Data model view.'.format([schemaWord(item), item.label, verb(change.status), tableName(item)]))

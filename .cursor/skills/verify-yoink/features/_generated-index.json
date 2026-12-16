@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T08:36:55.926Z",
+  "generatedAt": "2026-12-15T15:50:02.649Z",
   "counts": {
     "dslActions": 315,
     "dslChecks": 292,
@@ -1023,24 +1023,24 @@
         "file": "leaving-organizations.test.ts",
         "slug": "leaving-organizations",
         "drivers": [
-          "playwright",
-          "http"
+          "http",
+          "playwright"
         ],
         "describes": [
-          "Leaving organizations [${ctx.driverName}]",
-          "Leaving organizations - HTTP limitations [${ctx.driverName}]"
+          "Leaving organizations — session info [${ctx.driverName}]",
+          "Leaving organizations [${ctx.driverName}]"
         ]
       },
       {
         "file": "managing-invitations.test.ts",
         "slug": "managing-invitations",
         "drivers": [
-          "playwright",
-          "http"
+          "http",
+          "playwright"
         ],
         "describes": [
           "Managing organization invitations [${ctx.driverName}]",
-          "Managing invitations - HTTP limitations [${ctx.driverName}]"
+          "Managing organization invitations — smoke [${ctx.driverName}]"
         ]
       },
       {
@@ -1170,12 +1170,12 @@
         "file": "switching-organizations.test.ts",
         "slug": "switching-organizations",
         "drivers": [
-          "playwright",
-          "http"
+          "http",
+          "playwright"
         ],
         "describes": [
-          "Switching organizations [${ctx.driverName}]",
-          "Switching organizations - HTTP limitations [${ctx.driverName}]"
+          "Switching organizations — session info [${ctx.driverName}]",
+          "Switching organizations [${ctx.driverName}]"
         ]
       },
       {
@@ -1245,9 +1245,11 @@
         "file": "workspace-owner.test.ts",
         "slug": "workspace-owner",
         "drivers": [
+          "http",
           "playwright"
         ],
         "describes": [
+          "Workspace owner API [${ctx.driverName}]",
           "Workspace owner [${ctx.driverName}]"
         ]
       }

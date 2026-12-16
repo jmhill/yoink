@@ -50,6 +50,8 @@ jobs:
     env:
       # Compare the whole PR to its base, not HEAD^1 (multi-commit PRs).
       TURBO_SCM_BASE: ${{ github.event.pull_request.base.sha }}
+      PLAN_CHECK_BASE: ${{ github.event.pull_request.base.sha }}
+      PLAN_CHECK_PR: ${{ github.event.pull_request.number }}
 
     steps:
       - name: Checkout

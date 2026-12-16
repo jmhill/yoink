@@ -34,6 +34,12 @@
  *
  * - Comments, including JSDoc examples.
  * - `*.test.ts` files (the walker and {@link classifyApiPath} both skip them).
+ *   Renaming production SQL to `*.test.ts` to dodge this scan is blocked by
+ *   the suite-registration check in `table-ownership.test.ts`: every
+ *   `*.test.ts` under `apps/api` must register a real `it`/`test` call. Empty
+ *   or export-only "tests" fail that check. Scanning colocated tests for
+ *   cross-owner SQL (so a renamed file with a dummy `it()` still fails) is a
+ *   follow-up; today that would trip legitimate store/HTTP seed SQL.
  * - `src/tests/helpers/**` only. That directory holds test-support helpers
  *   that are not test suites. A file anywhere else, including the rest of
  *   `src/tests/`, is not this exemption. Production paths are not exempt.

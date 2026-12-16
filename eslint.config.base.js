@@ -16,7 +16,18 @@ const baseRules = {
       caughtErrorsIgnorePattern: '^_',
     },
   ],
-  '@typescript-eslint/no-explicit-any': 'warn',
+  '@typescript-eslint/no-explicit-any': 'error',
+  // Double assertion erases type safety. Prefer a narrow helper, Zod parse, or
+  // a single justified assertion. Tests may still use it (see override below).
+  'no-restricted-syntax': [
+    'error',
+    {
+      selector:
+        'TSAsExpression[expression.type="TSAsExpression"][expression.typeAnnotation.type="TSUnknownKeyword"]',
+      message:
+        'Do not use `as unknown as`. Prefer a typed helper, Zod parse, or fix the types. Tests may use it; production needs an allowlisted override with a reason.',
+    },
+  ],
 };
 
 export default [
@@ -40,6 +51,17 @@ export default [
       '@typescript-eslint': tsPlugin,
     },
     rules: baseRules,
+  },
+  {
+    // Test doubles and fixture casting stay out of the production ban.
+    files: [
+      'src/**/*.{test,spec}.{ts,tsx}',
+      'src/**/*.property.test.ts',
+      'src/**/*.model.test.ts',
+    ],
+    rules: {
+      'no-restricted-syntax': 'off',
+    },
   },
   {
     files: ['src/**/*.{tsx,jsx}'],

@@ -1,0 +1,48 @@
+{
+  "format": "projections.bookmarks",
+  "version": 0,
+  "bookmarks": [
+    {
+      "id": "workspace-dependencies-pr-436",
+      "title": "#436 Add fast-check property tests for pure decide functions",
+      "projectionId": "workspace-dependencies",
+      "before": "1e23ab5ae50e63c46994a1b697357bdf5a8d4204",
+      "after": "562cca369e54450e7b5674bddf11f5763e9ff9ac"
+    },
+    {
+      "id": "typescript-public-api-pr-416",
+      "title": "#416 M6.6: remove the retired admin prefix (#416)",
+      "projectionId": "typescript-public-api",
+      "before": "85c2cb7930b60c9087cd23ae8998afaae027c0a3",
+      "after": "5eb6b0df84b8ed0fa9c5d17c2f279ff24ba02529"
+    },
+    {
+      "id": "client-edges-pr-416",
+      "title": "#416 M6.6: remove the retired admin prefix (#416)",
+      "projectionId": "client-edges",
+      "before": "85c2cb7930b60c9087cd23ae8998afaae027c0a3",
+      "after": "5eb6b0df84b8ed0fa9c5d17c2f279ff24ba02529"
+    },
+    {
+      "id": "http-routes-pr-416",
+      "title": "#416 M6.6: remove the retired admin prefix (#416)",
+      "projectionId": "http-routes",
+      "before": "85c2cb7930b60c9087cd23ae8998afaae027c0a3",
+      "after": "5eb6b0df84b8ed0fa9c5d17c2f279ff24ba02529"
+    },
+    {
+      "id": "overview-pr-417",
+      "title": "#417 M7.1: announce the /api alias sunset (#417)",
+      "projectionId": "overview",
+      "before": "5eb6b0df84b8ed0fa9c5d17c2f279ff24ba02529",
+      "after": "689fe9b66c54cd3126dfb07efa81a7dc1c3eaef3"
+    },
+    {
+      "id": "data-model-pr-384",
+      "title": "#384 M5.9: drop the project_notes project foreign key (#384)",
+      "projectionId": "data-model",
+      "before": "5259f75f978d142bd0bf2d9418393b6516417318",
+      "after": "166a120131475f48bcfcea773897a53ca1747e14"
+    }
+  ]
+}

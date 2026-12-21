@@ -10,8 +10,12 @@ From the repo root:
 projections view show -p overview --trust --open
 projections show -p data-model --trust
 projections show -p http-routes --trust
+projections show -p client-edges --trust
+projections show -p table-ownership --trust
 projections show -p module-boundaries --trust
 projections show -p acceptance-vocabulary --trust
+projections show -p workspace-dependencies
+projections show -p typescript-public-api
 ```
 
 `--trust` is required because these extractors are repository code. `overview` is the view to open on a pull request. It counts what was added, changed, or removed in the database, the API routes, and each module layer. The other projections are the full pictures those counts point at.
@@ -31,8 +35,12 @@ On a pull request, the Projections workflow uploads the extractions. It does not
 | `overview` | The three sources below | The default view. A short count of added, changed, and removed items, grouped by table, route edge, or module layer. |
 | `data-model` | `apps/api/src/platform/database/migrations`, in the order `index.ts` applies them | Tables, columns, indexes, and foreign keys. SQL is replayed in memory with `node:sqlite`. |
 | `http-routes` | Fastify registrars under `apps/api/src/edges`, composed the way `app.ts` mounts them | Method, path, auth, and handler. Alias routes under `/api` carry the sunset date from `PUBLIC_API_ALIAS_SUNSET`. |
+| `client-edges` | The same route extraction, grouped by the edge `app.ts` mounts | One HTTP surface per client: web, admin, extension, public API v1, the `/api` alias, leftover legacy `/api` routes, ops, and test fixtures. |
+| `table-ownership` | `TABLE_OWNERS` in `apps/api/src/platform/table-ownership.ts` | Which module owns each table. Review owns no table, so it does not appear. |
 | `module-boundaries` | Workspace `package.json` files, and TypeScript imports under `apps/api/src` | Packages and the domain, application, infrastructure, HTTP, and persistence layers. `.github/projections/module-boundaries/rules.yaml` is loaded because it sits beside the definition. It is not named in `projection.json` the way a comparator is. The advisory rule flags a domain layer importing an adapter, an HTTP edge, or persistence. |
 | `acceptance-vocabulary` | `packages/acceptance-testing/src/dsl` and `packages/acceptance-tests/src/use-cases` | Each DSL method, whether it is an action or a `should*` check, which use cases call it, and which drivers those cases run. A Playwright method whose body calls `page.request` is marked `apiShortcut`. |
+| `workspace-dependencies` | Workspace `package.json` files and `pnpm-lock.yaml` | Declared ranges and lockfile resolutions across the pnpm workspace. |
+| `typescript-public-api` | `@yoink/api-contracts` and `@yoink/infrastructure` entrypoints | The TypeScript public export model of the two shared packages. |
 
 The route comparator flags a removal of a route whose `retirementStillOpen` fact is still true. That fact is volatile, so the day the sunset passes is not reported as a modification. The date itself is the `retiresOn` value copied from `alias-headers.ts` (issue #295). That warning stays on the HTTP routes view. It does not, by itself, say the pull request needs Justin, and it says nothing when the removed route has no retirement date.
 

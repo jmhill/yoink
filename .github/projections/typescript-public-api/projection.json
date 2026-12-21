@@ -1,0 +1,47 @@
+{
+  "id": "typescript-public-api",
+  "title": "TypeScript public API: 2 packages",
+  "extractor": "typescript-public-api",
+  "comparator": "api-compatibility",
+  "renderer": "api",
+  "inputs": {
+    "entrypoints": [
+      {
+        ".": "packages/api-contracts/src/index.ts",
+        "./admin": "packages/api-contracts/src/admin/index.ts",
+        "./extension/v1": "packages/api-contracts/src/extension/v1/index.ts",
+        "./orpc": "packages/api-contracts/src/orpc/index.ts",
+        "./public-api/v1": "packages/api-contracts/src/public-api/v1/index.ts",
+        "./web": "packages/api-contracts/src/web/index.ts"
+      },
+      {
+        ".": "packages/infrastructure/src/index.ts"
+      }
+    ],
+    "tsconfigs": [
+      "packages/api-contracts/tsconfig.json",
+      "packages/infrastructure/tsconfig.json"
+    ]
+  },
+  "presentation": {
+    "versionAttributes": [
+      "value"
+    ]
+  },
+  "relevance": [
+    "packages/api-contracts/tsconfig.json",
+    "packages/api-contracts/**/*.ts",
+    "packages/api-contracts/**/*.tsx",
+    "packages/api-contracts/**/*.mts",
+    "packages/api-contracts/**/*.cts",
+    "packages/api-contracts/**/package.json",
+    "packages/api-contracts/**/tsconfig*.json",
+    "packages/infrastructure/tsconfig.json",
+    "packages/infrastructure/**/*.ts",
+    "packages/infrastructure/**/*.tsx",
+    "packages/infrastructure/**/*.mts",
+    "packages/infrastructure/**/*.cts",
+    "packages/infrastructure/**/package.json",
+    "packages/infrastructure/**/tsconfig*.json"
+  ]
+}

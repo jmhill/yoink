@@ -1,0 +1,27 @@
+{
+  "id": "client-edges",
+  "title": "Client edges",
+  "extractor": {
+    "command": [
+      "node",
+      "projections/client-edges/extract.mjs"
+    ],
+    "access": "files",
+    "sources": [
+      "projections/client-edges/extract.mjs",
+      "projections/client-edges/edges.mjs",
+      "projections/http-routes/routes.mjs"
+    ]
+  },
+  "execution": {
+    "scope": [
+      "apps/api/src/app.ts",
+      "apps/api/src/edges"
+    ],
+    "timeoutMs": 60000
+  },
+  "renderer": "graph",
+  "tokens": {
+    "estimator": "1"
+  }
+}

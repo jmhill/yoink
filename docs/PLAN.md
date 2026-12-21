@@ -10,6 +10,7 @@ For initial product vision and roadmap, see [PRODUCT_VISION.md](./design/PRODUCT
 
 ## Current Status
 
+**Projections: client edges and table ownership** - In review (Adopted workspace-dependencies and typescript-public-api. Added client-edges, which groups the HTTP routes by the edge `app.ts` mounts, and table-ownership, which draws `TABLE_OWNERS`. CI stays on projections 0.5.0. No product behavior change.)
 **CI: vite 6.4.6 audit** - In review (`pnpm.overrides` `vite: '^6.4.6'` (resolved 6.4.6) and direct `vite` ranges in web, admin, and extension. GHSA-p4f5-76q4-ffq7. Vitest stays 3.2.7, the latest 3.x; its `vite` range still allows 6.4.5, so the override is what forces the patch. Zod ignore for #207 stays.)
 **Factory Phase 1: HTTP driver acceptance batch** - In review (62 dual-driver acceptance cases in 13 use-case files now `usingDrivers(['http'])` only; Playwright kept for browser-only blocks and dual core journeys `capturing-notes` / `system-health` for PR smoke. Feedback-loop lever 1. No product behavior change. Timing vs Dec 14 baselines documented in `docs/testing/TESTING.md`; Docker unavailable in this agent env so CI remeasure is post-merge.)
 **Factory Phase 1: fixed-email invite test** - In review (`owner-invites.test.ts` Playwright walkthrough stamps `justin-` / `libby-` emails with `Date.now()` so reruns work on a reused database. Factory feedback-loop lever 5. No product behavior change.)

@@ -1,0 +1,25 @@
+{
+  "id": "table-ownership",
+  "title": "Table ownership",
+  "extractor": {
+    "command": [
+      "node",
+      "projections/table-ownership/extract.mjs"
+    ],
+    "access": "files",
+    "sources": [
+      "projections/table-ownership/extract.mjs",
+      "projections/table-ownership/ownership.mjs"
+    ]
+  },
+  "execution": {
+    "scope": [
+      "apps/api/src/platform/table-ownership.ts"
+    ],
+    "timeoutMs": 30000
+  },
+  "renderer": "graph",
+  "tokens": {
+    "estimator": "1"
+  }
+}
